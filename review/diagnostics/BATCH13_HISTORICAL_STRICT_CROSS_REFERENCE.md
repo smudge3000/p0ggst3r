@@ -1,0 +1,101 @@
+# Batch 13 — historical-strict assertion cross-reference
+
+**Private diagnostic only.** This report maps the exact 161 failing assertion labels from the original Batch 13 historical-strict run to the preserved Batch 11/12 adjudication ledger and current replacement-test evidence. It does not modify application code, test assertions, expected values, or release scope.
+
+## Source run and immutable inputs
+
+- Original Actions run #1: https://github.com/smudge3000/inaba-log-private-review/actions/runs/48405196562
+- Run ID: `48405196562`; historical-strict job ID: `148665451547`
+- Tested commit: `558f3ceeb3031d7d97f749870d57881f1d674ff3` (protected private `main`)
+- Command: `node tests/smoke.cjs`
+- Result: **1,028/1,189 passed; 161 failed.**
+- Original test blob SHA: `241974eed1a3a09b7cf1010dcb503bf23491f2ec`
+- Batch 12 adjudication ledger: `review/batch12/qa/STRICT_RECONCILIATION_LEDGER_BATCH12_PRIVATE.json` (blob SHA `aee4bc540124bb55627bef1ed461dace119ccc92`)
+- Batch 12's recorded strict result is also 1,028/1,189, same failure set as Batch 11.
+
+The 161 labels below were extracted from the original job log, not reconstructed from memory. Their source line numbers refer to `tests/smoke.cjs` at the tested commit.
+
+## Reconciliation summary
+
+| Group | Count | Meaning |
+|---|---:|---|
+| Failures matching the inherited 124-case ledger | 122 | 85 have a current replacement contract recorded; 37 are superseded historical expectations |
+| Later assertions outside that inherited queue | 39 | No individual disposition in the 124-case ledger; require separate conjunct-level evidence mapping |
+| **Total historical failures** | **161** | Original assertions remain unchanged and red |
+
+The inherited ledger contains 124 dispositions overall: 85 `CURRENT CONTRACT VERIFIED (historical assertion still red)`, 37 `SUPERSEDED PREMISE (historical assertion still red)`, and two `HISTORICAL ASSERTION NOW PASSES`. The two now-passing assertions are not among these 161 failures. Batch 12's own note is explicit: the 124 dispositions are not 124 historical passes, and unverified components in later mixed predicates remain open.
+
+The 122 matched failing labels are already recorded verbatim, with line numbers, historical predicate excerpts, rationale, and replacement-suite evidence, in the ledger linked above. Do not reclassify a superseded premise as a pass. The 85 replacement-contract statuses establish the current contract as adjudicated; they do not mean the old historical assertion has been made green.
+
+## Later 39 assertions: exact names and evidence map
+
+**Status convention:** “Partial evidence” means a nearby replacement test supports only some of the named predicate. It is not a full pass for the old mixed assertion. “No direct replacement found” means the reviewed Batch 11/12 suite outputs do not provide a sufficiently specific test for the complete claim.
+
+| # | Smoke line | Exact failing assertion | Existing evidence and remaining gap |
+|---:|---:|---|---|
+| 1 | 99 | November 1 Daily Plan answers appear at seven days and stay hidden at eight days | Partial: Batch 11 `release-batch11.js` #4 and #6 test seven/eight-day phone metadata; #25 of `release-contract.js` checks the November 1 reached monthly page. Exact combined November 1 answer/detail boundary is not individually replayed. |
+| 2 | 102 | November 22 Daily Plan preserves Quest 57 reward wording conflict and invitation trigger metadata | Partial: Batch 11 #9/#10 tests seasonal invitation boundary; #11 preserves reward disagreement with neutral invitation metadata. Exact November 22 + Quest 57 conjunction is not independently replayed. |
+| 3 | 169 | Daily Plan displays the May 28 phone call and trigger separately | Partial: Batch 11 #16 preserves within-window phone source and conflict/conditional classification in archived datebook. Exact May 28 presentation pair is not tested by that result. |
+| 4 | 170 | Daily Plan displays May 29 day-off, Golden Calendar outing and missable as separate categories | Partial: Batch 11 #15 tests separate reached optional day-off and evening categories. Exact three-way May 29 category rendering is not shown in that assertion. |
+| 5 | 244 | June 1 bookstore stock is distinct from the dungeon-gated Dojima shopping opportunity | Partial: research suite #3 verifies documented bookstore-conflict reclassifications in the full grid. It does not verify this exact UI distinction or every date-specific stock entry. |
+| 6 | 278 | Full-grid hangout and source audits reconcile without collapsing other statuses | Partial: research suite #1/#2 reconciles 306 dates and 13 category totals. Exact hangout/source sub-audit statuses need their own row-level comparison. |
+| 7 | 284 | Full-grid source audit preserves the 3,978-row total | Replacement evidence: research suite #1/#2 checks the 306-date universe and all 13 category totals against 3,978. The original audit's separate source-level composition still needs to be checked if it is part of the original predicate. |
+| 8 | 286 | Daily Plan shows the named evening-hangout candidate on its current in-game date | Current policy differs: Batch 11 #7/#8/#17 and Batch 12 #11/#12 enforce neutral metadata-only handling for optional evening opportunities and preserve protected source records. Named candidate exposure is not an acceptable replacement. |
+| 9 | 289 | RC4 refreshes the service-worker cache and app label | Partial: corrected worker diagnostic run #10 (Actions run `48418505834`) verified exact parent/candidate/rollback cache inventories and hashes. The app-label half is not independently demonstrated by that worker test. |
+| 10 | 309 | footer and cache version match | No direct replacement found in the reviewed targeted suite outputs for the complete footer + cache-version conjunction. |
+| 11 | 412 | June book audit covers all dates and the Quest20 book reward | Partial: research suite #13 verifies Quest 20 giver/dependency; suite #33 confirms reached cooking/book radar discoverability. Neither alone proves the entire June 30-day audit and reward linkage. |
+| 12 | 440 | June 30-day audit has zero unresearched rows | No direct replacement found for the exact June-only 30-day zero-unresearched assertion. The global 3,978-row totals do not prove this subset predicate by themselves. |
+| 13 | 501 | Phone and invitation research preserves all full-grid audit rows | Partial: research suite #1/#2 checks global totals; Batch 11 #4–#11 and #16–#19 check representative phone/invitation boundary and metadata behavior. A complete phone/invitation row-by-row audit is not evidenced by those representative tests. |
+| 14 | 503 | Daily Plan shows July 2 phone-trigger provenance within seven days | Partial: Batch 11 #4/#6 and #16 test general seven/eight-day phone metadata and provenance. The exact July 2 record is not separately asserted in those replacement results. |
+| 15 | 504 | Daily Plan shows July 15 route-specific phone conditions within seven days | Partial: Batch 11 #16 tests archived phone source and conditional/conflict classification. Exact July 15 route-specific condition rendering is not independently tested. |
+| 16 | 507 | Daily Plan renders the newly indexed July 2 Naoki evening candidate on its date | No direct replacement found for this named date-specific candidate. Preserve optional-hangout metadata-only policy; do not restore scene or candidate text merely to satisfy the old assertion. |
+| 17 | 508 | Daily Plan renders July 31 Yukiko and Chie candidates inside the seven-day window | Partial: Batch 11 #7/#8/#17 and Batch 12 #11/#12 establish neutral optional-opportunity metadata and source preservation. The exact named candidate presentation is not a permitted replacement. |
+| 18 | 532 | Post-Void Quest omelette answer is surfaced as a conditional trigger, not a fixed-date event | No direct replacement found for the complete conditional-trigger assertion in the reviewed Batch 11/12 targeted outputs. Needs a separate safe data/trigger contract check; do not expose protected optional scene content. |
+| 19 | 562 | August/September data module is loaded and offline cached | Partial: `release-contract.js` #22/#23 checks reached August/September monthly pages; worker run #10 checks exact candidate cache assets. A specific module-loaded + offline-use assertion is not present in those two pieces of evidence together. |
+| 20 | 613 | Daily Plan shows current-day missable details without encounter confirmation | Partial: `release-contract.js` #58 tests missable radar pending request and reached reminders; suite #52 tests ordinary enemy reference independent of Seen. The combined current-day missable UI claim is not independently replayed. |
+| 21 | 704 | October/November overview and offline cache are integrated | Partial: `release-contract.js` #24/#25 and #39 test reached October/November monthly pages; worker run #10 checks exact candidate cache hashes. Exact overview-module offline behavior remains a separate conjunct. |
+| 22 | 731 | Quick Reference app version and offline cache match | No direct replacement found for the combined Quick Reference version-label + offline-cache check. |
+| 23 | 1010 | Full-game study, hangout, day-off and classroom/cooking research update aggregate classifications without collapsing source states | Partial: research suite #1/#2 reconciles global coverage totals; Batch 11 #15 and Batch 12 #11–#13 test selected optional metadata and study behavior. A full aggregate source-state audit across all four domains is not evidenced. |
+| 24 | 1021 | June 1 and June 11 bookstore entries are cross-checked while separating original Persona 4 from Golden dates | Partial: research suite #3 covers documented bookstore conflict reclassifications. It does not establish both exact June dates and platform separation in one test. |
+| 25 | 1062 | July 16 Daily Plan shows study candidates and source-conflict details within the seven-day window | Partial: Batch 12 #13 checks reached ordinary study candidate and XBSX provenance; Batch 11 #16 checks within-window source/conflict metadata. Exact July 16 combined display is not asserted. |
+| 26 | 1142 | May–June audit matrix reflects the completed May hangout/shop audit and retains exactly 507 rows | No direct replacement found for the exact 507-row subset count plus both May audit domains. Global coverage totals are not a substitute for the subset count. |
+| 27 | 1144 | Wider calendar audit summary matches the 306-date, 3,978-row full-grid matrix | Replacement evidence: research suite #1/#2 checks the 306-date universe and 3,978-cell total/category reconciliation. |
+| 28 | 1174 | RC3 header, fallback and footer labels match the release cache | No direct replacement found for the complete historical RC3 label/fallback/footer conjunction. Current RC4 release identity differs; preserve exact version/cache expectations for a separate static check. |
+| 29 | 1198 | App and service-worker versions are bumped for RC3 | Partial: worker run #10 proves candidate release cache asset inventory/hashes and upgrade/rollback behavior. It does not by itself prove every app/service-worker version string relationship in the old RC3 assertion. |
+| 30 | 1243 | Early evidence classifications retain the 42-cell study completion and May 2 source conflict | No direct replacement found for both the 42-cell early-study classification and May 2 conflict in one current research contract. |
+| 31 | 1352 | August 26/28/29 Daily Plan surfaces exact Nanako homework answers and conditional invitations | Superseded by the spoiler/optional-content policy: Batch 11 #12–#14 explicitly tests metadata-only optional homework on those dates. Exact answer text must not be restored. |
+| 32 | 1406 | Full 3,978-cell status totals reconcile across the early, preserved baseline and late batches | Replacement evidence: research suite #1/#2 checks the same full 306-date, 3,978-cell universe and all 13 category totals. If the historical assertion also checks batch-by-batch provenance, that provenance sub-predicate still needs a dedicated comparison. |
+| 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | No direct replacement found for the exact 192-date / 2,496-cell subset arithmetic and containment assertion. |
+| 34 | 1452 | July 15 phone invitation reminder is surfaced in the seven-day critical window | Partial: Batch 11 #4/#6 tests seven/eight-day phone reminder boundary; #16 tests archived provenance/conditional status. Exact July 15 reminder is not individually demonstrated. |
+| 35 | 1491 | Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate | Partial: `release-contract.js` #69–#71 and reconciliation suite #14–#17 test selected branch disclosure and reset behavior; Batch 12 #11–#12 preserve optional group metadata. Exact datebook-to-next-rank candidate matching is not tested as one end-to-end predicate. |
+| 36 | 1561 | December central coverage totals reconcile the wiki-backed December classifications | Partial: research suite #1/#2 checks global coverage and all 13 categories; no December-only slice comparison is named in the reviewed suite output. |
+| 37 | 1579 | December seasonal invitation metadata appears within seven days and remains hidden at eight days | Replacement evidence: Batch 11 #9/#10 explicitly test the seasonal invitation metadata inside exactly seven days and absent eight days ahead. |
+| 38 | 1748 | Inventory exposes the eight researched Daidara unlocks without adding inventory tracking | Partial: preparation/inventory tests distinguish unknown from zero and avoid falsely recording ownership (`release-contract.js` #42/#43; supplement #13–#15). No test enumerates all eight researched unlocks in the Inventory view. |
+| 39 | 1809 | Social Link planning shows an already-planned state and the recorded Persona bonus without inferring equipment | Partial: Batch 12 #3–#6 tests dashboard semantic columns, distinct rank/schedule/current-rank cells, desktop layout and withholding on known-name-only rows. The already-planned state + recorded bonus + no-equipment-inference conjunction is not fully covered by those assertions. |
+
+## Remaining actionable work
+
+The 39 later assertions are the outstanding cross-reference set. Their current supporting tests range from strong replacement coverage to only adjacent evidence. The most important still-unverified conjuncts are:
+
+1. **Date-specific evidence:** exact July 2, July 15, July 16 and July 31 datebook/phone/study combinations; May 28/29 category presentation; November 1/22 combinations.
+2. **Research subset arithmetic:** June's 30-day audit, May–June's 507 rows, May 23–November 30's 192 dates / 2,496 cells, and December-only coverage totals. Global 306-date / 3,978-cell totals do not prove these subsets.
+3. **Version and offline presentation:** Quick Reference/footer/app label relationships and RC4's app label alongside the already-verified worker/cache transition.
+4. **Research/UI conjunctions:** bookstore platform/date distinctions, all eight researched Daidara unlocks, and the combined datebook-to-branch-gated Social Link reference behavior.
+5. **Policy-sensitive assertions:** exact optional homework answers and named optional evening candidates are not outstanding product defects; their old expected exposure is superseded by metadata-only/spoiler boundaries.
+
+Do not mark a row fully resolved merely because a related test exists. If the predicate is conjunctive, each conjunct needs a specific evidence pointer. The 39 labels should be split into smaller, named checks in a future diagnostic report without changing the historical test.
+
+## Worker-cache separation
+
+The worker-cache issue is independently closed by corrected diagnostic run #10:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834
+
+That run passed all seven worker-transition checks with a trusted disposable CA and strict TLS, including exact parent/candidate cache inventories and hashes, natural activation, offline behavior, synthetic-save preservation and rollback. It does not resolve unrelated historical-strict assertions.
+
+## Protected boundaries
+
+- Private staging `main` remains `558f3ceeb3031d7d97f749870d57881f1d674ff3`.
+- Public production `main` remains `e9ffc645a2354d8e371a97c70135b649068906a5`.
+- Work is confined to `diagnostics/batch13-worker-cache-mismatch`.
+- No application code, historical assertions, expected values, production files, personal saves, deployment, merge, publication or Pages settings were changed.
+- No Netlify use.

@@ -69,6 +69,8 @@ def main():
                 def expect_release(pg, rel):
                     pg.wait_for_function('''async ({cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration();const keys=await caches.keys();return !!navigator.serviceWorker.controller && r?.active?.state==='activated' && keys.includes(cache) && !keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',arg={'cache':rel['cache'],'prefix':PREFIX},timeout=30000)
                     pg.reload(); pg.wait_for_selector('body:not(.not-ready)')
+                    debug = pg.evaluate('''async ({cache})=>{const c=await caches.open(cache);const regs=await navigator.serviceWorker.getRegistrations();return {cacheNames:await caches.keys(),selectedCacheKeys:(await c.keys()).map(r=>r.url),registration:regs.map(r=>({scope:r.scope,activeState:r.active?.state,activeScript:r.active?.scriptURL,waitingState:r.waiting?.state,installingState:r.installing?.state})),controller:navigator.serviceWorker.controller?.scriptURL||null,controllerState:navigator.serviceWorker.controller?.state||null}}''',{'cache':rel['cache']})
+                    print('CACHE DEBUG', json.dumps(debug, sort_keys=True), flush=True)
                     actual = pg.evaluate('''async ({cache})=>{const c=await caches.open(cache);const out={};for(const r of await c.keys()){const v=await c.match(r);const h=await crypto.subtle.digest('SHA-256',await v.arrayBuffer());out[new URL(r.url).pathname]=Array.from(new Uint8Array(h),x=>x.toString(16).padStart(2,'0')).join('')}return out}''',{'cache':rel['cache']})
                     missing = sorted(set(rel['assets']) - set(actual))
                     unexpected = sorted(set(actual) - set(rel['assets']))

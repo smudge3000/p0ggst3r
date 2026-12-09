@@ -1,0 +1,4 @@
+inaba-save*.json
+*.save.json
+.env
+.env.*

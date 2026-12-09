@@ -3,7 +3,7 @@ Run only on an allowed isolated loopback HTTPS origin, with disposable synthetic
 No simulated storage, forced worker activation, cache deletion, or live-site access.
 Requires Python Playwright, installed Chromium, and a local test certificate/key.
 """
-import argparse, hashlib, json, re, ssl, threading
+import argparse, hashlib, json, re, ssl, threading, time
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlsplit, unquote
@@ -70,13 +70,18 @@ def main():
                     pg.on('requestfailed',lambda r: print('BROWSER REQUEST_FAILED',r.url,r.failure,flush=True))
                     pg.on('response',lambda r: print('BROWSER RESPONSE',r.status,r.url,r.headers.get('content-type','')) if '/sw.js' in r.url or r.status>=400 else None)
                     pg.goto(origin); pg.wait_for_selector('body:not(.not-ready)')
-                    probe=pg.evaluate('''async()=>({href:location.href,protocol:location.protocol,isSecureContext,readyState:document.readyState,serviceWorkerSupported:'serviceWorker' in navigator,controller:navigator.serviceWorker?.controller?.scriptURL||null,registrations:(await navigator.serviceWorker?.getRegistrations?.()||[]).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state})),swFetch:await fetch('./sw.js').then(async r=>({status:r.status,type:r.headers.get('content-type'),url:r.url,bytes:(await r.text()).length})).catch(e=>({error:String(e)}))})''')
+                    probe=pg.evaluate('''async()=>({href:location.href,protocol:location.protocol,isSecureContext,readyState:document.readyState,serviceWorkerSupported:'serviceWorker' in navigator,controller:navigator.serviceWorker?.controller?.scriptURL||null,registrations:(await navigator.serviceWorker?.getRegistrations?.()||[]).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state})),swFetch:await fetch('./sw.js').then(async r=>({status:r.status,type:r.headers.get('content-type'),url:r.url,bytes:(await r.text()).length})).catch(e=>({error:String(e)})),registrationSource:[...document.scripts].map(x=>x.textContent).filter(x=>x.includes('serviceWorker')).map(x=>x.slice(-500))})''')
                     print('PAGE DIAGNOSTIC',json.dumps(probe,sort_keys=True),flush=True); return pg
                 def raw(pg): return pg.evaluate('(k)=>localStorage.getItem(k)',KEY)
                 def expect_release(pg, rel):
                     pre=pg.evaluate('''async()=>({controller:navigator.serviceWorker.controller?.scriptURL||null,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state}))})''')
                     print('PRE-WAIT WORKER STATE',json.dumps(pre,sort_keys=True),flush=True)
-                    pg.wait_for_function('''async ({cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration();const keys=await caches.keys();return !!navigator.serviceWorker.controller && r?.active?.state==='activated' && keys.includes(cache) && !keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',arg={'cache':rel['cache'],'prefix':PREFIX},timeout=30000)
+                    deadline=time.monotonic()+30; ready=False
+                    while time.monotonic()<deadline:
+                        ready=pg.evaluate('''async ({cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration();const keys=await caches.keys();return !!navigator.serviceWorker.controller && r?.active?.state==='activated' && keys.includes(cache) && !keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',{'cache':rel['cache'],'prefix':PREFIX})
+                        if ready: break
+                        time.sleep(.2)
+                    assert ready, 'Expected worker did not become active with its exact cache'
                     post=pg.evaluate('''async()=>({controller:navigator.serviceWorker.controller?.scriptURL||null,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state}))})''')
                     print('POST-WAIT WORKER STATE',json.dumps(post,sort_keys=True),flush=True)
                     pg.reload(); pg.wait_for_selector('body:not(.not-ready)')
@@ -107,13 +112,23 @@ def main():
                 def transition(pg,source,target,expected):
                     active['root']=target['root']
                     pg.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}')
-                    pg.wait_for_function('async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.waiting?.state===\'installed\'}',timeout=30000)
+                    deadline=time.monotonic()+30; waiting=False
+                    while time.monotonic()<deadline:
+                        waiting=pg.evaluate('''async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.waiting?.state==='installed'}''')
+                        if waiting: break
+                        time.sleep(.2)
+                    assert waiting, 'Updated worker did not reach waiting/installed state'
                     # The existing open client must still use the old cached HTML.
                     served=pg.evaluate('''async()=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await (await fetch('./index.html')).arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')''')
                     assert served==source['assets'][SCOPE+'index.html']; assert raw(pg)==expected
                     ok('Waiting worker leaves existing client and save unchanged')
                     pg.close() # allow normal activation, no skipWaiting or manual cache clearing
-                    monitor.wait_for_function('''async ({scope,cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration(scope);const keys=await caches.keys();return r?.active?.state==='activated'&&!r.waiting&&!r.installing&&keys.includes(cache)&&!keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',arg={'scope':SCOPE,'cache':target['cache'],'prefix':PREFIX},timeout=30000)
+                    deadline=time.monotonic()+30; activated=False
+                    while time.monotonic()<deadline:
+                        activated=monitor.evaluate('''async ({scope,cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration(scope);const keys=await caches.keys();return r?.active?.state==='activated'&&!r.waiting&&!r.installing&&keys.includes(cache)&&!keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',{'scope':SCOPE,'cache':target['cache'],'prefix':PREFIX})
+                        if activated: break
+                        time.sleep(.2)
+                    assert activated, 'Target worker did not activate naturally after old client closed'
                     pg=load(); expect_release(pg,target); assert raw(pg)==expected
                     assert pg.evaluate("()=>caches.has('unrelated-qa-cache')")
                     ok('New release serves all exact asset bytes; unrelated cache and save preserved')

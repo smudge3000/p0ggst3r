@@ -60,8 +60,9 @@ def main():
             if opts.chromium_executable: kwargs['executable_path'] = opts.chromium_executable
             browser = p.chromium.launch(**kwargs)
             try:
-                # Only for the supplied local QA certificate. No global browser settings changed.
-                ctx = browser.new_context(ignore_https_errors=True, service_workers='allow', viewport={'width':390,'height':844})
+                # The runner installs the disposable QA root CA into its trust store.
+                # Keep normal TLS verification enabled; do not bypass certificate errors.
+                ctx = browser.new_context(service_workers='allow', viewport={'width':390,'height':844})
                 ctx.add_init_script('''(()=>{const sw=navigator.serviceWorker;if(!sw)return;const p=Object.getPrototypeOf(sw),original=p.register;p.register=function(...args){console.log('SW_REGISTER_CALL',JSON.stringify(args));const result=original.apply(this,args);result.then(r=>console.log('SW_REGISTER_RESOLVED',r.scope,r.active?.state)).catch(e=>console.log('SW_REGISTER_REJECTED',e.name,e.message,e.stack));return result;};})();''')
                 print('PARENT SW SOURCE', (old['root']/'sw.js').read_text(), flush=True)
                 print('CANDIDATE SW SOURCE', (new['root']/'sw.js').read_text(), flush=True)

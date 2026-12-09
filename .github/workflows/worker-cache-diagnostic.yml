@@ -34,25 +34,25 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Create and trust disposable loopback TLS certificate
         run: |
-          openssl req -x509 -newkey rsa:2048 -nodes \\
-            -keyout "$RUNNER_TEMP/inaba-root-ca.key" \\
-            -out "$RUNNER_TEMP/inaba-root-ca.crt" \\
-            -subj '/CN=Inaba Log Disposable QA Root CA' -days 1 \\
-            -addext 'basicConstraints=critical,CA:TRUE' \\
+          openssl req -x509 -newkey rsa:2048 -nodes \
+            -keyout "$RUNNER_TEMP/inaba-root-ca.key" \
+            -out "$RUNNER_TEMP/inaba-root-ca.crt" \
+            -subj '/CN=Inaba Log Disposable QA Root CA' -days 1 \
+            -addext 'basicConstraints=critical,CA:TRUE' \
             -addext 'keyUsage=critical,keyCertSign,cRLSign'
-          openssl req -newkey rsa:2048 -nodes \\
-            -keyout "$RUNNER_TEMP/inaba.key" \\
-            -out "$RUNNER_TEMP/inaba.csr" \\
+          openssl req -newkey rsa:2048 -nodes \
+            -keyout "$RUNNER_TEMP/inaba.key" \
+            -out "$RUNNER_TEMP/inaba.csr" \
             -subj '/CN=127.0.0.1'
-          printf '%s\\n' \\
-            'basicConstraints=critical,CA:FALSE' \\
-            'keyUsage=critical,digitalSignature,keyEncipherment' \\
-            'extendedKeyUsage=serverAuth' \\
+          printf '%s\n' \
+            'basicConstraints=critical,CA:FALSE' \
+            'keyUsage=critical,digitalSignature,keyEncipherment' \
+            'extendedKeyUsage=serverAuth' \
             'subjectAltName=IP:127.0.0.1' > "$RUNNER_TEMP/inaba.ext"
-          openssl x509 -req -in "$RUNNER_TEMP/inaba.csr" \\
-            -CA "$RUNNER_TEMP/inaba-root-ca.crt" \\
-            -CAkey "$RUNNER_TEMP/inaba-root-ca.key" -CAcreateserial \\
-            -out "$RUNNER_TEMP/inaba.crt" -days 1 -sha256 \\
+          openssl x509 -req -in "$RUNNER_TEMP/inaba.csr" \
+            -CA "$RUNNER_TEMP/inaba-root-ca.crt" \
+            -CAkey "$RUNNER_TEMP/inaba-root-ca.key" -CAcreateserial \
+            -out "$RUNNER_TEMP/inaba.crt" -days 1 -sha256 \
             -extfile "$RUNNER_TEMP/inaba.ext"
           sudo cp "$RUNNER_TEMP/inaba-root-ca.crt" /usr/local/share/ca-certificates/inaba-qa-root.crt
           sudo update-ca-certificates

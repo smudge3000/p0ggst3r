@@ -56,6 +56,12 @@ jobs:
             -extfile "$RUNNER_TEMP/inaba.ext"
           sudo cp "$RUNNER_TEMP/inaba-root-ca.crt" /usr/local/share/ca-certificates/inaba-qa-root.crt
           sudo update-ca-certificates
+          sudo apt-get update
+          sudo apt-get install -y libnss3-tools
+          mkdir -p "$HOME/.pki/nssdb"
+          if [ ! -f "$HOME/.pki/nssdb/cert9.db" ]; then certutil -N --empty-password -d "sql:$HOME/.pki/nssdb"; fi
+          certutil -A -d "sql:$HOME/.pki/nssdb" -n 'Inaba Log Disposable QA Root CA' -t 'C,,' -i "$RUNNER_TEMP/inaba-root-ca.crt"
+          certutil -L -d "sql:$HOME/.pki/nssdb" -n 'Inaba Log Disposable QA Root CA'
           rm -f "$RUNNER_TEMP/inaba-root-ca.key" "$RUNNER_TEMP/inaba.csr" "$RUNNER_TEMP/inaba.ext" "$RUNNER_TEMP/inaba-root-ca.srl"
       - name: Print browser cache and worker state without changing assertion
         run: python review/diagnostics/worker_transition_diagnostic_batch13.py --parent "$RUNNER_TEMP/inaba-fixtures/parent" --candidate candidate --tls-key "$RUNNER_TEMP/inaba.key" --tls-cert "$RUNNER_TEMP/inaba.crt"

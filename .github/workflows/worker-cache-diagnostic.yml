@@ -34,5 +34,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Create disposable loopback TLS certificate
         run: openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/inaba.key" -out "$RUNNER_TEMP/inaba.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' -days 1
-      - name: Print exact parent cache discrepancy without changing assertion
+      - name: Print browser cache and worker state without changing assertion
         run: python review/diagnostics/worker_transition_diagnostic_batch13.py --parent "$RUNNER_TEMP/inaba-fixtures/parent" --candidate candidate --tls-key "$RUNNER_TEMP/inaba.key" --tls-cert "$RUNNER_TEMP/inaba.crt"

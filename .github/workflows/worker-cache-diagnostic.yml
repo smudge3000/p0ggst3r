@@ -1,6 +1,12 @@
 # Diagnostic-only workflow. Runs against the immutable candidate SHA; does not change it.
 name: Private worker cache mismatch diagnostic
 on:
+  push:
+    branches:
+      - diagnostics/batch13-worker-cache-mismatch
+    paths:
+      - .github/workflows/worker-cache-diagnostic.yml
+      - review/diagnostics/worker_transition_diagnostic_batch13.py
   workflow_dispatch:
 permissions:
   contents: read

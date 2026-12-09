@@ -62,6 +62,9 @@ def main():
             try:
                 # Only for the supplied local QA certificate. No global browser settings changed.
                 ctx = browser.new_context(ignore_https_errors=True, service_workers='allow', viewport={'width':390,'height':844})
+                ctx.add_init_script('''(()=>{const sw=navigator.serviceWorker;if(!sw)return;const p=Object.getPrototypeOf(sw),original=p.register;p.register=function(...args){console.log('SW_REGISTER_CALL',JSON.stringify(args));const result=original.apply(this,args);result.then(r=>console.log('SW_REGISTER_RESOLVED',r.scope,r.active?.state)).catch(e=>console.log('SW_REGISTER_REJECTED',e.name,e.message,e.stack));return result;};})();''')
+                print('PARENT SW SOURCE', (old['root']/'sw.js').read_text(), flush=True)
+                print('CANDIDATE SW SOURCE', (new['root']/'sw.js').read_text(), flush=True)
                 monitor = ctx.new_page(); monitor.goto(origin.replace(SCOPE,'/qa-monitor/')); assert not monitor.evaluate('()=>!!navigator.serviceWorker.controller')
                 def load():
                     pg = ctx.new_page(); pg.on('dialog',lambda d:d.accept()); pg.set_default_timeout(20000)

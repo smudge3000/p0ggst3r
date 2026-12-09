@@ -1,0 +1,137 @@
+[
+  {
+    "group": "batch8",
+    "label": "Inventory rejects object quantity before rendering",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Inventory rejects nonnumeric attribute-like strings",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Inventory rejects negative, fractional, and boolean quantities",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Legacy quantities and unknown extension fields remain byte-equivalent in value",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Malformed known fields rejected while extension fields preserved",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Unreached quest equipment rows and quantity explanations absent",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Reached accepted quest retains its equipment route and original extra quantity",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Completed request omitted from active equipment route",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Rewound date masks formerly accepted future equipment route",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Zero inventory remains visible and unknown remains blank",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Invalid quantity editing cannot create a save rejected on next reload",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Whole quantity editing persists valid data",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Clearing quantity records unknown not zero",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Inventory escapes attributes even for malformed in-memory values",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Early datebook recognized optional records no longer expose exact detail",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "All optional milestone projections preserve neutral metadata only",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Phone milestone retains category inside the boundary without exact trigger",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Independent deadline metadata not erased",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Legacy planner rank reference directs to confirmation rather than embedding dialogue",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "May phone date retains separate metadata categories",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "May day-off date retains category distinctions without restoring exact outcome",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "July evening and phone records retain conditional metadata",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "July route-specific invitation retains category not dialogue",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Homework metadata stays protected in legacy planner",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Beyond-seven datebook does not disclose later optional categories",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Archived disputed quest group is projected as recommended, not a confirmed deadline",
+    "ok": true
+  },
+  {
+    "group": "batch8",
+    "label": "Reached material route retains archived quantity disagreement",
+    "ok": true
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "group": "reconciliation",
+    "label": "Detailed planner seven-day drawer remains present",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Seven-day outlook contains weather and no future exact title",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Outlook link opens safe read-only future day",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Calendar opens selected preview date and month",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Planner/calendar navigation does not change persisted bytes",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Optional reminder within seven days is generic",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Optional reminder eight days away is not visible",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Quick reference reminder masks exact future title",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Fresh playthrough hides ordinary enemy details",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Global search cannot expose an unreached enemy",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "First reached area does not list future area selector",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Eligible ordinary reference available without a Seen flag",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Malformed nested time slot rejected",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Malformed date-keyed preparation rejected",
+    "ok": true
+  },
+  {
+    "group": "reconciliation",
+    "label": "Unknown backup fields preserved",
+    "ok": true
+  }
+]

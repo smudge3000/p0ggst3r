@@ -1,0 +1,1 @@
+PASS: release version, 24 JS modules, offline assets, initial save, scoped worker cache and isolation (mocked CacheStorage).

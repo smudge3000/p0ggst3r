@@ -1,0 +1,152 @@
+[
+  {
+    "group": "batch10",
+    "label": "Restricted day omits ordinary checklist candidates in both slots while retaining notes",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Exact exam date has two restricted periods and no ordinary suggestions",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Optional group study retains count and neutral metadata without participant names or tracking keys",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Optional group study source remains intact in private record",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Ordinary reached study retains candidate list and platform-specific conditional source note",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Main Today exposes only neutral optional metadata at exactly seven days",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Eight-day optional reminder does not appear in main Today window",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Current optional reminder remains conditional metadata, not an exact trigger",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Browsing a future date does not extend optional reminder window or write save",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Early generic enemy cards hide unreached quest note segments",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Enemy search cannot find a hidden quest note by its unreached item text",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Accepted reached quest restores matching legacy note, without restoring other quest notes",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Exact first reached ordinary Bathhouse card has archived level HP affinity and needs no Seen flag",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Exact first reached third-area ordinary card matches archived level HP affinity",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Exact floor-one confirmation reveals only its floor and matching generic candidates",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Four actual month-arrow interactions reach September without changing game date or save bytes",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Calendar Today button restores saved month and selected date without writing",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Current radar shows current seven-day scope and no unrestricted month calendar",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Changing saved month updates radar and clears stale prior-month opportunity",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Book radar has exact 1-of-32 read count while retaining existing collection key",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Selected date, checklist and supporting next steps remain in intended order",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Detailed datebook retains date-specific coverage and conditional job schedule",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Partial daybook explicitly reports incomplete exact-date shopping and job coverage",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "All eligible generic Persona ingredient entries have lookup controls; protected identities have none",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Recovered nonstarter Persona build coach displays every indexed natural skill and acquisition gate",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Build coach shows all eligible ingredient names without requiring saved ownership",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Level guide explicitly labels role-priority recommendations, not universal ranking",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Whole detailed planner, including hidden coverage and recommendation disclosures, omits protected group response",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Future study at seven days retains neutral metadata and source-conflict classification, not candidate names",
+    "ok": true
+  },
+  {
+    "group": "batch10",
+    "label": "Future study at eight days hides candidate detail and category disclosure",
+    "ok": true
+  }
+]

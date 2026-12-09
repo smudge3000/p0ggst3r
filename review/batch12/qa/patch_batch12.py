@@ -1,0 +1,24 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent.parent/'repo';html=p/'index.html';s=html.read_text()
+def rep(a,b):
+ global s
+ assert s.count(a)==1,(s.count(a),a[:120]);s=s.replace(a,b)
+# Consistent projection for legacy group study across both screens, not a new gameplay claim.
+rep('function dailyPlanDatebookContent(d){','''function protectedStudyMetadata(row,d){return d>state.date||/\\b(?:group study|special group|day[- ]off|phone invitation|optional outing|homework)\\b/i.test((row||[]).join(' '));}
+function dailyPlanDatebookContent(d){''')
+rep(" const studyProtected=row=>d>state.date||/\\b(?:group study|special group|day[- ]off|phone invitation|optional outing|homework)\\b/i.test((row||[]).join(' '));"," const studyProtected=row=>protectedStudyMetadata(row,d);")
+rep(' let out=`<h3>Reached rank-up · R${r} → R${r+1}</h3><p class="p1-muted">${esc(z.kind)}${z.branch?', ''' const nonDialogue=['Automatic metadata','Gated metadata','Request requirement'].includes(z.kind),kindLabel=z.kind==='Automatic metadata'?'Story progression · automatic metadata':z.kind==='Gated metadata'?'Progression gate · conditional metadata':z.kind==='Request requirement'?(arc==='Hermit'?'Quest-based progression':'Request-based progression'):z.kind;
+ let out=`<h3>Reached rank-up · R${r} → R${r+1}</h3><p class="p1-muted">${esc(kindLabel)}${z.branch?''')
+rep(". Match the actual rank-up prompt, not an evening affinity hangout. ${conflict?'Source disagreement or conditional evidence; do not combine point tables.':'Source-listed order; check actual options.'}</p>`;", ". ${nonDialogue?'No dialogue-point recommendation is supported for this transition. Verify actual progression in game.':'Match the actual rank-up prompt, not an evening affinity hangout.'} ${conflict?(nonDialogue?'Conditional or incomplete evidence; no point table inferred.':'Source disagreement or conditional evidence; do not combine point tables.'):(nonDialogue?'Source-listed progression type.':'Source-listed order; check actual options.')}</p>`;")
+rep('if(record&&record.kind===\'dialogue\'){','if(!nonDialogue&&record&&record.kind===\'dialogue\'){')
+rep("if(z.ordinal&&!partial&&!conflict&&!record&&rcSafe(z.ordinal))", "if(!nonDialogue&&z.ordinal&&!partial&&!conflict&&!record&&rcSafe(z.ordinal))")
+rep("if(!vector&&!z.ordinal)out+=", "if(!nonDialogue&&!vector&&!z.ordinal)out+=")
+rep('Base CP, before matching-Arcana bonus (source reports 1.51×; other Golden mechanics evidence uses 1.5×). No guaranteed rank readiness: optimal answers do not guarantee an immediate rank-up. ${z.source?', "${nonDialogue?'This is a progression-type reference, not a point table.':'Base CP, before matching-Arcana bonus (source reports 1.51×; other Golden mechanics evidence uses 1.5×). No guaranteed rank readiness: optimal answers do not guarantee an immediate rank-up.'} ${z.source?")
+html.write_text(s)
+# expansion.js is a mixed data/code module. Only modify the dailyScheduleCard renderer; all data definitions stay intact.
+e=p/'data/expansion.js';s=e.read_text();old="(indexed.studyActivities?.length?'<h3>Study opportunities</h3>'+rows(indexed.studyActivities):'')";new="(indexed.studyActivities?.length?'<h3>Study opportunities</h3>'+rows(indexed.studyActivities.filter(x=>!protectedStudyMetadata(x,d)))+(indexed.studyActivities.some(x=>protectedStudyMetadata(x,d))?'<p class=\"small study-schedule-metadata\">Indexed group study opportunity · metadata only. Check actual eligibility and time cost; participants, choices and outcomes stay protected.</p>':''):'')";rep(old,new);e.write_text(s)
+# Cache revision and additive release tests only. Keep historical suite untouched.
+sw=p/'sw.js';s=sw.read_text();assert s.count('inaba-web-v090-rc4-release-12')==1;sw.write_text(s.replace('inaba-web-v090-rc4-release-12','inaba-web-v090-rc4-release-13'))
+(p/'tests/release-batch12.js').write_text((p.parent/'qa/b12_targeted.js').read_text())
+b=p/'tests/release-browser.cjs';s=b.read_text();rep("assert.equal(batch11.length,28);assert.deepEqual(batch11.filter(x=>!x.ok),[]);assert.deepEqual(errors,[]);", "assert.equal(batch11.length,28);assert.deepEqual(batch11.filter(x=>!x.ok),[]);const batch12=await p.evaluate('('+fs.readFileSync(path.join(candidate,'tests/release-batch12.js'),'utf8')+')()');console.log(name+' Batch 12: '+batch12.filter(x=>x.ok).length+'/'+batch12.length);assert.equal(batch12.length,13);assert.deepEqual(batch12.filter(x=>!x.ok),[]);assert.deepEqual(errors,[]);");b.write_text(s)
+b=p/'tests/release-static.cjs';s=b.read_text();rep('inaba-web-v090-rc4-release-12','inaba-web-v090-rc4-release-13');rep('new vm.Script(read("tests/release-batch11.js"));','new vm.Script(read("tests/release-batch11.js"));new vm.Script(read("tests/release-batch12.js"));assert.ok(read("tests/release-browser.cjs").includes("assert.equal(batch12.length,13)"));');b.write_text(s)

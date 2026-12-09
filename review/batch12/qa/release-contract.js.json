@@ -1,0 +1,452 @@
+[
+  {
+    "group": "calendar",
+    "label": "Month has 31 selectable in-range date labels",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Unreached date only weather, no answers or daily markers",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Future day guide weather only and read-only",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Returning restores saved date and answer",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Weekly arrows advance exactly seven days across month",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Selection does not shift displayed week",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "All calendar browsing leaves state and persistent bytes unchanged",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Final week cannot advance past the last playable date",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Out-of-range cells disabled",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "First week bounded",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Reached date includes planning detail",
+    "ok": true
+  },
+  {
+    "group": "calendar",
+    "label": "Exam day restricts ordinary activity",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached classroom answer retained",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Optional homework remains metadata-only even when reached",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "No raw homework prompt or answer in reached Today DOM",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Compact Today includes walkthrough, weather, reminders and explicit tabs",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Saved note survives changing tabs",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Future browsing has no activity controls or save writes",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Eligible link candidates shown without toggle",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Rainy-day activity restrictions and Aiya alternatives",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "July reached guide present and indexed cooking available if eligible",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2011-08-12",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2011-09-11",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2011-10-12",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2011-11-01",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2011-12-10",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2012-01-16",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2012-02-01",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Reached monthly page renders 2012-03-20",
+    "ok": true
+  },
+  {
+    "group": "today",
+    "label": "Skipped date does not imply playable slot",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Detailed planner remains linked from Today",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Legacy planner renders original checklist and support sections",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Legacy planner provides actual save-based slot editor and plan actions",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-06-01",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-07-12",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-08-23",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-09-02",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-10-12",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Older datebook and source details accessible 2011-11-01",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Coverage and guide tools remain navigable",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Coverage separates guide evidence from progress",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Preparation checklist persists and unknown supply quantity distinct",
+    "ok": true
+  },
+  {
+    "group": "legacy-planner",
+    "label": "Preparation does not mark inventory or quest ownership",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Floor data hidden until explicit floor confirmation",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Only explicit floor confirmed, not floor tracker or adjacent floor",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Reached floor has candidate enemy and treasure reference",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Future floor cannot be confirmed early",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Boss tactics not displayed before lookup",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Confirmed boss gets stats/affinities and independent flags",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Optional and future encounter details remain unconfirmed",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Future boss lookup cannot reveal stats or set flag",
+    "ok": true
+  },
+  {
+    "group": "combat",
+    "label": "Reached area ordinary enemy reference works independently of Seen",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Reached answer finder only offers reached answers",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Keyword search cannot reveal unreached answers",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Quest journal retains 69 unique IDs, filters future titles",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Reached accepted quest lifecycle reachable",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Quest lifecycle does not automatically complete request",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Missable radar carries pending request and only reached reminders",
+    "ok": true
+  },
+  {
+    "group": "answers-quests",
+    "label": "Mechanics and legacy reference page accessible",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Complete 205 standalone reference profiles without story-only suggestions",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Party forms require explicit eligible lookup",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Unreached evolution not exposed",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Current level defaults to role-based shortlist, not universal ranking",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Explicit band selection does not change saved level",
+    "ok": true
+  },
+  {
+    "group": "personas",
+    "label": "Build coach opens correct Persona and natural learnset",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "225 transition inventory retained",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Current-rank reference requires disclosure",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Current rank only and CP scale stated",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Selected club branch only",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Alternate club branch used without showing both",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Unknown branches are not guessed",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Rank-level gate from matching source record shown",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Future date-gated answers remain protected",
+    "ok": true
+  },
+  {
+    "group": "social",
+    "label": "Rank change invalidates old expanded prompt",
+    "ok": true
+  },
+  {
+    "group": "rescue",
+    "label": "Unreached deadlines hidden",
+    "ok": true
+  },
+  {
+    "group": "rescue",
+    "label": "Reached objective can display deadline more than seven days ahead",
+    "ok": true
+  },
+  {
+    "group": "rescue",
+    "label": "Rescue stage saves independently",
+    "ok": true
+  },
+  {
+    "group": "rescue",
+    "label": "December earlier recommendation not prematurely revealed",
+    "ok": true
+  },
+  {
+    "group": "rescue",
+    "label": "December 22 recommendation distinct from absolute deadline at seven days",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Coverage",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Sources",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Combat",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Bosses",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Personas",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Inventory",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Quests",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Item finder",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Library link Field guide",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Persona link works",
+    "ok": true
+  },
+  {
+    "group": "navigation",
+    "label": "Today direct navigation and active accessibility marker",
+    "ok": true
+  }
+]

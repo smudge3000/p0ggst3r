@@ -1,0 +1,142 @@
+[
+  {
+    "group": "research-integrity",
+    "label": "Coverage uses the same 306 dates as the formal calendar audit",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "All 13 category totals reconcile with the 3978-cell research universe",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Exactly documented Batch 6 bookstore conflict reclassifications are reflected in the full grid",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "205 indexed profiles match level and canonical Arcana (Hanged alias normalized)",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Profile display distinguishes the recovered profiles and party forms",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Natural learnset count includes recovered rows without implying full skill metadata",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Integrated fusion matrix retains 6160 distinct ingredient pairs with indexed targets",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Coverage states higher-level recipe research is not integrated",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "All 69 quest IDs map to lifecycle records, while incomplete details remain labelled",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Rank count is a slot count, not a claim of full verified dialogue",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Recovered enemy, encounter and item totals match coverage rows",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Coverage routes to current Today without altering stored progress",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q20 uses the reader as giver and retains Q18 dependency",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q28 requires only one board, not the reward",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q21 keeps the canonical English item and a qualified guide name variant",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q22 does not enforce a fixed feeding count",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q33 matches the enemy reference and reserves a separate quest item",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Q34 quantity is consistent with the Golden equipment and material records",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Six healing values use Golden-specific working values with uncertainty",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Research corrections preserve quest dates and do not mark progress",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Raw mixed-rank source remains preserved, active projection has one corroborated prompt",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Incoming Expression gates are attached to the corroborated destination ranks",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Working and disputed Dojima gates remain distinct",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Current UI warns that the incoming stat gate is unmet",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Meeting the stat gate changes the warning without altering rank",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Early indexed date gate is applied before any prompt is shown",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Unconfirmed milestone labels use generic names",
+    "ok": true
+  },
+  {
+    "group": "research-integrity",
+    "label": "Planner references cannot expose future dates or recommend already earned ranks",
+    "ok": true
+  }
+]

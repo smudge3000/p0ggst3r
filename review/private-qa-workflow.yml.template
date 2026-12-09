@@ -1,0 +1,77 @@
+# PRIVATE REVIEW ONLY. Install as .github/workflows/private-review.yml only with owner approval.
+name: Inaba private exact-candidate QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-static:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 review/verify_staging.py
+      - run: node tests/release-static.cjs
+      - run: node tests/preview-smoke.cjs
+  historical-strict:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 review/verify_staging.py
+      # Preserve the actual failing exit code. This job is independent of real-browser jobs.
+      - run: node tests/smoke.cjs
+  real-browser:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 review/verify_staging.py
+      - run: python3 review/prepare_fixtures.py "$RUNNER_TEMP/inaba-fixtures"
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - run: openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/inaba.key" -out "$RUNNER_TEMP/inaba.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' -days 1
+      - name: Actual-origin browser QA with disposable saved progress
+        env:
+          INABA_BASELINE_DIR: ${{ runner.temp }}/inaba-fixtures/baseline
+          INABA_TLS_KEY: ${{ runner.temp }}/inaba.key
+          INABA_TLS_CERT: ${{ runner.temp }}/inaba.crt
+        run: node tests/release-browser.cjs
+  worker-transition:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 review/verify_staging.py
+      - run: python3 review/prepare_fixtures.py "$RUNNER_TEMP/inaba-fixtures"
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - run: openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/inaba.key" -out "$RUNNER_TEMP/inaba.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' -days 1
+      - name: Same-origin upgrade and rollback on exact cached assets
+        run: python review/batch12/qa/worker_transition_batch12_private.py --parent "$RUNNER_TEMP/inaba-fixtures/parent" --candidate . --tls-key "$RUNNER_TEMP/inaba.key" --tls-cert "$RUNNER_TEMP/inaba.crt"

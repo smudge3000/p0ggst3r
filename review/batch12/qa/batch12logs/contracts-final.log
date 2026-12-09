@@ -1,0 +1,79 @@
+{
+  "calendar": {
+    "not_researched": 471,
+    "indexed_unverified": 824,
+    "verified_no_entry": 1840,
+    "conditional_entry": 350,
+    "source_conflict": 91,
+    "save_dependent": 20,
+    "source_cross_checked": 382
+  },
+  "profiles": 205,
+  "profileSample": [
+    "name",
+    "id",
+    "arcana",
+    "level",
+    "inheritanceType",
+    "aff",
+    "stats",
+    "learnset",
+    "section",
+    "note"
+  ],
+  "learnRows": 1398,
+  "skillCatalog": 183,
+  "rankSlots": 225,
+  "wordingCount": 51,
+  "normalPairs": 6160,
+  "normalTargets": 88,
+  "special": 2,
+  "quests": 69,
+  "questLifecycle": 69,
+  "coverage": [
+    {
+      "name": "Persona compendium",
+      "count": "205 standalone profiles \u00b7 21 party forms"
+    },
+    {
+      "name": "Fusion recipes",
+      "count": "6160 normal recipes \u00b7 2 fixed specials \u00b7 205 ingredients"
+    },
+    {
+      "name": "Skills & inheritance",
+      "count": "183 structured skill definitions \u00b7 1398 natural learnset rows"
+    },
+    {
+      "name": "Compendium & card collection",
+      "count": "Standalone profile lookup and tracked roster; card collection incomplete"
+    }
+  ],
+  "enemy": 237,
+  "boss": 39,
+  "gear": 519,
+  "cons": 89,
+  "mat": 220
+}
+release-contract.js 90 / 90
+failures: []
+release-supplement.js 15 / 15
+failures: []
+release-reconciliation.js 35 / 35
+failures: []
+release-research.js 28 / 28
+failures: []
+release-batch6.js 17 / 17
+failures: []
+release-batch7.js 17 / 17
+failures: []
+release-batch8.js 27 / 27
+failures: []
+release-batch9.js 40 / 40
+failures: []
+release-batch10.js 30 / 30
+failures: []
+release-batch11.js 28 / 28
+failures: []
+release-batch12.js 13 / 13
+failures: []
+page errors []

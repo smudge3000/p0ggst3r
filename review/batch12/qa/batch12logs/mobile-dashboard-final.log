@@ -1,0 +1,4 @@
+PASS Touch navigation to Social Links
+PASS 390px dashboard cells stack, each has a visible label, no page overflow
+PASS Filtering tracked links preserves stored progress
+Page errors: []

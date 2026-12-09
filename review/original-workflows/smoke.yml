@@ -1,0 +1,66 @@
+name: Node smoke tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feat/**", "research/**", "gameplay-feedback/**"]
+permissions:
+  contents: read
+concurrency:
+  group: inaba-log-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run smoke tests
+        run: node tests/smoke.cjs
+      - name: Verify isolated v0.8.36 preview assets
+        run: node tests/preview-smoke.cjs
+  browser-qa:
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/research/') || startsWith(github.ref, 'refs/heads/gameplay-feedback/'))
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Start isolated HTTPS candidate preview server
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/inaba-preview.key -out /tmp/inaba-preview.crt -subj "/CN=127.0.0.1" -days 1
+          python3 -c "import http.server,ssl; server=http.server.ThreadingHTTPServer(('127.0.0.1',4173),http.server.SimpleHTTPRequestHandler); context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain('/tmp/inaba-preview.crt','/tmp/inaba-preview.key'); server.socket=context.wrap_socket(server.socket,server_side=True); server.serve_forever()" > /tmp/inaba-preview-server.log 2>&1 &
+          echo $! > /tmp/inaba-preview-server.pid
+          for attempt in $(seq 1 30); do
+            if curl -k -fsS https://127.0.0.1:4173/preview/v0.8.36/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/inaba-preview-server.log
+          exit 1
+      - name: Verify v0.8.36 candidate on desktop and mobile browsers
+        env:
+          INABA_PREVIEW_URL: https://127.0.0.1:4173/preview/v0.8.36/
+          INABA_EXPECTED_VERSION: v0.8.36
+          INABA_CACHE_NAME: inaba-web-v0836-plan-first-flow-1
+          INABA_SCOPE_SUFFIX: /preview/v0.8.36/
+        run: node tests/browser-smoke.cjs
+      - name: Upload v0.8.36 browser QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v0.8.36-browser-qa
+          path: artifacts/browser-qa/
+          if-no-files-found: warn

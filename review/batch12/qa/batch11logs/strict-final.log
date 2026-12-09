@@ -1,0 +1,676 @@
+[["May 23–31 day/night activity index","9 / 9 dates","Indexed"],["June day/night activity index","30 / 30 dates","Indexed"],["July day/night activity index","31 / 31 dates","Indexed"],["August day/night activity index","31 / 31 dates","Indexed"],["September day/night activity index","30 / 30 dates","Indexed"],["October day/night activity index","31 / 31 dates","Indexed"],["November day/night activity index","30 / 30 dates","Indexed"],["Calendar time slots","253 / 306 research-universe dates","Partial"],["Weather","304 / 306 research-universe dates with indexed weather","Partial"],["School, exams, cooking & homework","119 answer records","Indexed"],["Social link directory","23 Arcana","Indexed"],["Social link choices","225 indexed rank slots · 68 target-rank sets (legacy index)","Partial"],["Quests","69 quest records","Partial"],["Books & part-time jobs","32 book entries · 6 job summaries","Partial"],["Activities & shopping","Location and activity notes","Partial"],["Enemies & floors","237 recovered enemy rows","Partial"],["Bathhouse floor loot","10 floor records","Indexed"],["Bosses & level guidance","39 indexed encounter records","Partial"],["Equipment & materials","519 gear · 220 material · 89 consumable rows","Partial"],["Persona compendium","205 standalone profiles · 21 party forms","Partial"],["Fusion recipes","6160 normal recipes · 2 fixed specials · 205 ingredients","Partial"],["Skills & inheritance","183 structured skill definitions · 1398 natural learnset rows","Partial"],["Compendium & card collection","Standalone profile lookup and tracked roster; card collection incomplete","Partial"],["Achievements & endings","No dedicated achievement database","Not indexed"],["Data quality & verification","Record counts are not accuracy checks","Needs audit"]]
+DIAGNOSTIC Quick Reference boundary {"date":"2011-05-23","rows":[{"type":"Missable","reminder":"Potential optional opportunity"}],"hasFutureReminder":false,"hasHiddenOpportunity":false,"leaksBathhouse":false}
+Calendar completeness audit summary: {"dateCount":306,"categoryCount":13,"byCategory":{"studyActivities":{"label":"Study opportunities","not_researched":0,"indexed_unverified":0,"verified_no_entry":278,"conditional_entry":19,"source_conflict":2,"save_dependent":0,"source_cross_checked":7},"eveningHangouts":{"label":"Optional evening hangouts","not_researched":42,"indexed_unverified":99,"verified_no_entry":103,"conditional_entry":19,"source_conflict":20,"save_dependent":0,"source_cross_checked":23},"phoneInvitations":{"label":"Phone invitations","not_researched":40,"indexed_unverified":55,"verified_no_entry":188,"conditional_entry":12,"source_conflict":9,"save_dependent":0,"source_cross_checked":2},"dayOffInvites":{"label":"Special day-off invitations","not_researched":40,"indexed_unverified":62,"verified_no_entry":195,"conditional_entry":4,"source_conflict":1,"save_dependent":4,"source_cross_checked":0},"invitationTriggers":{"label":"Invitation conditions","not_researched":41,"indexed_unverified":60,"verified_no_entry":180,"conditional_entry":6,"source_conflict":12,"save_dependent":1,"source_cross_checked":6},"optionalOutings":{"label":"Other optional outings","not_researched":42,"indexed_unverified":83,"verified_no_entry":138,"conditional_entry":35,"source_conflict":5,"save_dependent":2,"source_cross_checked":1},"missables":{"label":"Missable reminders","not_researched":40,"indexed_unverified":44,"verified_no_entry":155,"conditional_entry":49,"source_conflict":8,"save_dependent":9,"source_cross_checked":1},"classroomCooking":{"label":"Classroom and cooking answers","not_researched":30,"indexed_unverified":12,"verified_no_entry":182,"conditional_entry":3,"source_conflict":0,"save_dependent":0,"source_cross_checked":79},"books":{"label":"Books","not_researched":39,"indexed_unverified":60,"verified_no_entry":186,"conditional_entry":7,"source_conflict":7,"save_dependent":1,"source_cross_checked":6},"fusionForecast":{"label":"Fusion forecasts","not_researched":29,"indexed_unverified":1,"verified_no_entry":141,"conditional_entry":0,"source_conflict":5,"save_dependent":0,"source_cross_checked":130},"walkthroughReferences":{"label":"Date-specific walkthrough/source references","not_researched":51,"indexed_unverified":160,"verified_no_entry":0,"conditional_entry":0,"source_conflict":7,"save_dependent":0,"source_cross_checked":88},"shopStock":{"label":"Shop stock and TV shopping","not_researched":37,"indexed_unverified":146,"verified_no_entry":62,"conditional_entry":21,"source_conflict":8,"save_dependent":0,"source_cross_checked":32},"jobShifts":{"label":"Part-time job shifts","not_researched":40,"indexed_unverified":42,"verified_no_entry":32,"conditional_entry":175,"source_conflict":7,"save_dependent":3,"source_cross_checked":7}},"byStatus":{"not_researched":471,"indexed_unverified":824,"verified_no_entry":1840,"conditional_entry":350,"source_conflict":91,"save_dependent":20,"source_cross_checked":382}}
+MAY_JUNE_507_AUDIT_MATRIX {"dates":39,"rows":507,"statusCounts":{"verified_no_entry":337,"source_conflict":39,"conditional_entry":43,"not_researched":9,"save_dependent":8,"source_cross_checked":42,"indexed_unverified":29},"byDate":[{"date":"2011-05-23","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","conditional_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","save_dependent"]]},{"date":"2011-05-24","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_conflict"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","save_dependent"]]},{"date":"2011-05-25","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","source_conflict"]]},{"date":"2011-05-26","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","source_conflict"]]},{"date":"2011-05-27","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","source_conflict"]]},{"date":"2011-05-28","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","conditional_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","source_conflict"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","not_researched"],["shopStock","verified_no_entry"],["jobShifts","source_conflict"]]},{"date":"2011-05-29","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","source_conflict"],["dayOffInvites","save_dependent"],["invitationTriggers","source_conflict"],["optionalOutings","source_conflict"],["missables","save_dependent"],["classroomCooking","verified_no_entry"],["books","save_dependent"],["fusionForecast","verified_no_entry"],["walkthroughReferences","not_researched"],["shopStock","source_cross_checked"],["jobShifts","source_conflict"]]},{"date":"2011-05-30","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","source_conflict"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","not_researched"],["shopStock","conditional_entry"],["jobShifts","source_conflict"]]},{"date":"2011-05-31","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","not_researched"],["shopStock","conditional_entry"],["jobShifts","source_conflict"]]},{"date":"2011-06-01","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","source_conflict"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-02","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-03","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","conditional_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-04","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","conditional_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-05","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","source_cross_checked"],["jobShifts","conditional_entry"]]},{"date":"2011-06-06","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","indexed_unverified"],["jobShifts","conditional_entry"]]},{"date":"2011-06-07","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-08","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-09","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-10","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","source_cross_checked"],["jobShifts","conditional_entry"]]},{"date":"2011-06-11","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","source_conflict"],["dayOffInvites","verified_no_entry"],["invitationTriggers","source_conflict"],["optionalOutings","verified_no_entry"],["missables","indexed_unverified"],["classroomCooking","verified_no_entry"],["books","source_cross_checked"],["fusionForecast","verified_no_entry"],["walkthroughReferences","source_conflict"],["shopStock","source_conflict"],["jobShifts","conditional_entry"]]},{"date":"2011-06-12","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","source_conflict"],["dayOffInvites","verified_no_entry"],["invitationTriggers","save_dependent"],["optionalOutings","save_dependent"],["missables","save_dependent"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","source_conflict"],["shopStock","source_cross_checked"],["jobShifts","conditional_entry"]]},{"date":"2011-06-13","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-14","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-15","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_cross_checked"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-16","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-17","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","conditional_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-18","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-19","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","source_conflict"],["jobShifts","conditional_entry"]]},{"date":"2011-06-20","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-21","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-22","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-23","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-24","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-25","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","verified_no_entry"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-26","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","source_conflict"],["jobShifts","conditional_entry"]]},{"date":"2011-06-27","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_conflict"],["walkthroughReferences","source_conflict"],["shopStock","conditional_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-28","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","verified_no_entry"],["books","source_cross_checked"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","source_cross_checked"],["jobShifts","conditional_entry"]]},{"date":"2011-06-29","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","verified_no_entry"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]},{"date":"2011-06-30","categories":[["studyActivities","verified_no_entry"],["eveningHangouts","source_conflict"],["phoneInvitations","verified_no_entry"],["dayOffInvites","verified_no_entry"],["invitationTriggers","verified_no_entry"],["optionalOutings","verified_no_entry"],["missables","verified_no_entry"],["classroomCooking","source_cross_checked"],["books","verified_no_entry"],["fusionForecast","source_cross_checked"],["walkthroughReferences","indexed_unverified"],["shopStock","verified_no_entry"],["jobShifts","conditional_entry"]]}]}
+JULY_CATEGORY_STATUS_COUNTS {"studyActivities":{"verified_no_entry":24,"source_cross_checked":5,"source_conflict":1,"conditional_entry":1},"eveningHangouts":{"verified_no_entry":11,"source_cross_checked":15,"source_conflict":5},"phoneInvitations":{"verified_no_entry":29,"source_conflict":2},"dayOffInvites":{"verified_no_entry":29,"source_conflict":1,"conditional_entry":1},"invitationTriggers":{"verified_no_entry":27,"conditional_entry":1,"source_conflict":3},"optionalOutings":{"verified_no_entry":25,"source_cross_checked":1,"source_conflict":4,"indexed_unverified":1},"missables":{"verified_no_entry":26,"source_cross_checked":1,"conditional_entry":2,"save_dependent":1,"source_conflict":1},"classroomCooking":{"verified_no_entry":19,"source_cross_checked":12},"books":{"verified_no_entry":28,"source_cross_checked":1,"conditional_entry":2},"fusionForecast":{"verified_no_entry":17,"source_cross_checked":12,"indexed_unverified":1,"source_conflict":1},"walkthroughReferences":{"source_cross_checked":16,"indexed_unverified":15},"shopStock":{"indexed_unverified":18,"source_cross_checked":6,"conditional_entry":7},"jobShifts":{"conditional_entry":31}}
+FULL_GRID_CATEGORY_COUNTS {"studyActivities":{"label":"Study opportunities","not_researched":0,"indexed_unverified":0,"verified_no_entry":278,"conditional_entry":19,"source_conflict":2,"save_dependent":0,"source_cross_checked":7},"eveningHangouts":{"label":"Optional evening hangouts","not_researched":42,"indexed_unverified":99,"verified_no_entry":103,"conditional_entry":19,"source_conflict":20,"save_dependent":0,"source_cross_checked":23},"phoneInvitations":{"label":"Phone invitations","not_researched":40,"indexed_unverified":55,"verified_no_entry":188,"conditional_entry":12,"source_conflict":9,"save_dependent":0,"source_cross_checked":2},"dayOffInvites":{"label":"Special day-off invitations","not_researched":40,"indexed_unverified":62,"verified_no_entry":195,"conditional_entry":4,"source_conflict":1,"save_dependent":4,"source_cross_checked":0},"invitationTriggers":{"label":"Invitation conditions","not_researched":41,"indexed_unverified":60,"verified_no_entry":180,"conditional_entry":6,"source_conflict":12,"save_dependent":1,"source_cross_checked":6},"optionalOutings":{"label":"Other optional outings","not_researched":42,"indexed_unverified":83,"verified_no_entry":138,"conditional_entry":35,"source_conflict":5,"save_dependent":2,"source_cross_checked":1},"missables":{"label":"Missable reminders","not_researched":40,"indexed_unverified":44,"verified_no_entry":155,"conditional_entry":49,"source_conflict":8,"save_dependent":9,"source_cross_checked":1},"classroomCooking":{"label":"Classroom and cooking answers","not_researched":30,"indexed_unverified":12,"verified_no_entry":182,"conditional_entry":3,"source_conflict":0,"save_dependent":0,"source_cross_checked":79},"books":{"label":"Books","not_researched":39,"indexed_unverified":60,"verified_no_entry":186,"conditional_entry":7,"source_conflict":7,"save_dependent":1,"source_cross_checked":6},"fusionForecast":{"label":"Fusion forecasts","not_researched":29,"indexed_unverified":1,"verified_no_entry":141,"conditional_entry":0,"source_conflict":5,"save_dependent":0,"source_cross_checked":130},"walkthroughReferences":{"label":"Date-specific walkthrough/source references","not_researched":51,"indexed_unverified":160,"verified_no_entry":0,"conditional_entry":0,"source_conflict":7,"save_dependent":0,"source_cross_checked":88},"shopStock":{"label":"Shop stock and TV shopping","not_researched":37,"indexed_unverified":146,"verified_no_entry":62,"conditional_entry":21,"source_conflict":8,"save_dependent":0,"source_cross_checked":32},"jobShifts":{"label":"Part-time job shifts","not_researched":40,"indexed_unverified":42,"verified_no_entry":32,"conditional_entry":175,"source_conflict":7,"save_dependent":3,"source_cross_checked":7}}
+FULL_GRID_STATUS_COUNTS {"not_researched":471,"indexed_unverified":824,"verified_no_entry":1840,"conditional_entry":350,"source_conflict":91,"save_dependent":20,"source_cross_checked":382}
+FULL_COVERAGE_STATUS_TOTALS {"dates":306,"cells":3978,"counts":{"not_researched":471,"indexed_unverified":824,"verified_no_entry":1840,"conditional_entry":350,"source_conflict":91,"save_dependent":20,"source_cross_checked":382}}
+OCTOBER_CLOSURE_STATUS_TOTALS {"not_researched":0,"indexed_unverified":243,"verified_no_entry":79,"source_conflict":13,"source_cross_checked":32,"conditional_entry":36,"save_dependent":0}
+OCTOBER_CLOSURE_CATEGORY_COUNTS {"studyActivities":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":0,"verified_no_entry":29,"source_conflict":0,"source_cross_checked":2,"conditional_entry":0,"save_dependent":0}},"eveningHangouts":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":16,"verified_no_entry":15,"source_conflict":0,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"phoneInvitations":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":25,"verified_no_entry":0,"source_conflict":2,"source_cross_checked":0,"conditional_entry":4,"save_dependent":0}},"dayOffInvites":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":31,"verified_no_entry":0,"source_conflict":0,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"invitationTriggers":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":28,"verified_no_entry":0,"source_conflict":3,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"optionalOutings":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":31,"verified_no_entry":0,"source_conflict":0,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"missables":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":18,"verified_no_entry":0,"source_conflict":2,"source_cross_checked":0,"conditional_entry":11,"save_dependent":0}},"classroomCooking":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":0,"verified_no_entry":18,"source_conflict":0,"source_cross_checked":13,"conditional_entry":0,"save_dependent":0}},"books":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":28,"verified_no_entry":0,"source_conflict":3,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"fusionForecast":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":0,"verified_no_entry":17,"source_conflict":0,"source_cross_checked":14,"conditional_entry":0,"save_dependent":0}},"walkthroughReferences":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":31,"verified_no_entry":0,"source_conflict":0,"source_cross_checked":0,"conditional_entry":0,"save_dependent":0}},"shopStock":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":25,"verified_no_entry":0,"source_conflict":3,"source_cross_checked":3,"conditional_entry":0,"save_dependent":0}},"jobShifts":{"cells":31,"statusCounts":{"not_researched":0,"indexed_unverified":10,"verified_no_entry":0,"source_conflict":0,"source_cross_checked":0,"conditional_entry":21,"save_dependent":0}}}
+{
+  "passed": 1028,
+  "total": 1189,
+  "failed": [
+    {
+      "name": "November 1 Daily Plan answers appear at seven days and stay hidden at eight days",
+      "ok": false
+    },
+    {
+      "name": "November 22 Daily Plan preserves Quest 57 reward wording conflict and invitation trigger metadata",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan displays the May 28 phone call and trigger separately",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan displays May 29 day-off, Golden Calendar outing and missable as separate categories",
+      "ok": false
+    },
+    {
+      "name": "future opt-in",
+      "ok": false
+    },
+    {
+      "name": "May daybook overview shown",
+      "ok": false
+    },
+    {
+      "name": "May future details reveal works",
+      "ok": false
+    },
+    {
+      "name": "selected May date shows day/night index",
+      "ok": false
+    },
+    {
+      "name": "calendar date navigation",
+      "ok": false
+    },
+    {
+      "name": "later date does not retain the earlier date selection",
+      "ok": false
+    },
+    {
+      "name": "homework displayed in the date-specific Plan answer card",
+      "ok": false
+    },
+    {
+      "name": "June answer displayed",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan is the default home and Overview is no longer a duplicate tab",
+      "ok": false
+    },
+    {
+      "name": "Plan retains save-based recommendations, rescue progress and deadline reminders",
+      "ok": false
+    },
+    {
+      "name": "Plan tab keeps the activity checklist before supporting next steps",
+      "ok": false
+    },
+    {
+      "name": "preparation checklist rendered",
+      "ok": false
+    },
+    {
+      "name": "empty inventory renders",
+      "ok": false
+    },
+    {
+      "name": "July exam restriction",
+      "ok": false
+    },
+    {
+      "name": "Bathhouse floor details stay hidden until a dedicated reached-floor confirmation",
+      "ok": false
+    },
+    {
+      "name": "Bathhouse floor details ignore the general current-floor tracker",
+      "ok": false
+    },
+    {
+      "name": "June 1 bookstore stock is distinct from the dungeon-gated Dojima shopping opportunity",
+      "ok": false
+    },
+    {
+      "name": "Full-grid hangout and source audits reconcile without collapsing other statuses",
+      "ok": false
+    },
+    {
+      "name": "Full-grid source audit preserves the 3,978-row total",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan shows the named evening-hangout candidate on its current in-game date",
+      "ok": false
+    },
+    {
+      "name": "third dungeon generic enemy details render without Seen confirmation",
+      "ok": false
+    },
+    {
+      "name": "boss tactics hidden until reached flag",
+      "ok": false
+    },
+    {
+      "name": "boss tactics appear after explicit reached confirmation",
+      "ok": false
+    },
+    {
+      "name": "optional encounter tactics require their own reached flag",
+      "ok": false
+    },
+    {
+      "name": "July free time shown",
+      "ok": false
+    },
+    {
+      "name": "RC4 refreshes the service-worker cache and app label",
+      "ok": false
+    },
+    {
+      "name": "floor reference stays hidden until reached-floor confirmation",
+      "ok": false
+    },
+    {
+      "name": "floor reference reveals only the confirmed floor",
+      "ok": false
+    },
+    {
+      "name": "floor reference reveals only reached floors",
+      "ok": false
+    },
+    {
+      "name": "skipped day no plan",
+      "ok": false
+    },
+    {
+      "name": "seven-day outlook is available in a collapsed reference drawer",
+      "ok": false
+    },
+    {
+      "name": "seven-day outlook previews directly in Daily Plan without changing save date",
+      "ok": false
+    },
+    {
+      "name": "full calendar remains available from a Plan date preview",
+      "ok": false
+    },
+    {
+      "name": "future event reveal works",
+      "ok": false
+    },
+    {
+      "name": "month jump preserves game date",
+      "ok": false
+    },
+    {
+      "name": "mobile timeline has dated rows",
+      "ok": false
+    },
+    {
+      "name": "footer and cache version match",
+      "ok": false
+    },
+    {
+      "name": "coverage home present",
+      "ok": false
+    },
+    {
+      "name": "guide gaps distinguished from user progress",
+      "ok": false
+    },
+    {
+      "name": "book radar displayed",
+      "ok": false
+    },
+    {
+      "name": "future calendar warned and masked",
+      "ok": false
+    },
+    {
+      "name": "explicit reveal displays future event",
+      "ok": false
+    },
+    {
+      "name": "month navigation resets reveal",
+      "ok": false
+    },
+    {
+      "name": "Missables follows the selected month and keeps unsupported future windows out of view",
+      "ok": false
+    },
+    {
+      "name": "boss spoiler warning",
+      "ok": false
+    },
+    {
+      "name": "four focused dashboard tabs with Plan selected by default",
+      "ok": false
+    },
+    {
+      "name": "default home is the usable Daily Plan",
+      "ok": false
+    },
+    {
+      "name": "plan tools present",
+      "ok": false
+    },
+    {
+      "name": "daily plan has a structured day-at-a-glance overview",
+      "ok": false
+    },
+    {
+      "name": "daily plan separates editable time slots and guide candidates",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan preserves an existing saved activity note without a redundant time-slot checkbox",
+      "ok": false
+    },
+    {
+      "name": "daily plan labels candidate locations and guide conditions",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan hides empty unindexed-date fallback text in a collapsed disclosure",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan date browsing does not change the tracked save date",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan provides previous/next and calendar navigation",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan future preview respects the seven-day detail boundary",
+      "ok": false
+    },
+    {
+      "name": "Returning from Plan preview restores the save date view",
+      "ok": false
+    },
+    {
+      "name": "daily plan makes missing information and partial shopping/job coverage explicit",
+      "ok": false
+    },
+    {
+      "name": "June daybook data appears in daily plan",
+      "ok": false
+    },
+    {
+      "name": "late-summer daybook data appears in daily plan",
+      "ok": false
+    },
+    {
+      "name": "September daybook data appears in daily plan",
+      "ok": false
+    },
+    {
+      "name": "October daybook data appears in daily plan",
+      "ok": false
+    },
+    {
+      "name": "November daybook data appears in daily plan",
+      "ok": false
+    },
+    {
+      "name": "Plan labels dates without a date-specific daybook in a collapsed disclosure",
+      "ok": false
+    },
+    {
+      "name": "battle tools present",
+      "ok": false
+    },
+    {
+      "name": "collect tools present",
+      "ok": false
+    },
+    {
+      "name": "build panel",
+      "ok": false
+    },
+    {
+      "name": "level panel labels curated Persona picks as provisional role-based guidance, not a complete ranking",
+      "ok": false
+    },
+    {
+      "name": "Persona index exposes all 205 ingredient names for lookup",
+      "ok": false
+    },
+    {
+      "name": "Out-of-scope Persona names remain searchable but are labelled summary-only",
+      "ok": false
+    },
+    {
+      "name": "Persona index distinguishes 90 full profiles from the 205-entry ingredient index",
+      "ok": false
+    },
+    {
+      "name": "home returns to the Daily Plan",
+      "ok": false
+    },
+    {
+      "name": "June book audit covers all dates and the Quest20 book reward",
+      "ok": false
+    },
+    {
+      "name": "June 30-day audit has zero unresearched rows",
+      "ok": false
+    },
+    {
+      "name": "Phone and invitation research preserves all full-grid audit rows",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan shows July 2 phone-trigger provenance within seven days",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan shows July 15 route-specific phone conditions within seven days",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan renders the newly indexed July 2 Naoki evening candidate on its date",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan renders July 31 Yukiko and Chie candidates inside the seven-day window",
+      "ok": false
+    },
+    {
+      "name": "Post-Void Quest omelette answer is surfaced as a conditional trigger, not a fixed-date event",
+      "ok": false
+    },
+    {
+      "name": "August/September data module is loaded and offline cached",
+      "ok": false
+    },
+    {
+      "name": "August future month stays spoiler-gated at the May 23 checkpoint",
+      "ok": false
+    },
+    {
+      "name": "August date details appear only after explicit future reveal",
+      "ok": false
+    },
+    {
+      "name": "September future month stays gated when reveal is reset",
+      "ok": false
+    },
+    {
+      "name": "September selected-date detail is available only after explicit reveal",
+      "ok": false
+    },
+    {
+      "name": "August/September selected-date UI remains generic Arcana-only",
+      "ok": false
+    },
+    {
+      "name": "May daybook shows source verification",
+      "ok": false
+    },
+    {
+      "name": "May selected-date card shows concise guide comparison labels",
+      "ok": false
+    },
+    {
+      "name": "Combat exposes generic enemy reference data without requiring Seen flags",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan shows current-day missable details without encounter confirmation",
+      "ok": false
+    },
+    {
+      "name": "Plan shows named June daytime and nighttime candidates",
+      "ok": false
+    },
+    {
+      "name": "Calendar selected-date detail uses date-specific candidate arrays",
+      "ok": false
+    },
+    {
+      "name": "Plan shows July study activities with the named candidates",
+      "ok": false
+    },
+    {
+      "name": "October/November overview and offline cache are integrated",
+      "ok": false
+    },
+    {
+      "name": "October future date stays spoiler-gated at the May 23 checkpoint",
+      "ok": false
+    },
+    {
+      "name": "October detail appears only after explicit future reveal",
+      "ok": false
+    },
+    {
+      "name": "November overview remains spoiler-gated when future reveal is reset",
+      "ok": false
+    },
+    {
+      "name": "Quick Reference uses the seven-day reminder detail boundary",
+      "ok": false
+    },
+    {
+      "name": "Quick Reference app version and offline cache match",
+      "ok": false
+    },
+    {
+      "name": "Social Link page separates identity, rank, schedule and answers into four columns",
+      "ok": false
+    },
+    {
+      "name": "Persona level guide shows names while protecting unconfirmed build details",
+      "ok": false
+    },
+    {
+      "name": "Persona shortlist cites only registered profile sources and avoids unregistered build-guide links",
+      "ok": false
+    },
+    {
+      "name": "Skill coach shows Persona names but protects unconfirmed build details",
+      "ok": false
+    },
+    {
+      "name": "Combat displays generic enemy level and HP without Seen confirmation in an available dungeon",
+      "ok": false
+    },
+    {
+      "name": "Later-area boss card remains generic after reaching the area",
+      "ok": false
+    },
+    {
+      "name": "Social Link answer finder uses tracked next-rank values",
+      "ok": false
+    },
+    {
+      "name": "Basketball branch data is shown only for the selected sports club",
+      "ok": false
+    },
+    {
+      "name": "Unselected sports branch answers stay hidden",
+      "ok": false
+    },
+    {
+      "name": "Music branch data is shown only for the selected cultural club",
+      "ok": false
+    },
+    {
+      "name": "Unselected cultural branch answers stay hidden",
+      "ok": false
+    },
+    {
+      "name": "Stat-gated best answer and viable alternative appear together",
+      "ok": false
+    },
+    {
+      "name": "Matching Arcana Persona multiplier is separate from base CP",
+      "ok": false
+    },
+    {
+      "name": "Answer finder does not guarantee rank-up from optimal answers",
+      "ok": false
+    },
+    {
+      "name": "Rank selector can target a specific indexed rank",
+      "ok": false
+    },
+    {
+      "name": "Story-gated future rank stays behind seven-day boundary",
+      "ok": false
+    },
+    {
+      "name": "Hermit uses quest progression instead of fabricated dialogue",
+      "ok": false
+    },
+    {
+      "name": "Story, quest and disputed rank data are labelled instead of guessed",
+      "ok": false
+    },
+    {
+      "name": "Magician next-rank answers are source-backed",
+      "ok": false
+    },
+    {
+      "name": "Nanako next-rank answers retain the disputed Expression gate",
+      "ok": false
+    },
+    {
+      "name": "Adachi rank 2→3 preserves full prompt wording and all source-listed dialogue alternatives",
+      "ok": false
+    },
+    {
+      "name": "A stat-locked zero-point alternative is not mislabeled as the highest answer",
+      "ok": false
+    },
+    {
+      "name": "A genuinely higher stat-gated answer is marked as locked top choice",
+      "ok": false
+    },
+    {
+      "name": "The new records retain base CP and the existing separate 1.51× multiplier note",
+      "ok": false
+    },
+    {
+      "name": "Hierophant rank 4→5 displays tied top choices, its Expression 4 gate and single-source confidence",
+      "ok": false
+    },
+    {
+      "name": "Magician rank 5→6 becomes available at the correct saved rank",
+      "ok": false
+    },
+    {
+      "name": "Nanako rank 4→5 shows its Expression 5 gate and preserves the Understanding-locked 15 CP answer",
+      "ok": false
+    },
+    {
+      "name": "Jester rank 4→5 displays every source-listed prompt and alternative",
+      "ok": false
+    },
+    {
+      "name": "Full-game study, hangout, day-off and classroom/cooking research update aggregate classifications without collapsing source states",
+      "ok": false
+    },
+    {
+      "name": "June 1 and June 11 bookstore entries are cross-checked while separating original Persona 4 from Golden dates",
+      "ok": false
+    },
+    {
+      "name": "July 16 Daily Plan shows study candidates and source-conflict details within the seven-day window",
+      "ok": false
+    },
+    {
+      "name": "Explicit future-answer toggle reveals additional academic/cooking records without changing saved progress",
+      "ok": false
+    },
+    {
+      "name": "May–June audit matrix reflects the completed May hangout/shop audit and retains exactly 507 rows",
+      "ok": false
+    },
+    {
+      "name": "Wider calendar audit summary matches the 306-date, 3,978-row full-grid matrix",
+      "ok": false
+    },
+    {
+      "name": "RC3 header, fallback and footer labels match the release cache",
+      "ok": false
+    },
+    {
+      "name": "App and service-worker versions are bumped for RC3",
+      "ok": false
+    },
+    {
+      "name": "Early evidence classifications retain the 42-cell study completion and May 2 source conflict",
+      "ok": false
+    },
+    {
+      "name": "August 26/28/29 Daily Plan surfaces exact Nanako homework answers and conditional invitations",
+      "ok": false
+    },
+    {
+      "name": "Full 3,978-cell status totals reconcile across the early, preserved baseline and late batches",
+      "ok": false
+    },
+    {
+      "name": "May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe",
+      "ok": false
+    },
+    {
+      "name": "July 15 phone invitation reminder is surfaced in the seven-day critical window",
+      "ok": false
+    },
+    {
+      "name": "Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate",
+      "ok": false
+    },
+    {
+      "name": "December central coverage totals reconcile the wiki-backed December classifications",
+      "ok": false
+    },
+    {
+      "name": "December seasonal invitation metadata appears within seven days and remains hidden at eight days",
+      "ok": false
+    },
+    {
+      "name": "Quest Journal All tab makes the full 69-quest set discoverable",
+      "ok": false
+    },
+    {
+      "name": "All 69 quest entries remain discoverable even when a detail contains a protected story identity",
+      "ok": false
+    },
+    {
+      "name": "Rescue Tracker lists all six indexed absolute rescue deadlines without inventing additional dates",
+      "ok": false
+    },
+    {
+      "name": "Rescue Tracker separates the December 22 recommended clear from the December 24 absolute deadline",
+      "ok": false
+    },
+    {
+      "name": "Future December recommended-clear detail remains hidden until within seven days",
+      "ok": false
+    },
+    {
+      "name": "Rescue Tracker keeps future dungeon details behind the seven-day boundary while retaining deadline dates",
+      "ok": false
+    },
+    {
+      "name": "Mobile quick navigation provides direct Plan access and selected-state semantics",
+      "ok": false
+    },
+    {
+      "name": "Missables automatically show the selected month and its registered opportunities",
+      "ok": false
+    },
+    {
+      "name": "Missables month filter follows a changed in-game date",
+      "ok": false
+    },
+    {
+      "name": "Combat reference separates level and HP and removes the Seen checklist",
+      "ok": false
+    },
+    {
+      "name": "Inventory exposes the eight researched Daidara unlocks without adding inventory tracking",
+      "ok": false
+    },
+    {
+      "name": "Skill coach supports indexed Personas beyond the six curated starter builds",
+      "ok": false
+    },
+    {
+      "name": "Persona Index selection opens the chosen summary-only Persona instead of falling back to Izanagi",
+      "ok": false
+    },
+    {
+      "name": "Social Link planning shows an already-planned state and the recorded Persona bonus without inferring equipment",
+      "ok": false
+    }
+  ]
+}
+/mnt/data/b11/repo/tests/smoke.cjs:1821
+if(failed.length)throw Error('Smoke tests failed');
+                 ^
+
+Error: Smoke tests failed
+    at Object.<anonymous> (/mnt/data/b11/repo/tests/smoke.cjs:1821:24)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.16.0

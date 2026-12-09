@@ -1,0 +1,18 @@
+WebKit executable installed: False
+PASS touch menu opens and closes
+PASS touch navigation and 390px overflow Calendar
+PASS touch navigation and 390px overflow Library
+PASS touch navigation and 390px overflow Personas
+PASS touch navigation and 390px overflow Inventory
+PASS touch navigation and 390px overflow My save
+PASS touch navigation and 390px overflow Today
+PASS read-only calendar taps do not write saved bytes
+PASS import cancel preserves synthetic bytes
+PASS real file input imports synthetic save and retains unknown fields
+PASS actual browser download bytes match current state
+PASS malformed roster file rejected without overwriting stored save
+PASS Malformed quantity import leaves prior save intact
+PASS Failed persistence cannot announce a completed replacement
+PASS Failed recovery preserves protected raw bytes for export
+PASS Separate working-session download preserves protected original bytes
+Page errors: []

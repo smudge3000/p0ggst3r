@@ -1,0 +1,87 @@
+[
+  {
+    "group": "batch6",
+    "label": "Disputed book titles not shown before earliest listed stock",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Earliest disputed stock displayed as conditional not confirmed",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Competing stock date outside seven days stays masked",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Competing date visible within seven days",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Original collection key preserves owned status",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Owned disputed title excluded from shopping reminder",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Disputed date reminder never shown for future day",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Reached optional homework is metadata-only",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Answer finder DOM excludes protected homework wording",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Global search has no protected homework answer hit",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Stable cooking section exists without claiming an unindexed dated meal",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Unrecorded item quantities remain unknown",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Explicit zero is a recorded quantity",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Coverage distinguishes three profile categories",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Recovered entry opens a selected research profile, not summary-only",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "New quest provenance retains alternate date caveats",
+    "ok": true
+  },
+  {
+    "group": "batch6",
+    "label": "Storage key unchanged",
+    "ok": true
+  }
+]

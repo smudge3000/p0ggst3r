@@ -1,0 +1,202 @@
+[
+  {
+    "group": "batch9",
+    "label": "Failed reset leaves current save, extension fields, bytes and history unchanged",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Cancel reset preserves current save and history",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Successful reset persists a fresh save only after write",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Undo after successful reset restores entire old save including extension",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Failed undo does not consume history or roll visible state backward",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Undo can be retried successfully after storage returns",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Failed explicit reset preserves raw backup and automatic-write protection",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Protected original has a separate working-session export control",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Undo cannot overwrite protected original storage",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Explicit successful reset releases raw backup protection after storage write",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Ordinary edit remains exportable in memory with visible storage warning",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Next successful ordinary write persists working state and clears warning",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Note-only edit updates warning without destroying active editor",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Successful note edit clears warning and persists note without replacing input",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Malformed nested task rejected before rendering",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Malformed book status rejected before rendering",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Malformed legacy floor progress rejected before rendering",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Malformed known quest status rejected before replacement",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Legacy task, status, numeric string and nested extension fields preserved",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-05-26",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-06-10",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-08-01",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-09-01",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-10-01",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Calendar still masks future details after obsolete reveal flag 2011-11-01",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Obsolete answer-future flag cannot reveal future records",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Both July exam dates remain restricted in calendar slot logic",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Detailed planner retains supporting recommendations, rescue and deadline references",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Legacy detailed planner still separates note editor from candidate checklist",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Detailed planner collapses seven-day reference by default",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Partial daybook remains collapsed and explicitly distinguishes missing evidence",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Compact planner candidate rows include actionable location or condition metadata",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Previous/next, open calendar and return-to-today controls preserve actual date",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Returning from preview clears preview without save write",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Current radar uses seven-day metadata rather than unrestricted month detail",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Private rescue index retains exactly six original deadline records without showing future objective dates",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Original structured profiles, recovered profiles and ingredient index retain distinct denominators",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Unconfirmed protected Persona identities are not visible as selection buttons",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Recovered Persona lookup selects exact target without defaulting to another profile",
+    "ok": true
+  },
+  {
+    "group": "batch9",
+    "label": "Full private quest index retained while unreached titles excluded from rendered journal",
+    "ok": true
+  }
+]

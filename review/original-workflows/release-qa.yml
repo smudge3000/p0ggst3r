@@ -1,0 +1,42 @@
+name: Inaba release candidate QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['release/**']
+permissions:
+  contents: read
+jobs:
+  release-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/release-static.cjs
+      - run: node tests/preview-smoke.cjs
+  release-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .qa-base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - name: Generate loopback TLS certificate
+        run: openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/inaba-release.key -out /tmp/inaba-release.crt -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' -days 1
+      - name: Test release on synthetic saved progress and offline cache
+        env:
+          INABA_TLS_KEY: /tmp/inaba-release.key
+          INABA_TLS_CERT: /tmp/inaba-release.crt
+          INABA_BASELINE_DIR: ${{ github.event_name == 'pull_request' && format('{0}/.qa-base', github.workspace) || '' }}
+        run: node tests/release-browser.cjs

@@ -1,0 +1,70 @@
+{
+  "result": [
+    {
+      "group": "batch12",
+      "label": "Reached legacy plan has exact archived daytime candidate in afternoon, evening candidate in evening, and the conditional source in both slots",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Ordinary reached legacy candidates retain explicit conditional status and separate slots",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Current dashboard exposes four semantic columns for identity, manual rank and Persona, availability, and choices or answers",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Reached rank row has distinct editable rank, schedule and current-rank reference cells",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Desktop dashboard renders four horizontally distinct cells with no document-level overflow",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Known-name-only row still withholds personal schedule and answers, not automatic encounter confirmation",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Reached automatic story progression explicitly labels its non-dialogue category and omits generic base CP advice",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Reached quest progression remains labelled with reporting-time caveat, not dialogue CP advice",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Gated metadata remains conditional and explicitly says no universal dialogue recommendation, without CP advice",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Disputed dialogue retains independent source disagreement and base CP uncertainty, not an invented verified conclusion",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Social Links daily schedule shows protected group opportunity only as neutral metadata",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Protected optional group source record remains byte-equivalent at runtime",
+      "ok": true
+    },
+    {
+      "group": "batch12",
+      "label": "Reached ordinary study retains actual archived candidate and XBSX provenance, not blanket suppression",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

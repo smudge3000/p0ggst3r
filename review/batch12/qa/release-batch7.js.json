@@ -1,0 +1,87 @@
+[
+  {
+    "group": "batch7",
+    "label": "All three optional homework records stay metadata-only across nine routes",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Separate fields of explicitly optional legacy event not exposed",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Reviewed neutral optional labels retained",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Independent nonoptional slot fact preserved in mixed record",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Legacy planner retains aggregate upcoming-request notice",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Legacy planner masks future quest titles and objectives",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Obsolete reveal flag cannot expose future quest details",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Far-future quest projection remains empty",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Legacy Skills shortcut routes to working Builds tab",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Normal reached answer initially displayed",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Reveal checkbox closes individual normal answers",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Native reveal opens only selected answer",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Unchecking reveal returns ordinary answers",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Reveal checkbox never exposes optional homework",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Malformed roster names rejected before loading or importing",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Legacy roster with valid name and unknown fields remains compatible",
+    "ok": true
+  },
+  {
+    "group": "batch7",
+    "label": "Confirmed game-date change clears transient prompt confirmations",
+    "ok": true
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "group": "batch11",
+    "label": "Today links to guide coverage and distinguishes unindexed time slots from missed actions",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Future preview hides current guide-gap and optional-reminder panels, preserves save bytes",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Known time slots are not described as missing in Today coverage",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Previously unlisted indexed phone date appears exactly seven days ahead, only as metadata",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Multiple optional categories on a date are deduplicated into one row",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Eight-day phone reminder stays absent even if present in the private record",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Seven-day indexed evening-hangout opportunity is neutral and does not disclose candidate names",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Eight-day indexed evening-hangout metadata is absent",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Seasonal invitation metadata remains conditional and appears inside exactly seven days",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Seasonal invitation metadata remains absent eight days ahead",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Original reward disagreement retained with neutral separate invitation metadata",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Optional homework stays metadata-only on indexed date 2011-08-26",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Optional homework stays metadata-only on indexed date 2011-08-28",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Optional homework stays metadata-only on indexed date 2011-08-29",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Reached optional day-off and evening categories stay separate and conditional",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Within-window phone source and conflict/conditional classification remain in the archived datebook",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Legacy datebook seven-day evening metadata category preserved without candidate names in its optional panel",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Legacy seasonal date-invitation metadata inside boundary without exact trigger prose",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Legacy seasonal date-invitation metadata outside boundary absent",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Selected reached June date shows exact archived eligible evening candidate and conditional source",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Same reached date calendar separates eligible day and night candidates, not generic weekly list",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Exact disputed incoming Justice transition retains archived gated wording without misassigning next-rank entrance gate",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Following transition explicitly separates corroborated incoming gate",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "All ten level bands list only eligible generic role picks, with no recipe or story unlock detail",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "All ten level bands cite exactly the registered reference families and distinguish editorial guidance",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Neither main nor optional encounter tactics appear before explicit lookup",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Reached main encounter tactics render exactly from the archived record after explicit lookup",
+    "ok": true
+  },
+  {
+    "group": "batch11",
+    "label": "Optional return encounter requires independent lookup and shows its own tactics, not main encounter completion",
+    "ok": true
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "group": "exact-reconciliation",
+    "label": "Magician exact current-rank wording and every source-listed answer retained",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Matching-Arcana multiplier separate, no guaranteed rank-up",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Wrong linked rank rejected; exact rank wording used separately",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Higher stat-gated answer and viable alternative both labelled",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Meeting saved stat gate changes best available label, not rank",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Disputed entrance gate is visible and locked zero-point choice is not top",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Tied source maxima and rank gate retain evidence confidence",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Rank 5 to 6 uses all exact indexed prompts, not prior rank",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reviewed mixed-rank record suppresses misassigned prompts and retains viable stat-gated choice",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Jester exact rank 2 includes all independently indexed safe prompts and alternatives",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Jester exact rank 4 includes all independently indexed safe prompts and alternatives",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Hermit uses quest report, no fabricated dialogue table",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Time-gate from exact rank applies even if working table has no linked ID",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Selected branch has explicit source disclosure",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Changed club does not reuse prior disclosure",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Music branch has exact source record and separate disclosure",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Changed cultural branch does not reuse prior disclosure",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached May daybook has activity index, two periods and comparison labels",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Future May day has weather only, no candidate details or cooking",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-06-10",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-06-10",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-07-12",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-07-12",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-08-23",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-08-23",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-09-02",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-09-02",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-10-12",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-10-12",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached date-specific candidate index 2011-11-01",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Retained detailed datebook has evidence and conditions 2011-11-01",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Empty inventory distinguishes unknown from zero",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Reached cooking and book radar are discoverable",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Terminology variant hidden before target confirmation",
+    "ok": true
+  },
+  {
+    "group": "exact-reconciliation",
+    "label": "Confirmed target exposes selected skill terminology disagreement",
+    "ok": true
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "status": "review inventory only, no license/permission obtained",
+  "embedded_data_counts": {
+    "rcData": {
+      "enemies": 237,
+      "chests": 67,
+      "materials": 220,
+      "gear": 519,
+      "cons": 89,
+      "fish": 9,
+      "seeds": 8,
+      "social": 36,
+      "projects": 4,
+      "fixed": 17,
+      "triples": 14
+    },
+    "rc2Data": {
+      "party": 21,
+      "profiles": 115,
+      "social": 225,
+      "wording": 51,
+      "quests": 69,
+      "discoveries": 34,
+      "projects": 4,
+      "concepts": 7,
+      "triples": 14,
+      "pairs": 6,
+      "transfers": 17,
+      "shuffle": 10,
+      "workflows": 12,
+      "ailments": 9,
+      "requests": 9
+    },
+    "p13Overlay": 232,
+    "phase1June": 30,
+    "p13Picks": 92,
+    "p13Transfers": 30,
+    "p14DayMeta": 262,
+    "p14BossData": 39
+  },
+  "highest_priority": [
+    "index.html: inline recovered rank wording, profile/encounter data, monthly prose, item routes and other embedded research",
+    "data/social-progression.js: expanded source-listed prompts/choices and source notes",
+    "tests/release-contract.js, tests/release-reconciliation.js, tests/smoke.cjs: source text and prompt/answer fixtures must be reviewed with runtime data",
+    "data/bathhouse.js and data/expansion.js: compare changed entries to existing baseline"
+  ],
+  "rule": "No new gameplay data introduced in batch 2. Independently authored code and factual mechanics may be reusable subject to authorship and applicable licenses; exact dialogue, guide expression and compiled source data remain uncleared. Preserve originals privately."
+}

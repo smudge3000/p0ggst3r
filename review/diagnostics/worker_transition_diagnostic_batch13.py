@@ -47,7 +47,7 @@ def main():
                 self.send_error(404); return
             body = target.read_bytes()
             self.send_response(200); self.send_header('Content-Type', MIME.get(target.suffix,'application/octet-stream')); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
-        def log_message(self, *_): pass
+        def log_message(self, fmt, *args): print('HTTP SERVER', fmt % args, flush=True)
     server = ThreadingHTTPServer(('127.0.0.1',0), Handler)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); tls.load_cert_chain(str(opts.tls_cert), str(opts.tls_key)); server.socket = tls.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -64,10 +64,21 @@ def main():
                 ctx = browser.new_context(ignore_https_errors=True, service_workers='allow', viewport={'width':390,'height':844})
                 monitor = ctx.new_page(); monitor.goto(origin.replace(SCOPE,'/qa-monitor/')); assert not monitor.evaluate('()=>!!navigator.serviceWorker.controller')
                 def load():
-                    pg = ctx.new_page(); pg.on('dialog',lambda d:d.accept()); pg.set_default_timeout(20000); pg.goto(origin); pg.wait_for_selector('body:not(.not-ready)'); return pg
+                    pg = ctx.new_page(); pg.on('dialog',lambda d:d.accept()); pg.set_default_timeout(20000)
+                    pg.on('console',lambda m: print('BROWSER CONSOLE',m.type,m.text,flush=True))
+                    pg.on('pageerror',lambda e: print('BROWSER PAGEERROR',str(e),flush=True))
+                    pg.on('requestfailed',lambda r: print('BROWSER REQUEST_FAILED',r.url,r.failure,flush=True))
+                    pg.on('response',lambda r: print('BROWSER RESPONSE',r.status,r.url,r.headers.get('content-type','')) if '/sw.js' in r.url or r.status>=400 else None)
+                    pg.goto(origin); pg.wait_for_selector('body:not(.not-ready)')
+                    probe=pg.evaluate('''async()=>({href:location.href,protocol:location.protocol,isSecureContext,readyState:document.readyState,serviceWorkerSupported:'serviceWorker' in navigator,controller:navigator.serviceWorker?.controller?.scriptURL||null,registrations:(await navigator.serviceWorker?.getRegistrations?.()||[]).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state})),swFetch:await fetch('./sw.js').then(async r=>({status:r.status,type:r.headers.get('content-type'),url:r.url,bytes:(await r.text()).length})).catch(e=>({error:String(e)}))})''')
+                    print('PAGE DIAGNOSTIC',json.dumps(probe,sort_keys=True),flush=True); return pg
                 def raw(pg): return pg.evaluate('(k)=>localStorage.getItem(k)',KEY)
                 def expect_release(pg, rel):
+                    pre=pg.evaluate('''async()=>({controller:navigator.serviceWorker.controller?.scriptURL||null,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state}))})''')
+                    print('PRE-WAIT WORKER STATE',json.dumps(pre,sort_keys=True),flush=True)
                     pg.wait_for_function('''async ({cache,prefix})=>{const r=await navigator.serviceWorker.getRegistration();const keys=await caches.keys();return !!navigator.serviceWorker.controller && r?.active?.state==='activated' && keys.includes(cache) && !keys.some(k=>k.startsWith(prefix)&&k!==cache)}''',arg={'cache':rel['cache'],'prefix':PREFIX},timeout=30000)
+                    post=pg.evaluate('''async()=>({controller:navigator.serviceWorker.controller?.scriptURL||null,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,installing:r.installing?.state,waiting:r.waiting?.state}))})''')
+                    print('POST-WAIT WORKER STATE',json.dumps(post,sort_keys=True),flush=True)
                     pg.reload(); pg.wait_for_selector('body:not(.not-ready)')
                     debug = pg.evaluate('''async ({cache})=>{const c=await caches.open(cache);const regs=await navigator.serviceWorker.getRegistrations();return {cacheNames:await caches.keys(),selectedCacheKeys:(await c.keys()).map(r=>r.url),registration:regs.map(r=>({scope:r.scope,activeState:r.active?.state,activeScript:r.active?.scriptURL,waitingState:r.waiting?.state,installingState:r.installing?.state})),controller:navigator.serviceWorker.controller?.scriptURL||null,controllerState:navigator.serviceWorker.controller?.state||null}}''',{'cache':rel['cache']})
                     print('CACHE DEBUG', json.dumps(debug, sort_keys=True), flush=True)

@@ -17,6 +17,7 @@ a.state.quest={...(a.state.quest||{})};
 for(const id of unlockQuestIds)a.state.quest[id]='Accepted';
 a.state.reveal=a.state.reveal||{};
 a.state.reveal.confirmedIdentities=[...new Set([...(a.state.reveal.confirmedIdentities||[]),...a.spoilerIdentityCatalog().map(x=>x.name)])];
+a.setDate('2012-01-11');
 capture.inventoryAllActive=a.inv();
 a.state.quest=savedQuestStatuses;
 check("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"`);
@@ -24,8 +25,8 @@ const postVoidMarker="const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDate
 if(!source.includes(postVoidMarker))throw new Error('Post-Void assertion marker changed; review probe.');
 source=source.replace(postVoidMarker,postVoidMarker+`
 capture.postVoidFlags={
- conditionalTrigger:a.spoilerSafeHtml(a.dailyPlanDatebookContent('2011-08-01')).includes('Only after Void Quest clear'),
- nonFixedDate:a.spoilerSafeHtml(a.dailyPlanDatebookContent('2011-08-01')).includes('not tied to a fixed calendar date'),
+ conditionalTrigger:b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01')).includes('Only after Void Quest clear'),
+ nonFixedDate:b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01')).includes('not tied to a fixed calendar date'),
  protectedAnswerPresent:postVoidAnswerPlan.includes('Asian American, soy flavored'),
  answerPointTwoPresent:postVoidAnswerPlan.includes('+2'),
  answerPointThreePresent:postVoidAnswerPlan.includes('+3')

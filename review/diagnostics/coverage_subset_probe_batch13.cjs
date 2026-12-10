@@ -28,7 +28,37 @@ capture.data = {
   bookCells: ['2011-05-20','2011-06-01'].map(date => {
     const row = a.calendarCoverageForDate(date).categories.find(x=>x.key==='books');
     return {date,status:row?.status,applicability:row?.applicability,detail:row?.detail,sources:row?.sources};
-  })
+  }),
+  aggregateCategories: Object.fromEntries(['classroomCooking','phoneInvitations','invitationTriggers','optionalOutings'].map(key=>[key,fullCoverageSummary.byCategory[key]])),
+  octoberProjection: (() => {
+    const sourceRows = octoberMonthClosureAudit.dateCells || [];
+    const liveRows = sourceRows.map(cell => {
+      const row = a.calendarCoverageForDate(cell.date).categories.find(x=>x.key===cell.category);
+      return {date:cell.date,category:cell.category,before:cell.status,after:row?.status,sources:row?.sources||[],sourceDetail:cell.detail,projectedDetail:row?.detail};
+    });
+    return {
+      sourceCellCount:sourceRows.length,
+      sourceStatusTotals:octoberMonthClosureAudit.statusTotals,
+      liveStatusTotals:Object.fromEntries(Object.keys(octoberMonthClosureAudit.statusTotals).map(status=>[status,liveRows.filter(row=>row.after===status).length])),
+      changedCells:liveRows.filter(row=>row.before!==row.after)
+    };
+  })(),
+  novemberProjection: (() => {
+    const sourceRows = novemberMonthClosureAudit.sourceDateCells || [];
+    const projectedRows = novemberMonthClosureAudit.dateCells || [];
+    const projectedByKey = new Map(projectedRows.map(cell=>[cell.date+'|'+cell.category,cell]));
+    const changedCells = sourceRows.flatMap(cell => {
+      const row=projectedByKey.get(cell.date+'|'+cell.category);
+      return row && row.status!==cell.status ? [{date:cell.date,category:cell.category,before:cell.status,after:row.status,sources:cell.sources,projectedSources:row.sources,sourceDetail:cell.detail,projectedDetail:row.detail}] : [];
+    });
+    return {
+      sourceStatusTotals:novemberMonthClosureAudit.sourceStatusTotals,
+      projectedStatusTotals:novemberMonthClosureAudit.statusTotals,
+      changedCellCount:changedCells.length,
+      changedByCategory:Object.fromEntries([...new Set(changedCells.map(row=>row.category))].map(key=>[key,changedCells.filter(row=>row.category===key).length])),
+      requested45:changedCells.filter(row=>['fusionForecast','optionalOutings','walkthroughReferences','missables','books','jobShifts'].includes(row.category))
+    };
+  })()
 };
 `;
 source = source.replace(priorMarker, priorMarker + observation);

@@ -1526,6 +1526,16 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
 
  b.state.date=priorDate;
  check('October 23 phone caller, trigger, receipt, separate Ride branch and unresolved Rise marker are integrated as metadata within seven days only',oct23Plan.includes('Chie if her Social Link is below max')&&oct23Plan.includes('Rise instead if Chie')&&oct23Plan.includes('exact prior trigger is not established')&&oct23Plan.includes('separate Ride branch')&&oct23Plan.includes('Phone1 and Phone2')&&oct23Plan.includes('not direct North American Nintendo Switch capture')&&oct23Calendar.includes('Phone invitation · conditional metadata')&&!oct23Plan.includes('Chariot Social Link activity')&&!oct23Hidden.includes('Caller branch'));
+{
+ const priorDate=b.state.date;
+ b.state.date='2011-12-16';
+ const dec23=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-23'));
+ const dec24=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-24'));
+ const dec23Start=dec23.indexOf('Seasonal date-invitation trigger');
+ const dec23Section=dec23.slice(dec23Start,dec23Start+2400);
+ b.state.date=priorDate;
+ check('December 23 keeps invitation eligibility, trigger, receipt, acceptance, event availability and completion separate from the December 24 event and dungeon deadlines',dec23Section.includes('Eligibility')&&dec23Section.includes('Trigger')&&dec23Section.includes('Receipt')&&dec23Section.includes('Acceptance')&&dec23Section.includes('Event availability')&&dec23Section.includes('Completion')&&dec23Section.includes('Separate Dec24 event')&&dec23Section.includes('Dec22 conservative recommended-clear cutoff')&&dec23Section.includes('Dec24 absolute rescue deadline')&&dec24.includes('Separate December 24 event · conditional metadata')&&!/Chie|Rise|Yukiko|Naoto/.test(dec23Section));
+}
 }
 {
  const before=JSON.parse(JSON.stringify(b.state));

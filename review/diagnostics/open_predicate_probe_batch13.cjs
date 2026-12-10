@@ -156,5 +156,6 @@ const safeResult={
   syntheticAllEightAccepted:{headingPresent:capture.inventoryAllActive.includes('Daidara material-sale unlocks'),unlockCountInHeading:unlockHeadingCount,questIdAttributeCount:activeIds.length,unlockQuestIds:activeIds,uniqueQuestCount:new Set(activeIds).size,q66Visible:capture.inventoryAllActive.includes('Q66'),animalSlippersRouteVisible:capture.inventoryAllActive.includes('Animal Slippers'),expectedEightQuestIdsPresent:[31,33,34,46,47,62,63,66].every(id=>activeIds.includes(id)),silverLumpExtraQuantityPresent:capture.inventoryAllActive.includes('Silver Lump +1'),vidarReferencePresent:capture.inventoryAllActive.includes('Vidar'),journalStatusExplanationPresent:capture.inventoryAllActive.includes('Only currently open / available quests in your saved Quest Journal are listed')}
  }
 };
-if(safeResult.historicalStrict.total!==1189||safeResult.historicalStrict.failed!==161)throw new Error('Historical baseline changed; stop and review.');
+if(safeResult.historicalStrictBaseline.total!==1189||safeResult.historicalStrictBaseline.failed!==161)throw new Error('Protected historical baseline changed; stop and review.');
+if(safeResult.currentCandidateSmoke.total!==1194||safeResult.currentCandidateSmoke.failedCount!==161)throw new Error('Current candidate smoke totals changed; stop and review.');
 console.log(JSON.stringify(safeResult,null,2));

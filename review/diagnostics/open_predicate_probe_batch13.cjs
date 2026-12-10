@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createRequire}=require('node:module');
 const smokePath=path.resolve(process.cwd(),'tests/smoke.cjs');
 let source=fs.readFileSync(smokePath,'utf8');
-const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,targets:null};
+const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,novemberDateSpecific:null,targets:null};
 const inventoryMarker='a.go("Inventory");\ncheck("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"';
 if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker changed; review probe.');
 source=source.replace(inventoryMarker,`a.go("Inventory");
@@ -48,16 +48,19 @@ const phoneMarker="const savedPhoneAuditDate=b.state.date;b.setDate('2011-06-25'
 const phoneReplacement="const savedPhoneAuditDate=b.state.date;b.setDate('2011-06-25');const july2PhoneRaw=b.dailyPlanDatebookContent('2011-07-02');const july2PhonePlan=b.spoilerSafeHtml(july2PhoneRaw);b.setDate('2011-07-08');const july15PhoneRaw=b.dailyPlanDatebookContent('2011-07-15');const july15PhonePlan=b.spoilerSafeHtml(july15PhoneRaw);b.setDate('2011-05-28');const farJuly2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate(savedPhoneAuditDate);";
 if(!source.includes(phoneMarker))throw new Error('July phone predicate marker changed; review probe.');
 source=source.replace(phoneMarker,phoneReplacement+"\ncapture.dateSpecificPhone={\n july2WithinWindow:{rawPhoneMarker:july2PhoneRaw.includes('Phone1 marker'),safePhoneMarker:july2PhonePlan.includes('Phone1 marker'),rawSourceProvenance:july2PhoneRaw.includes('Zoel/GameFAQs'),safeSourceProvenance:july2PhonePlan.includes('Zoel/GameFAQs'),rawPhoneHeading:july2PhoneRaw.includes('Phone invitations'),safePhoneHeading:july2PhonePlan.includes('Phone invitations')},\n july15WithinWindow:{rawFootballRoute:july15PhoneRaw.includes('Football'),safeFootballRoute:july15PhonePlan.includes('Football'),rawBasketballRoute:july15PhoneRaw.includes('Basketball'),safeBasketballRoute:july15PhonePlan.includes('Basketball'),rawSourceMarker:july15PhoneRaw.includes('TenSquare3'),safeSourceMarker:july15PhonePlan.includes('TenSquare3'),rawPhoneHeading:july15PhoneRaw.includes('Phone invitations'),safePhoneHeading:july15PhonePlan.includes('Phone invitations')},\n july2BeyondWindow:{phoneMarkerHidden:!farJuly2PhonePlan.includes('Phone1 marker'),invitationTimingHidden:!farJuly2PhonePlan.includes('Sun invitation timing')}\n};");
+const novemberMarker='check("November 1 Daily Plan answers appear at seven days and stay hidden at eight days",nov1WithinSpoilerWindow.includes("Geometric shapes")&&nov1WithinSpoilerWindow.toLowerCase().includes("california rolls")&&nov1OutsideSpoilerWindow.includes("SPOILER ZONE")&&!nov1OutsideSpoilerWindow.includes("Geometric shapes")&&!nov1OutsideSpoilerWindow.toLowerCase().includes("california rolls"));';
+if(!source.includes(novemberMarker))throw new Error('November 1 spoiler-window predicate marker changed; review probe.');
+source=source.replace(novemberMarker,novemberMarker+"\nconst savedNov22ProbeDate=a.state.date;a.setDate('2011-11-22');const nov22QuestRaw=a.dailyPlanDatebookContent('2011-11-22');const nov22QuestSafe=a.spoilerSafeHtml(nov22QuestRaw);a.setDate(savedNov22ProbeDate);\ncapture.novemberDateSpecific={nov1:{withinWindowClassroom:nov1WithinSpoilerWindow.includes('Geometric shapes'),withinWindowLunch:nov1WithinSpoilerWindow.toLowerCase().includes('california rolls'),outsideWindowSpoilerZone:nov1OutsideSpoilerWindow.includes('SPOILER ZONE'),outsideWindowClassroomHidden:!nov1OutsideSpoilerWindow.includes('Geometric shapes'),outsideWindowLunchHidden:!nov1OutsideSpoilerWindow.toLowerCase().includes('california rolls')},nov22:{rawAssaultSignal:nov22QuestRaw.includes('Assault Signal'),safeAssaultSignal:nov22QuestSafe.includes('Assault Signal'),rawFireSignal:nov22QuestRaw.includes('Fire Signal'),safeFireSignal:nov22QuestSafe.includes('Fire Signal'),rawRoomEntryTrigger:nov22QuestRaw.includes('room-entry trigger'),safeRoomEntryTrigger:nov22QuestSafe.includes('room-entry trigger'),rawActualPrompt:nov22QuestRaw.includes('actual prompt'),safeActualPrompt:nov22QuestSafe.includes('actual prompt')}};");
 const collector='const failed=checks.filter(x=>!x.ok);';
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
-capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off/.test(x.name));
+capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57/.test(x.name));
 `);
 const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -68,6 +71,7 @@ const safeResult={
  dateSpecificPhone:capture.dateSpecificPhone,
  mayDateSpecific:capture.mayDateSpecific,
  juneBookstore:capture.juneBookstore,
+ novemberDateSpecific:capture.novemberDateSpecific,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

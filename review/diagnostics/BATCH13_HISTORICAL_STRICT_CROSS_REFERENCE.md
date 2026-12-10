@@ -368,3 +368,16 @@ For the June 1 interaction, the probe found:
 **Disposition:** this directly confirms the live UI's dungeon-gated shopping conjunct and confirms that the June 1 Books source conflict remains represented in the research model. It does not validate the old assertion's expectation that a separately-labelled bookstore-stock statement appears in that interaction. Keep the historical row partially replaced; do not change the `source_conflict` status or force the old wording into the UI.
 
 No application, research data, historical assertion or expected value was changed.
+
+
+### November 1 / November 22 datebook predicates — Actions run #21
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48597824647
+
+The workflow completed successfully and the unchanged historical-strict baseline remained 1,028/1,189 with 161 failures. The probe emitted boolean marker results only.
+
+- **November 1, seven-day window:** the classroom-answer and lunch-answer markers were absent from spoiler-filtered datebook output. At eight days, the output showed the spoiler-zone boundary and both markers remained hidden. The eligible-window positive conjunct is therefore not demonstrated by the current rendered output; the boundary-negative conjunct is directly demonstrated.
+- **November 22, Quest 57:** both conflicting reward wordings (Assault Signal and Fire Signal) and the room-entry trigger marker were present in raw and spoiler-filtered datebook output. The exact historical “actual prompt” marker was absent from both.
+
+**Disposition:** keep both historical rows partially replaced. November 1 requires a raw-versus-filtered check before attributing the absent eligible-window markers to the content source or spoiler filter. November 22's reward disagreement and trigger metadata are present; the exact “actual prompt” conjunct is not. No protected answer content was emitted or restored. No source classifications, app behavior, historical assertions or expected values were changed.

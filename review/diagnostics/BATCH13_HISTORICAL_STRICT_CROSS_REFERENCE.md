@@ -879,3 +879,74 @@ The current Social Link research records source-listed Base CP and a separate `m
 - Corrected implementation commit `24a9fb342a12f150c7a31e01633d89ad5d66b042`, Actions run #58 (`48650576433`): focused-regressions still reports failure. The structured summary shows the November 1 seven-day assertion moved from failing to passing, but the release reconciliation guard also sees the previously approved December invitation fix; it requires exactly one fixed assertion, so the second independently valid fix prevents the aggregate gate from declaring reconciliation complete. It also reports three projection-drift labels, with zero unexpected new historical failures. The focused job is therefore **not green** and this commit is not release-cleared. Real-browser job was still running at the time of this report update.
 
 No `tests/smoke.cjs` or historical expected values were modified. No canonical gameplay data, source classifications, save schema, or protected branches were changed. The November 1 renderer fix is narrow; all other dispositions above are research/presentation findings, not authorization to expose optional scene content. RC4 remains private HOLD.
+
+
+## Run #59 reconciliation and final targeted datebook correction
+
+### Run #59 — exact historical accounting
+
+Actions run #59 (48650963173) completed with:
+- Baseline: **1,028 / 1,189 passed**, 161 historical failures.
+- Candidate at f12e80d: **1,037 / 1,199 passed**, 162 failures.
+- Two fixed historical assertions: December seasonal invitation metadata and November 1 seven-day Daily Plan answers.
+- Three newly failing aggregate projections were exactly the three already-adjudicated projection-drift assertions.
+- unexpectedNewFailures and missingProjectionDrift were both empty.
+- Real-browser job: **success**.
+
+The focused gate was stale in two places: it only allowed the December fix, and it expected a +8 passed / +2 failed delta. The current candidate already contained ten added focused checks relative to the diagnostic baseline; all ten were passing. The later approved datebook fixes and the three adjudicated aggregate projections changed the net accounting, so the gate was updated to check the actual reviewed deltas rather than suppress or rewrite historical assertions.
+
+### June 1 — selected-date bookstore conflict block added
+
+dailyPlanDatebookContent now includes a dedicated **Bookstore stock · source conflict** block when the selected date falls inside the May 20–June 1 disputed stock window and is inside the existing seven-day detail boundary. It lists the affected titles, preserves the May 20 versus June 1 evidence split, says to check actual stock, and explicitly states that this is one disputed first-stock window rather than two restocks. It does not turn the conditional Dojima shopping interaction into a book-stock prerequisite or change the Golden Calendar's separate June 11 Forever Macho entry.
+
+The Batch 13 coverage-subset probe independently confirms both May 20 and June 1 book cells remain source_conflict / conditional, with the same two titles and the same source qualifications. The separate Dojima dungeon-clear condition remains in the June 1 interaction record.
+
+### July 15 — safe trigger metadata displayed separately; route threshold remains unresolved
+
+The source row confirms a July 15 bedroom-entry phone trigger, a conditional later group-study event, and a route-specific Strength-rank threshold disagreement. The Daily Plan now surfaces a narrowly scoped **Phone invitation · conditional metadata** reminder inside the seven-day window: enter the bedroom before evening activity and check for the conditional invitation; eligibility varies by route and no universal Strength-rank threshold is assumed. It does not expose Football/Basketball route labels, scene/dialogue, choices or outcomes.
+
+Important policy detail: the shared milestoneDisplay projection remains generic (Phone invitation + metadata-only text). The specific bedroom trigger is a separate reviewed datebook metadata block, preserving the browser contract that all optional-milestone projections stay neutral. The July 15 phone trigger and July 17 activity remain separate source records.
+
+### Focused gate and diagnostic snapshot alignment
+
+The focused reconciliation workflow now explicitly whitelists the four independently adjudicated fixes:
+1. Daily Plan current-day missable details without encounter confirmation.
+2. December seasonal invitation metadata within seven days.
+3. July 15 phone invitation reminder in the seven-day window.
+4. November 1 classroom/cooking answers within seven days.
+
+The workflow expects the observed reviewed accounting: **+10 total assertions, +11 passed, and one fewer failure** against the diagnostic base. This reflects ten additional passing focused assertions, four fixed historical assertions, and the three known aggregate projection-drift assertions becoming newly failing. The guard still rejects any other newly failing assertion and still requires all three approved projection-drift labels to remain present. No historical expected value was edited.
+
+The diagnostic-only coverage_subset_probe_batch13.cjs snapshot was refreshed from its old 1,199 / 163 expectation to **1,199 / 160** after the four fixes were confirmed. It continues to run the unchanged tests/smoke.cjs in memory and reports the same coverage arithmetic: 306 dates / 3,978 cells overall; 39 May–June audit dates / 507 cells; 192 prior dates / 2,496 cells; June 390 cells. The historical smoke file and its expected values were not modified in this work.
+
+### Final validation — Actions run #67
+
+Actions run #67 (48653523385), candidate HEAD 45e4e0d2194c64988a780d06d6c353f53325c829, completed **successfully**.
+
+- focused-regressions: **success**.
+  - Historical reconciliation gate: success.
+  - RC4 static release checks: success.
+  - Batch 13 Post-Void / open-predicate probe: success.
+  - Batch 13 coverage-subset probe: success.
+  - Frozen preview integrity: success.
+- real-browser: **success**.
+  - Chromium and WebKit actual-origin save upgrade/reload/rollback, 25 pages, five Persona tabs, spoiler checks, 390px layout and invalid-save guard: passed.
+  - Each engine: release contracts 90/90; reconciliation 15/15; exact reconciliation 35/35; research integrity 28/28; Batch 6 17/17; Batch 7 17/17; Batch 8 27/27; Batch 9 40/40; Batch 10 30/30; Batch 11 28/28; Batch 12 13/13.
+  - Actual HTTPS service-worker install/control and offline reload with saved progress: passed.
+
+Intermediate validation caught and corrected two implementation issues before run #67: the first July 15 projection placement violated the neutral milestone contract, so the trigger moved to a separate metadata block; then the trigger sentence was capitalized to match the established reminder wording. Run #67 validates the final placement and wording.
+
+### Remaining research / release work
+
+These are not resolved by the engineering changes above:
+- The 39-assertion historical cross-reference queue remains open until each surviving conjunct has source evidence or an explicit policy/source disposition.
+- May 28 caller/trigger variants and May 29 invitation records remain distinct; optional invitation identities and outcomes stay metadata-only.
+- July 2 previous-day trigger versus July 3 Golden Calendar Phone1 marker remains an unresolved source alignment; do not move the trigger or merge the activity.
+- July 15 exact Strength-rank threshold remains source-disputed; only the neutral bedroom-trigger metadata is displayed.
+- July 16 study candidate names remain withheld while the selected date is in the future.
+- November 22 reward wording disagreement and invitation-trigger metadata remain; do not restore unsupported prompt/answer text.
+- Post-Void Quest omelette trigger remains an unresolved source question; keep answer text absent.
+- The three aggregate projection-drift assertions remain historically red by adjudication; do not rewrite their expected vectors.
+- Independent release gates remain: payload/source-rights and attribution clearance, complete spoiler audit, physical iPhone Safari validation, and confirmation of the existing-save backup.
+
+No canonical gameplay data, tests/smoke.cjs, historical expected values, save schema, protected main branch or public production repository was changed. The working branch remains private staging only. RC4 remains **private HOLD** pending the remaining research and release gates.

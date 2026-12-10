@@ -371,9 +371,13 @@ function milestoneKind(x){return x[0]==='2011-11-16'&&x[1]==='Deadline'?'Recomme
 function milestoneDisplay(x){
  if(milestoneKind(x)==='Recommended target')return ['Conservative request completion target','Sources disagree about timing. Review your active quest journal; this is not a confirmed universal hard expiry.'];
  if(x[1]!=='Missable')return [x[2],x[3]];
- if(x[0]==='2011-07-15')return ['Phone invitation','Enter your bedroom and check for the conditional July 17 group-study invitation. Accepting the invitation is required for the July 17 event. Eligibility is route-specific; sources disagree on the exact Strength-rank threshold, so no universal gate is assumed. Optional-event scene, dialogue and outcome details remain hidden.'];
  const label=/phone invitation/i.test(x[2])?'Phone invitation':/book opportunity|special invite/i.test(x[2])?'Optional book / event opportunity':'Potential optional opportunity';
  return [label,'Metadata only. Check eligibility and timing in your game; choices, scenes and outcomes are protected.'];
+}
+function dailyPlanPhoneTriggerMetadata(d){
+ const triggerDate='2011-07-15',delta=days(d,triggerDate),row=dailyPlanRecord(triggerDate)?.phoneInvitations?.[0];
+ if(delta<0||delta>7||spoilerFar(triggerDate)||!row||row[0]!=='Strength Arcana')return '';
+ return '<section class="daily-plan-priority-block phone-invitation-metadata"><h4>Phone invitation · conditional metadata</h4><p>Strength Arcana: enter your bedroom on July 15, before evening activity, to check for a conditional phone invitation. It may unlock a separate later group-study opportunity if accepted. Eligibility is route-specific; sources disagree on the exact Strength-rank threshold, so no universal gate is assumed. No optional scene, dialogue, choices or outcomes are shown.</p></section>';
 }
 function deadlineRows(all=false){
  const rows=[];
@@ -684,7 +688,8 @@ function dailyPlanDatebookContent(d){
  const forecastText=record.fusionForecast||forecastAudit?.detail||'';
  const forecast=forecastText?'<details class="daily-plan-accordion"><summary>Fusion Forecast · '+esc((forecastAudit?.status||'indexed').replaceAll('_',' '))+'</summary><p>'+dailyPlanDetailText(forecastText,d)+'</p>'+(forecastAudit?.sources?.length?'<p class="small">Sources: '+esc(forecastAudit.sources.join(' · '))+'</p>':'')+'<p class="small">Forecast notes describe the listed daily effect. Source disagreements and source-scoped no-entry findings remain explicit; no forecast is assumed from a missing record.</p><button data-go="Personas">Open Persona and fusion references →</button></details>':'';
  const missables=Array.isArray(record.missables)&&record.missables.length&&!/^2011-0[67]-/.test(d)?'<section class="daily-plan-critical"><h4>Critical reminders · check against your save</h4>'+dailyPlanTextRows(record.missables,'No missable reminders indexed for this date.',d)+'</section>':'';
- const priorityToday=(questsHtml||pastDueQuestHtml||milestoneHtml)?'<section class="daily-plan-priority-block"><h4>Do not miss</h4>'+questsHtml+pastDueQuestHtml+milestoneHtml+'</section>':'';
+ const phoneTriggerMetadataHtml=dailyPlanPhoneTriggerMetadata(d);
+ const priorityToday=(questsHtml||pastDueQuestHtml||milestoneHtml||phoneTriggerMetadataHtml)?'<section class="daily-plan-priority-block"><h4>Do not miss</h4>'+questsHtml+pastDueQuestHtml+milestoneHtml+phoneTriggerMetadataHtml+'</section>':'';
  const logisticsEvents=dateEvents.filter(x=>/(bookstore|book stock|shop|stock|restock|tv shopping|tanaka|exchange|vending|shiroku|pub|metalworks|store)/i.test(x.join(' ')));
  const weatherEvents=dateEvents.filter(x=>!logisticsEvents.includes(x)&&/(weather|rain|rainy|clear day|cloudy|storm|thunder|fishing|bug catching|bug net|garden|harvest)/i.test(x.join(' ')));
  const otherEvents=dateEvents.filter(x=>!logisticsEvents.includes(x)&&!weatherEvents.includes(x));

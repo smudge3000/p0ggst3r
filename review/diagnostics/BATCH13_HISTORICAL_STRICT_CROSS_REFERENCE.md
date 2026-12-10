@@ -498,3 +498,13 @@ At the July 12 working date, the raw and spoiler-filtered Daily Plan output cont
 **Disposition:** the underlying invitation-trigger source record exists, but the July 12 Daily Plan does not render its trigger details. This is a datebook integration/presentation gap, not an absent source record. Keep row 34 partially replaced; preserve the source's actual wording and seven-day boundary. Do not invent the historical “Enter your bedroom” phrase.
 
 No application, source data, historical assertion or expected value was changed.
+
+
+### July 15 current-day missable detail without encounter confirmation — Actions run #34
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48600014039
+
+The workflow completed successfully. With the smoke harness's unconfirmed starting state, the July 15 current-day datebook contains the Phone invitation marker in both raw and spoiler-filtered output. The historical “Enter your bedroom” marker is absent from both. The structured invitation-trigger record does exist and contains the alternate source wording “Enter the bedroom” plus the “Room-entry trigger” classification.
+
+**Disposition:** the phone-invitation visibility without encounter confirmation is demonstrated; the exact current-day bedroom instruction is not rendered. This aligns with the July 12 reminder finding: the source trigger exists, but its detail is not surfaced in the current Daily Plan. Keep row 20 partially replaced and preserve the source wording. No identity confirmation, application behavior, source data, historical assertion or expected value was changed.

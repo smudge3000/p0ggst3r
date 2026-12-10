@@ -1,0 +1,30 @@
+name: Batch 13 coverage subset probe (diagnostic only)
+
+on:
+  push:
+    branches:
+      - diagnostics/batch13-worker-cache-mismatch
+    paths:
+      - review/diagnostics/coverage_subset_probe_batch13.cjs
+      - .github/workflows/batch13-coverage-subset-probe.yml
+      - tests/smoke.cjs
+      - data/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage-subset-probe:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read-only coverage arithmetic probe (historical strict remains unchanged)
+        run: node review/diagnostics/coverage_subset_probe_batch13.cjs

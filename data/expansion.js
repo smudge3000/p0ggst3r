@@ -99,6 +99,24 @@ function dailyScheduleCard(d){
  return card('Daily availability · '+dateLabel(d),'<p><b>Weather:</b> '+esc(weatherFor(d).join(' · '))+'</p>'+slots+'<p><b>Encounter-confirmed Social Links:</b> '+(candidates.length?candidates.map(([l,s])=>esc(l[1])+' ('+esc(s)+')').join(' · '):'None to display yet')+'</p><p class="small">Guide-sourced candidates stay hidden until you confirm meeting the corresponding person. A calendar date alone never confirms an encounter.</p>');
 }
 let socialDirectoryQuery='',socialDirectoryFilter='all';
+function socialPlanFindDatedCandidate(arcana,character,rank){
+ if(Number(rank)<=0||Number(rank)>=10||typeof monthlyCandidateRows!=='function')return null;
+ const branch=arcana==='Strength'?state.club:arcana==='Sun'?state.culture:'';
+ if(arcana==='Strength'&&!['Basketball','Soccer'].includes(branch))return null;
+ if(arcana==='Sun'&&!['Music','Drama'].includes(branch))return null;
+ const start=new Date(state.date+'T12:00:00Z');
+ for(let offset=0;offset<=7;offset++){
+  const d=new Date(start);d.setUTCDate(d.getUTCDate()+offset);
+  const date=d.toISOString().slice(0,10);
+  if(date<'2011-04-11'||date>'2012-03-20'||spoilerFar(date))continue;
+  for(const [slot,slotName] of [['day','Afternoon'],['night','Evening']]){
+   if(p1Slot(date,slotName).restricted)continue;
+   const candidate=monthlyCandidateRows(date,slot).find(row=>String(row?.[0]||'').toLowerCase()===String(character||'').toLowerCase()&&identityCandidateVisible(row,date));
+   if(candidate)return {date,slot:slotName,branch};
+  }
+ }
+ return null;
+}
 function socialDirectoryPage(){
  const knownNames=new Set(['Yosuke','Chie','Yukiko','Nanako','Dojima','Marie','Adachi','Margaret','Kanji','Eri'].map(n=>n.toLowerCase()));
  const rows=linkDirectory.filter(([arc,n])=>identityIsConfirmed({name:n,type:'social',arcana:arc})||knownNames.has(String(n).toLowerCase()));
@@ -131,8 +149,9 @@ function socialDirectoryPage(){
   const branchMatch=r=>!r.branch||(r.branch==='basketball'&&state.club==='Basketball')||(r.branch==='soccer'&&state.club==='Soccer')||(r.branch==='music'&&state.culture==='Music')||(r.branch==='drama'&&state.culture==='Drama');
   const nextAnswers=rank<10&&!rc2Has(arc,rank)?socialProgressionAnswers.filter(r=>r.arcana===arc&&r.kind==='dialogue'&&Number(r.rankFrom)===rank&&socialProgressionIdentityVisible(r)&&socialProgressionRankAvailable(r)&&branchMatch(r)):[];
   const answerHtml=rank>=10?'<span class="small">Link maxed.</span>':rc2Has(arc,rank)?'<span class="small">Use the corrected current-rank panel above.</span>':nextAnswers.length?nextAnswers.map(socialProgressionRecordHtml).join(''):(branchRequired&&!branchValue||branchRequired&&branchValue==='Unknown')?'<span class="small">Set your '+branchRequired+' in My Save to show the correct answer branch.</span>':'<span class="small">No selectable dialogue record indexed for this next rank. Story / quest progression and missing records are kept separate.</span>';
-  const candidateDate=nextAnswers.find(x=>x.candidateDate)?.candidateDate,canAddCandidate=!!candidateDate&&candidateDate>=state.date&&!spoilerFar(candidateDate),candidateSlot=time==='Day'?'Afternoon':'Evening',candidateTitle=n+' Social Link · Rank '+(rank+1)+' candidate',candidateTask=String(state.slots?.[candidateDate]?.[candidateSlot]?.task||''),alreadyPlanned=canAddCandidate&&candidateTask.split(' · ').some(x=>x.trim().toLowerCase()===candidateTitle.toLowerCase());
-  const addCandidate=canAddCandidate?(alreadyPlanned?'<button class="small-button" data-act="openPlannedSocial" data-plan-date="'+esc(candidateDate)+'">Already in Daily Plan · Open →</button>':'<button class="small-button" data-act="addplanactivity" data-plan-date="'+esc(candidateDate)+'" data-plan-slot="'+candidateSlot+'" data-plan-title="'+esc(candidateTitle)+'">Add candidate to Daily Plan · '+esc(dateLabel(candidateDate))+' →</button>')+'<p class="small">Planning adds a note only; it does not confirm availability or a rank-up, or mark attendance as completed.</p>':'';
+  const datedCandidate=rank>0&&rank<10?socialPlanFindDatedCandidate(arc,n,rank):null;
+  const candidateDate=datedCandidate?.date||'',candidateSlot=datedCandidate?.slot||'',candidateBranch=datedCandidate?.branch||'',candidateTitle=n+' Social Link · Rank '+(rank+1)+' candidate',candidateIdentity=candidateDate?socialPlanActivityIdentity(arc,candidateBranch,rank+1,candidateDate,candidateSlot):'',candidateTask=String(state.slots?.[candidateDate]?.[candidateSlot]?.task||''),candidatePlans=state.slots?.[candidateDate]?.[candidateSlot]?.socialPlans,structuredAlready=Array.isArray(candidatePlans)&&candidatePlans.some(x=>x&&x.id===candidateIdentity),legacyAlready=candidateTask.split(' · ').some(x=>x.trim().toLowerCase()===candidateTitle.toLowerCase()),canAddCandidate=!!datedCandidate&&candidateDate>=state.date&&!spoilerFar(candidateDate),alreadyPlanned=canAddCandidate&&(structuredAlready||legacyAlready);
+  const addCandidate=canAddCandidate?(alreadyPlanned?'<button class="small-button" data-act="openPlannedSocial" data-plan-date="'+esc(candidateDate)+'" data-plan-slot="'+candidateSlot+'" data-plan-title="'+esc(candidateTitle)+'" data-social-id="'+esc(candidateIdentity)+'" data-social-arcana="'+esc(arc)+'" data-social-branch="'+esc(candidateBranch)+'" data-social-rank="'+(rank+1)+'" data-social-character="'+esc(n)+'">Already in Daily Plan · Open →</button>':'<button class="small-button" data-act="addsocialplan" data-plan-date="'+esc(candidateDate)+'" data-plan-slot="'+candidateSlot+'" data-plan-title="'+esc(candidateTitle)+'" data-social-id="'+esc(candidateIdentity)+'" data-social-arcana="'+esc(arc)+'" data-social-branch="'+esc(candidateBranch)+'" data-social-rank="'+(rank+1)+'" data-social-character="'+esc(n)+'">Add candidate to Daily Plan · '+esc(dateLabel(candidateDate))+' →</button>')+'<p class="small">Planning adds a structured note only; it does not confirm availability or a rank-up, or mark attendance as completed.</p>':'';
   const requirement=nextAnswers.find(x=>Number.isFinite(Number(x.nextRankPoints)))?.nextRankPoints;
   const requirementHtml=rank<10?'<p class="small"><b>Next-rank dialogue target:</b> '+(requirement!==undefined?esc(requirement)+' base points indexed for this rank':'Not recorded for the next rank in the indexed dialogue set')+'</p>':'';
   const progress='<div class="social-rank-progress"><b>Rank '+rank+' / 10</b><div class="meter" role="progressbar" aria-label="'+esc(n)+' Social Link rank progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+rank+'"><i style="width:'+rank*10+'%"></i></div><label class="small">Update after playing '+select('links.'+arc,Array.from({length:11},(_,i)=>i),rank)+'</label></div>';

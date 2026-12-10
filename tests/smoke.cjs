@@ -1489,17 +1489,32 @@ for(const date of [...Array(30)].map((_,i)=>'2011-06-'+String(i+1).padStart(2,'0
  if(dailySocialAnswerMatch)break;
 }
 check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate',!!dailySocialAnswerMatch&&dailySocialAnswerMatch.html.includes(dailySocialAnswerMatch.answer.prompts[0].text)&&dailySocialAnswerMatch.html.includes('Candidate · not guaranteed')&&dailySocialAnswerMatch.html.includes('does not guarantee an appearance or rank-up'));
-if(dailySocialAnswerMatch){
+{
  const priorDate=b.state.date,priorAnswers=b.socialProgressionAnswers.slice(),priorLinks={...(b.state.links||{})},priorClub=b.state.club,priorCulture=b.state.culture;
- b.state.date=dailySocialAnswerMatch.date;b.state.links[ dailySocialAnswerMatch.answer.arcana ]=dailySocialAnswerMatch.answer.rankFrom;
- if(dailySocialAnswerMatch.answer.branch==='basketball')b.state.club='Basketball';
- if(dailySocialAnswerMatch.answer.branch==='music')b.state.culture='Music';
- const targetIndex=b.socialProgressionAnswers.findIndex(x=>x.id===dailySocialAnswerMatch.answer.id);
- const removed=targetIndex>=0?b.socialProgressionAnswers.splice(targetIndex,1)[0]:null;
- const independent=b.dailyPlanSocialAnswerReferences(dailySocialAnswerMatch.date);
- check('Date-eligible Social Link candidate remains visible when corrected rank-dialogue coverage has no matching row',!!removed&&independent.some(x=>x.name===dailySocialAnswerMatch.candidate[0]&&!x.answer));
- if(removed)b.socialProgressionAnswers.splice(targetIndex,0,removed);
+ b.socialProgressionAnswers.splice(0,b.socialProgressionAnswers.length);
+ let independentScenario=null;
+ const dates=[...Array(30)].map((_,i)=>'2011-06-'+String(i+1).padStart(2,'0')).concat([...Array(31)].map((_,i)=>'2011-07-'+String(i+1).padStart(2,'0')),[...Array(31)].map((_,i)=>'2011-08-'+String(i+1).padStart(2,'0')));
+ for(const date of dates){
+  b.state.date=date;
+  for(const [slot,slotName] of [['day','Afternoon'],['night','Evening']]){
+   for(const candidate of b.monthlyCandidateRows(date,slot)){
+    const name=String(candidate[0]||'').toLowerCase();
+    const link=b.linkDirectory.find(([arc,character])=>String(character||'').toLowerCase()===name);
+    if(!link)continue;
+    b.state.links={...priorLinks,[link[0]]:1};
+    b.state.club=name==='kou'?'Basketball':name==='daisuke'?'Soccer':priorClub;
+    b.state.culture=name==='ayane'?'Music':name==='yumi'?'Drama':priorCulture;
+    const independent=b.dailyPlanSocialAnswerReferences(date);
+    const match=independent.find(x=>x.name===candidate[0]&&x.slot===slotName&&!x.answer);
+    if(match){independentScenario={date,match};break;}
+   }
+   if(independentScenario)break;
+  }
+  if(independentScenario)break;
+ }
+ b.socialProgressionAnswers.push(...priorAnswers);
  b.state.date=priorDate;b.state.links=priorLinks;b.state.club=priorClub;b.state.culture=priorCulture;
+ check('Date-eligible Social Link candidate remains visible when corrected rank-dialogue coverage has no matching row',!!independentScenario);
 }
 const augustAnswerIds=['lovers-1-2','lovers-2-3','lovers-3-4','lovers-4-5','lovers-5-6','emperor-3-4','justice-6-7','death-1-2','temperance-6-7'];
 check('August route-schedule rank-up answer candidates have complete prompt and option records',augustAnswerIds.every(id=>{const r=b.socialProgressionAnswers.find(x=>x.id===id);return !!r&&r.kind==='dialogue'&&r.prompts?.length>0&&r.prompts.every(p=>p.text&&p.choices?.length>0&&p.choices.every(c=>Number.isFinite(c.points)))}));

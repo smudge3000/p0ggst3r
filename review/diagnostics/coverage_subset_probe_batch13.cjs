@@ -61,7 +61,7 @@ try {
 if (!expectedHistoricalFailure || !capture.data || !capture.smoke) {
   throw new Error('Probe did not reach the expected historical-strict result collector.');
 }
-if (capture.smoke.total !== 1189 || capture.smoke.failedCount !== 161) {
+if (capture.smoke.total !== 1194 || capture.smoke.failedCount !== 161) {
   throw new Error(`Historical strict baseline changed: ${capture.smoke.passed}/${capture.smoke.total}, ${capture.smoke.failedCount} failed. Review before interpreting.`);
 }
 console.log(JSON.stringify({

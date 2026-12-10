@@ -6,6 +6,7 @@ on:
       - work/rc4-approved-targeted-fixes
     paths:
       - index.html
+      - data/**
       - tests/smoke.cjs
       - tests/release-static.cjs
       - tests/preview-smoke.cjs

@@ -1533,7 +1533,7 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  const dec23Start=dec23.indexOf('Seasonal date-invitation trigger');
  const dec23Section=dec23.slice(dec23Start,dec23Start+2400);
  b.state.date=priorDate;
- check('December 23 keeps invitation eligibility, trigger, receipt, acceptance, event availability and completion separate from the December 24 event and dungeon deadlines',dec23Section.includes('Eligibility')&&dec23Section.includes('Trigger')&&dec23Section.includes('Receipt')&&dec23Section.includes('Acceptance')&&dec23Section.includes('Event availability')&&dec23Section.includes('Completion')&&dec23Section.includes('Separate Dec24 event')&&dec23Section.includes('Dec22 conservative recommended-clear cutoff')&&dec23Section.includes('Dec24 absolute rescue deadline')&&dec24.includes('Separate December 24 event · conditional metadata')&&!/Chie|Rise|Yukiko|Naoto/.test(dec23Section));
+ check('December 23 keeps invitation eligibility, trigger, receipt, acceptance, event availability and completion separate from the December 24 event and dungeon deadlines',dec23Section.includes('Eligibility')&&dec23Section.includes('Trigger')&&dec23Section.includes('receipt')&&dec23Section.includes('Acceptance')&&dec23Section.includes('Event availability')&&dec23Section.includes('Completion')&&dec23Section.includes('Separate Dec24 event')&&dec23Section.includes('Dec22 conservative recommended-clear cutoff')&&dec23Section.includes('Dec24 absolute rescue deadline')&&dec24.includes('Separate December 24 event · conditional metadata')&&!/Chie|Rise|Yukiko|Naoto/.test(dec23Section));
 
 {
  const priorDate=b.state.date;

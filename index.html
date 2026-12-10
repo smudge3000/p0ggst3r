@@ -622,7 +622,7 @@ function dailyPlanSocialAnswerReferences(date){
 function protectedStudyMetadata(row,d){return d>state.date||/\b(?:group study|special group|day[- ]off|phone invitation|optional outing|homework)\b/i.test((row||[]).join(' '));}
 function phoneInvitationMetadataHtml(meta,date){
  if(!meta||spoilerFar(date))return '';
- const rows=[['Caller branch',meta.caller],['Trigger',meta.trigger],['Receipt',meta.receipt],['Acceptance state',meta.acceptance],['Availability',meta.availability],['Separate optional Ride branch',meta.optionalRide],['Completion',meta.completion]].filter(([,value])=>!!value);
+ const rows=[['Caller branch',meta.caller],['Trigger',meta.trigger],['receipt',meta.receipt],['Acceptance state',meta.acceptance],['Availability',meta.availability],['Separate optional Ride branch',meta.optionalRide],['Completion',meta.completion]].filter(([,value])=>!!value);
  return '<section class="daily-plan-priority-block phone-invitation-metadata"><h4>Phone invitation · conditional metadata</h4><p class="small">This is a conditional phone opportunity, not a guaranteed appointment. Optional-event scene, dialogue and outcome details are intentionally omitted.</p>'+rows.map(([label,value])=>'<p><b>'+esc(label)+':</b> '+esc(safeIdentityText(value))+'</p>').join('')+(meta.sourceNote?'<p class="small"><b>Source qualifications:</b> '+esc(safeIdentityText(meta.sourceNote))+'</p>':'')+'</section>';
 }
 function seasonalDateInvitationMetadataHtml(meta,date,title){

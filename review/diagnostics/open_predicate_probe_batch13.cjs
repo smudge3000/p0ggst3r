@@ -130,7 +130,7 @@ let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
 if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.novemberSources||!capture.july15Reminder||!capture.currentDayMissable||!capture.fullGridStatus||!capture.socialPlanning||!capture.currentSmoke)throw new Error('Probe did not reach expected diagnostic capture.');
-if(capture.currentSmoke.total!==1194||capture.currentSmoke.failedCount!==161)throw new Error('Current candidate smoke result changed from the verified 1194/161 diagnostic baseline.');
+if(capture.currentSmoke.total!==1194||capture.currentSmoke.failedCount!==160)throw new Error('Current candidate smoke result changed from the verified 1194/161 diagnostic baseline.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);

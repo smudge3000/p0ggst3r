@@ -78,3 +78,33 @@ jobs:
         run: node review/diagnostics/coverage_subset_probe_batch13.cjs
       - name: Frozen preview integrity checks
         run: node tests/preview-smoke.cjs
+
+  real-browser:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The initial staging manifest is intentionally not applied to the modified RC4
+      # candidate. This independently verifies and extracts only the archived synthetic
+      # baseline/parent fixtures into the runner temp directory.
+      - name: Verify and prepare isolated synthetic fixtures
+        run: python3 review/prepare_fixtures.py "$RUNNER_TEMP/inaba-fixtures"
+      - name: Install Playwright browsers
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - name: Create disposable loopback TLS certificate
+        run: openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/inaba.key" -out "$RUNNER_TEMP/inaba.crt" -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1' -days 1
+      - name: Actual-origin browser QA with synthetic saved progress
+        env:
+          INABA_BASELINE_DIR: ${{ runner.temp }}/inaba-fixtures/baseline
+          INABA_TLS_KEY: ${{ runner.temp }}/inaba.key
+          INABA_TLS_CERT: ${{ runner.temp }}/inaba.crt
+        run: node tests/release-browser.cjs

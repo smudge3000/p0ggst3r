@@ -35,3 +35,5 @@ jobs:
 # Re-run after diagnostic-only capture refinement.
 
 # Re-run after probe syntax correction.
+
+# Retry after correcting the probe's numeric matchers.

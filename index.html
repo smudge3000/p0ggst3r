@@ -627,7 +627,7 @@ function phoneInvitationMetadataHtml(meta,date){
 }
 function seasonalDateInvitationMetadataHtml(meta,date,title){
  if(!meta||spoilerFar(date))return '';
- const rows=[['Eligibility',meta.eligibility],['Trigger',meta.trigger],['Receipt',meta.receipt],['Acceptance',meta.acceptance],['Event availability',meta.eventAvailability],['Completion',meta.completion],['Date distinction',meta.distinction]].filter(([,value])=>!!value);
+ const rows=[['Eligibility',meta.eligibility],['Trigger',meta.trigger],['receipt',meta.receipt],['Acceptance',meta.acceptance],['Event availability',meta.eventAvailability],['Completion',meta.completion],['Date distinction',meta.distinction]].filter(([,value])=>!!value);
  return '<section class="daily-plan-priority-block seasonal-invitation-metadata"><h4>'+esc(title)+'</h4><p class="small">Neutral metadata only. This does not identify a partner or reproduce a scene, dialogue, choice, reward or outcome.</p>'+rows.map(([label,value])=>'<p><b>'+esc(label)+':</b> '+esc(safeIdentityText(value))+'</p>').join('')+(meta.sourceNote?'<p class="small"><b>Source qualification:</b> '+esc(safeIdentityText(meta.sourceNote))+'</p>':'')+'</section>';
 }
 function dailyPlanDatebookContent(d){

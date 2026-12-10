@@ -61,8 +61,13 @@ try {
 if (!expectedHistoricalFailure || !capture.data || !capture.smoke) {
   throw new Error('Probe did not reach the expected historical-strict result collector.');
 }
-if (capture.smoke.total !== 1194 || capture.smoke.failedCount !== 160) {
-  throw new Error(`Historical strict baseline changed: ${capture.smoke.passed}/${capture.smoke.total}, ${capture.smoke.failedCount} failed. Review before interpreting.`);
+// Current approved RC4 projection snapshot: 10 focused assertions have been
+// added since the 1,189-case diagnostic base; one existing seven-day boundary
+// assertion is now green; three aggregate-only October/November status-vector
+// assertions remain red because their projected classifications were adjudicated.
+// The historical assertions and their expected values remain untouched.
+if (capture.smoke.total !== 1199 || capture.smoke.failedCount !== 163) {
+  throw new Error(`Current approved RC4 projection snapshot changed: ${capture.smoke.passed}/${capture.smoke.total}, ${capture.smoke.failedCount} failed. Review before interpreting.`);
 }
 console.log(JSON.stringify({
   probe: 'diagnostic-only; historical assertions unchanged',

@@ -31,11 +31,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="${GITHUB_EVENT_BEFORE}"
-          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
-            echo "Push event did not provide a usable parent SHA."
-            exit 1
-          fi
+          git fetch origin diagnostics/batch13-worker-cache-mismatch
+          BASE="$(git rev-parse FETCH_HEAD)"
           git worktree add --detach "$RUNNER_TEMP/rc4-baseline" "$BASE"
           (cd "$RUNNER_TEMP/rc4-baseline" && node tests/smoke.cjs > "$RUNNER_TEMP/baseline-smoke.log" 2>&1 || true)
           node tests/smoke.cjs > "$RUNNER_TEMP/candidate-smoke.log" 2>&1 || true

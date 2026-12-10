@@ -817,3 +817,65 @@ The Run #54 diagnostic snapshot reports the scenario, add-candidate action, alre
 6. The Social Link planning behavior is present except for an exact legacy phrase; judge semantics, not literal text.
 
 These are diagnostic findings only. No application code, gameplay data, save format, historical assertions, expected values, source classifications, or protected branch was changed. The 39-assertion queue remains open until each surviving conjunct has evidence or an explicit policy/source disposition.
+
+
+## Rendering-path investigation — November 1 fix and policy dispositions
+
+**Implementation commit:** `24a9fb342a12f150c7a31e01633d89ad5d66b042` (supersedes the intermediate implementation attempt in `1cd1630903300754d460c2bf32dcababca180988`).
+
+### November 1 — confirmed Daily Plan rendering defect; narrow fix applied
+
+The data path is `dailyPlanRecord(d)` → `dailyPlanDatebookContent(d)` → `answerRows(d)` → `todayAnswers(d)` → `answerCards(rows)`. The source rows existed, but `answerCards` filtered every row with `x[0] <= state.date`. That contradicted the datebook's seven-day detail policy for a selected future date. The datebook now uses a dedicated `datebookAnswerCards(answers)` projection that allows rows only when they are on/before the saved date or the selected date is inside the seven-day window. It retains the existing optional-homework metadata-only treatment and `hasUnconfirmedCharacterReference` check. The general Answer Finder and its original `answerCards` / `todayAnswers` contracts remain unchanged.
+
+### May 28 — source-backed caller branch exists; optional record is deliberately not expanded
+
+`data/may-calendar.js` stores a separate `phoneInvitations` record and `invitationTriggers` record for May 28. The source note explicitly distinguishes the May 28 call from the May 29 outing and the Golden Calendar's separate Phone1 marker; it preserves the Zoel Daisuke claim versus the GameFAQs Daisuke/Kou club-route variants and the differing rank conditions. The Daily Plan's `extrasHtml` intentionally renders optional categories as counts and metadata-only notices rather than exposing optional-event row names, dialogue or outcomes.
+
+**Disposition:** the underlying caller/trigger evidence is present and properly separated. The missing raw record name is a consequence of the metadata-only projection, not missing research. Do not expand it into a named call or merge the competing route/rank claims. The May 28 generic phone/trigger headings are the safe display contract.
+
+### May 29 — two distinct invitation records; historical rescue assertion conflates them
+
+`data/may-calendar.js` stores:
+- a `dayOffInvites` record whose stated prerequisites are an accepted May 28 call and the Steamy Bathhouse being cleared, with the route/rank conflict retained; and
+- a separate `optionalOutings` record for the Golden Calendar's Chariot/Strength special invitation, whose condition is Kanji having been rescued.
+
+The latter rescue condition is not a prerequisite stated for the former day-off outing by all consulted sources. The data explicitly says hXcHector adds the Kanji gate while the consulted Vita/XBSX book guides do not state it as a book prerequisite.
+
+**Disposition:** not a missing universal rescue condition. The two candidate records must remain separate and conditional. The current metadata-only Daily Plan count is intentional; do not move the Kanji gate onto the accepted May 28 phone outing or imply the outing is guaranteed.
+
+### June 1 — conflict is represented; Daily Plan's book-stock projection excludes conflicted first-stock rows
+
+The June 1 interaction in `data/june-calendar.js` combines two separate facts: conditional Dojima shopping after the current dungeon is cleared, and the disputed first-stock date for English Made Easy / Easy Origami (May 20 versus June 1). The book list separately marks these titles as first-stock conflicts. `dailyPlanDatebookContent` builds `booksToday` with `!bookFirstStockConflict(b)`, so those titles do not appear as ordinary confirmed book opportunities. The shared book-stock reminder does explicitly say “Check actual bookstore stock” and “one disputed first-stock window, not two restocks,” but its current call site is the timeline/book reminder path, not the datebook's ordinary `booksToday` list.
+
+**Disposition:** source conflict is correctly preserved and the Dojima dungeon gate is distinct. The narrow remaining gap is that the selected-date Daily Plan does not have an explicit bookstore-stock conflict block alongside the June 1 interaction. Do not turn either date into a confirmed first-stock date or add a second restock. This remains a presentation gap for a later targeted fix.
+
+### July 2 — phone and trigger are separate source rows; Daily Plan keeps optional invitation details metadata-only
+
+`data/july-calendar.js` stores a July 2 `phoneInvitations` row and a separate `invitationTriggers` row. The trigger note preserves the Zoel previous-day call versus the Golden Calendar July 3 Phone1 marker conflict and explicitly keeps the July 3 day-off event separate. The generic Daily Plan invitation projection shows category/count metadata rather than the source row's exact name and timing prose.
+
+**Disposition:** source evidence and date distinction exist; the missing exact marker is due to the optional-invitation metadata policy. Keep the July 2 trigger / July 3 activity separation and the unresolved matrix alignment. Do not promote the Phone1 matrix date into a settled call date.
+
+### July 15 — route/phone reminder is not fully adjudicated by the current rendering probe
+
+The current datebook's generic optional-invitation projection does not print the raw phone-invitation rows or their route prose. The Run #54 probe confirms source markers exist and the eight-day details are hidden, but does not establish a safe player-facing route label that can be shown without exposing optional event detail or choosing between source variants.
+
+**Disposition:** remain open as a metadata presentation question. Do not restore Football/Basketball route labels from the historical assertion until the exact source row, date linkage and allowed metadata level are demonstrated. Keep the eight-day withholding.
+
+### July 16 — study names are intentionally withheld for future dates
+
+`dailyPlanDatebookContent` applies `protectedStudyMetadata(row,d)`; that helper returns true for every future date (`d > state.date`) and for named group-study / optional-event categories. The renderer therefore shows a count and metadata-only note rather than listing candidate names while the selected date is still in the future. The July 16 source row itself retains Yosuke, Chie, Rise and Kanji, with TenSquare3's XBSX limitation and the Vita-only Zoel/GameFAQs comparison in its note.
+
+**Disposition:** the absent Rise name is a future-study metadata safeguard, not missing source data. Do not bypass it to satisfy the old named-candidate probe. The source conflict and platform caveat remain visible in the permitted metadata.
+
+### Social Link legacy bonus wording — current data distinguishes Base CP from the Arcana multiplier
+
+The current Social Link research records source-listed Base CP and a separate `matchingArcanaMultiplier: 1.51` field; source notes explicitly state that the value is a matching-Arcana multiplier, not a claim that a Persona is equipped. The datebook candidate code independently requires a matching character/branch and the tracked current rank before it attaches a next-rank dialogue reference. The Social Link plan's existing behavior and no-equipped-Persona inference were already present in Run #54's structured diagnostic snapshot; only an exact old bonus phrase was absent.
+
+**Disposition:** treat the legacy phrase as superseded wording unless a current UI rendering defect is demonstrated. Preserve Base CP versus multiplier separation and do not infer equipped status from the Persona roster.
+
+### Regression run after the November 1 correction
+
+- Intermediate commit `1cd1630903300754d460c2bf32dcababca180988`, Actions run #57 (`48650358926`): focused-regressions failed because the first patch changed the shared `answerCards` / `todayAnswers` signatures, producing additional source-contract drift. This implementation was superseded; do not use it as release evidence.
+- Corrected implementation commit `24a9fb342a12f150c7a31e01633d89ad5d66b042`, Actions run #58 (`48650576433`): focused-regressions still reports failure. The structured summary shows the November 1 seven-day assertion moved from failing to passing, but the release reconciliation guard also sees the previously approved December invitation fix; it requires exactly one fixed assertion, so the second independently valid fix prevents the aggregate gate from declaring reconciliation complete. It also reports three projection-drift labels, with zero unexpected new historical failures. The focused job is therefore **not green** and this commit is not release-cleared. Real-browser job was still running at the time of this report update.
+
+No `tests/smoke.cjs` or historical expected values were modified. No canonical gameplay data, source classifications, save schema, or protected branches were changed. The November 1 renderer fix is narrow; all other dispositions above are research/presentation findings, not authorization to expose optional scene content. RC4 remains private HOLD.

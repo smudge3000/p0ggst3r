@@ -472,3 +472,15 @@ The workflow completed successfully. It emitted booleans and counts only; no ans
 **Disposition:** row 1 is now narrowed to a source-to-datebook integration gap: the answer records exist, but the Daily Plan datebook does not surface them. Keep the historical row partially replaced; do not copy answer text into the datebook or weaken the spoiler boundary without a separate approved content/policy decision. Row 2's conflicting reward wordings and room-entry trigger remain present, while the exact “actual prompt” wording is absent from the reviewed source note. Keep it partially replaced and do not invent that marker.
 
 No source data, application behavior, historical assertion or expected value was changed.
+
+
+### July 15 phone-reminder exact wording — Actions run #32
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48599666737
+
+The workflow completed successfully. At the July 12 working date, both raw and spoiler-filtered Daily Plan output contain the “Do not miss” reminder marker and the Phone invitation marker. The exact “Enter your bedroom” marker is absent from both. When the July 15 datebook is viewed from July 7 (eight days ahead), all three markers are hidden.
+
+**Disposition:** two of the three positive reminder conjuncts and the eight-day negative boundary are directly demonstrated. The exact bedroom-action wording is not present in the current July 12 datebook output. Keep row 34 partially replaced pending a check of the underlying July 15 phone/trigger source records; do not invent or restore that wording solely to satisfy the historical assertion.
+
+No app code, source data, historical assertion or expected value was changed.

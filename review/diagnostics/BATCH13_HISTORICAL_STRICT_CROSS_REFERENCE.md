@@ -65,7 +65,7 @@ The 122 matched failing labels are already recorded verbatim, with line numbers,
 | 30 | 1243 | Early evidence classifications retain the 42-cell study completion and May 2 source conflict | No direct replacement found for both the 42-cell early-study classification and May 2 conflict in one current research contract. |
 | 31 | 1352 | August 26/28/29 Daily Plan surfaces exact Nanako homework answers and conditional invitations | Superseded by the spoiler/optional-content policy: Batch 11 #12–#14 explicitly tests metadata-only optional homework on those dates. Exact answer text must not be restored. |
 | 32 | 1406 | Full 3,978-cell status totals reconcile across the early, preserved baseline and late batches | Replacement evidence: research suite #1/#2 checks the same full 306-date, 3,978-cell universe and all 13 category totals. If the historical assertion also checks batch-by-batch provenance, that provenance sub-predicate still needs a dedicated comparison. |
-| 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | The current residual vector is arithmetically derived from the full-grid result and the two documented Batch 6 Books corrections: May 20 is removed with the early-date block; June 1 remains in the 192-date subset. The resulting vector is 9 / 753 / 1,171 / 237 / 83 / 16 / 227 (2,496 total). No archived suite independently replays the 192-cell subset, so this is arithmetic reconciliation, not a direct replacement-test pass. |
+| 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | A conditional candidate vector is 9 / 753 / 1,171 / 237 / 83 / 16 / 227 (2,496 total), if June 1 Books explains the in-scope aggregate shift. This is not a measured current residual: the original run does not emit `priorStatusCounts` separately and no archived suite replays the 192-cell subset. |
 | 34 | 1452 | July 15 phone invitation reminder is surfaced in the seven-day critical window | Partial: Batch 11 #4/#6 tests seven/eight-day phone reminder boundary; #16 tests archived provenance/conditional status. Exact July 15 reminder is not individually demonstrated. |
 | 35 | 1491 | Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate | Partial: `release-contract.js` #69–#71 and reconciliation suite #14–#17 test selected branch disclosure and reset behavior; Batch 12 #11–#12 preserve optional group metadata. Exact datebook-to-next-rank candidate matching is not tested as one end-to-end predicate. |
 | 36 | 1561 | Misnamed full-grid status-vector check labelled as December central coverage | Replacement evidence: research suite #3 passes the current full-grid status vector and bookstore reclassifications. The old predicate checks all 3,978 cells, not a December-only slice; separate December closure predicates cover 351 route-inclusive cells plus 52 fixed skips. |
@@ -197,7 +197,7 @@ Original strict job `48405196562`, job `148665451547`, emitted a 30-date × 13-c
 | Source-cross-checked | **34** | **35** |
 | **Total** | **390** | **390** |
 
-The mismatch is one cell: `2011-06-01 / books`.
+The live grid contains a clear category-level difference at `2011-06-01 / books`: the current record is `source_conflict`, while the June closure summary does not list June 1 among its dated acquisition or conflict dates. This is the strongest identified candidate for the one-conflict / one-cross-checked aggregate delta. However, the closure file stores aggregate totals and category summaries rather than a 390-row status matrix, so the original per-cell status for June 1 is not serialized. The available evidence therefore does not prove that this is the only contributing cell.
 
 Evidence:
 - `data/calendar-coverage-audit.js` has an explicit Batch 6 scoped correction for the Books category on both `2011-05-20` and `2011-06-01`.
@@ -226,9 +226,9 @@ The live status vector was:
 
 The 9-date May 23–31 slice itself is 9 not researched, 0 indexed, 72 verified no-entry, 4 conditional, 19 source-conflict, 5 save-dependent and 8 source-cross-checked (117 cells). The June slice is the 390-cell vector above.
 
-The only difference between the live 507-cell vector and the historical expected vector is again `2011-06-01 / books`: one cell moves from source-cross-checked in the old aggregate expectation to source-conflict in the current grid. The replacement `release-research.js` #3 **PASS** directly asserts the current June 1 and May 20 conflict classifications and the current 3,978-cell global vector. No separate replacement suite recomputes all 507 cells, but the original run's emitted JSON establishes the exact live subset and the exact one-cell difference.
+The live 507-cell vector differs from the historical expected vector by one additional source-conflict and one fewer source-cross-checked cell. `2011-06-01 / books` is the clearest identified current-grid discrepancy against the June closure summary and is a strong candidate for this difference. The archived `release-research.js` #3 **PASS** directly asserts the current June 1 and May 20 conflict classifications and current 3,978-cell global vector. No separate replacement suite recomputes all 507 cells, and the closure summary does not provide a per-cell expected matrix; therefore the one-cell attribution is strongly suggested but not proven as the only possible explanation.
 
-**Disposition:** 507-row coverage is proven; the remaining red assertion is a stale one-cell status expectation, not a row-count or missing-research defect.
+**Disposition:** 507-row coverage is proven. The status-vector mismatch is one conflict/cross-check cell in aggregate; June 1 Books is the leading candidate. No evidence indicates a missing row or unresearched date.
 
 ### 192-date / 2,496-cell prior subset
 
@@ -236,24 +236,23 @@ The original predicate derives `priorStatusCounts` by subtracting the 42 early d
 
 `not_researched 9; indexed 753; verified-no-entry 1,171; conditional 237; source-conflict 82; save-dependent 16; source-cross-checked 228` (2,496 total).
 
-The current full-grid replacement result differs from the historical full-grid vector at two scoped Books corrections:
-- May 20 Books is inside the 42-date early range and is therefore subtracted out of the 192-date residual.
-- June 1 Books is inside the May 23–November 30 residual and remains in it.
-
-Accordingly, applying the in-scope June 1 reclassification to the historical residual yields the **derived current residual vector**:
+The current full-grid replacement vector and the historical full-grid expected vector differ in three status buckets. The code contains scoped Books conflict handling on May 20 and June 1; May 20 is in the 42-date early block removed by the predicate, while June 1 is inside the 192-date residual. The leading candidate residual vector, if the June 1 Books cell accounts for the in-scope conflict/cross-check shift, would be:
 
 `not_researched 9; indexed 753; verified-no-entry 1,171; conditional 237; source-conflict 83; save-dependent 16; source-cross-checked 227` (2,496 total).
 
-This derived vector is an arithmetic reconciliation of the logged full-grid vector, the two documented Batch 6 date corrections, and the exact subtraction formula. The original strict log does not print `priorStatusCounts` separately, so it is not described as an independently emitted runtime result. The replacement `release-research.js` #3 **PASS** verifies the full-grid vector and both corrected Books cells; no archived suite independently asserts the residual 192-cell vector.
+This is a **conditional derived candidate**, not a measured current residual vector. The original strict log does not print `priorStatusCounts` separately, and no archived suite independently asserts the 192-cell residual. `release-research.js` #3 **PASS** verifies the full-grid vector and the current May 20/June 1 Books conflict classifications, but it does not print or assert the residual subset vector.
 
-**Disposition:** the 192-date count and 2,496-cell arithmetic remain intact. The single residual status shift is the same June 1 Books conflict, not an additional unexplained cell. A standalone 192-cell replacement assertion is absent from the archived suite, so mark this as **arithmetically reconciled / no independent subset replay**, not as a direct 192-cell replacement-test pass.
+**Disposition:** the 192-date / 2,496-cell arithmetic is encoded by the predicate, but the current residual status vector remains **not independently verified**. The 83/227 candidate must not be treated as a confirmed result until a direct subset replay is available.
 
 ### Updated classification of the three arithmetic failures
 
 | Historical predicate | Final diagnostic classification |
 |---|---|
-| June 390-cell status vector | **Superseded expected vector** — one June 1 Books cell now source-conflict rather than source-cross-checked. 390 cells and all status buckets otherwise reconcile. |
-| May–June 507-cell status vector | **Superseded expected vector** — 507 rows passed; the same June 1 Books reclassification accounts for the only status difference. |
-| May 23–November 30 2,496-cell residual | **Arithmetically reconciled; no direct subset replay** — the same June 1 cell remains in the residual; May 20 is excluded with the early dates. |
+| June 390-cell status vector | **Zero unresearched cells proven; aggregate vector mismatch localized but not fully isolated.** June 1 Books is the strongest identified discrepancy against the closure summary. |
+| May–June 507-cell status vector | **507 rows proven; one-cell aggregate difference.** June 1 Books is the leading explanation, but the closure summary lacks a per-cell expected matrix to prove uniqueness. |
+| May 23–November 30 2,496-cell residual | **Not independently verified.** A candidate vector can be derived conditionally, but the original run does not emit the residual counts and no replacement suite replays them. |
 
 The historical assertions remain untouched and red. This evidence does not alter release scope or justify changing expected values. The current release decision remains HOLD pending the broader historical-strict adjudication.
+
+
+**Evidence precision note:** the current live June and May–June vectors are directly present in the original strict job log. The June closure file is an aggregate summary, not a cell-by-cell expected matrix. Therefore the June 1 Books conflict is a strongly supported explanation for the one-bucket shift, but the report deliberately does not claim that the exact prior status of that cell or uniqueness of the attribution has been independently proven. The 192-cell residual vector remains conditional until a direct replay is performed.

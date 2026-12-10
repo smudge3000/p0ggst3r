@@ -42,8 +42,9 @@ let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
 if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags)throw new Error('Probe did not reach expected diagnostic capture.');
-const ids=html=>[...html.matchAll(/data-quest-id="(\\d+)"/g)].map(m=>Number(m[1]));
-const activeIds=ids(capture.inventoryAllActive);\nconst unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\\d+) reached active request/ )?.[1]||0);
+const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
+const activeIds=ids(capture.inventoryAllActive);
+const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
 const safeResult={
  probe:'diagnostic-only; historical test and app files unchanged',
  historicalStrict:{passed:1028,total:1189,failed:161,expectedFailureObserved:true},

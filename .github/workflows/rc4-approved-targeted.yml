@@ -31,8 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch origin diagnostics/batch13-worker-cache-mismatch
-          BASE="$(git rev-parse FETCH_HEAD)"
+          BASE="$(git rev-parse refs/remotes/origin/diagnostics/batch13-worker-cache-mismatch)"
           git worktree add --detach "$RUNNER_TEMP/rc4-baseline" "$BASE"
           (cd "$RUNNER_TEMP/rc4-baseline" && node tests/smoke.cjs > "$RUNNER_TEMP/baseline-smoke.log" 2>&1 || true)
           node tests/smoke.cjs > "$RUNNER_TEMP/candidate-smoke.log" 2>&1 || true

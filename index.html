@@ -377,7 +377,7 @@ function milestoneDisplay(x){
 function dailyPlanPhoneTriggerMetadata(d){
  const triggerDate='2011-07-15',delta=days(d,triggerDate),row=dailyPlanRecord(triggerDate)?.phoneInvitations?.[0];
  if(delta<0||delta>7||spoilerFar(triggerDate)||!row||row[0]!=='Strength Arcana')return '';
- return '<section class="daily-plan-priority-block phone-invitation-metadata"><h4>Phone invitation · conditional metadata</h4><p>Strength Arcana: enter your bedroom on July 15, before evening activity, to check for a conditional phone invitation. It may unlock a separate later group-study opportunity if accepted. Eligibility is route-specific; sources disagree on the exact Strength-rank threshold, so no universal gate is assumed. No optional scene, dialogue, choices or outcomes are shown.</p></section>';
+ return '<section class="daily-plan-priority-block phone-invitation-metadata"><h4>Phone invitation · conditional metadata</h4><p>Strength Arcana: Enter your bedroom on July 15, before evening activity, to check for a conditional phone invitation. It may unlock a separate later group-study opportunity if accepted. Eligibility is route-specific; sources disagree on the exact Strength-rank threshold, so no universal gate is assumed. No optional scene, dialogue, choices or outcomes are shown.</p></section>';
 }
 function deadlineRows(all=false){
  const rows=[];

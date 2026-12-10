@@ -68,5 +68,7 @@ jobs:
         run: node tests/release-static.cjs
       - name: Batch 13 Post-Void and open-predicate diagnostic probe
         run: node review/diagnostics/open_predicate_probe_batch13.cjs
+      - name: Batch 13 historical coverage-subset diagnostic probe
+        run: node review/diagnostics/coverage_subset_probe_batch13.cjs
       - name: Frozen preview integrity checks
         run: node tests/preview-smoke.cjs

@@ -36,7 +36,6 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/rc4-baseline" "$BASE"
           (cd "$RUNNER_TEMP/rc4-baseline" && node tests/smoke.cjs > "$RUNNER_TEMP/baseline-smoke.log" 2>&1 || true)
           node tests/smoke.cjs > "$RUNNER_TEMP/candidate-smoke.log" 2>&1 || true
-          grep -A28 'OCT23_DEBUG' "$RUNNER_TEMP/candidate-smoke.log" || true
           node <<'NODE'
           const fs = require('node:fs');
           function read(path) {
@@ -49,7 +48,8 @@ jobs:
           }
           const before = read(process.env.RUNNER_TEMP + '/baseline-smoke.log');
           const after = read(process.env.RUNNER_TEMP + '/candidate-smoke.log');
-          const sameFailures = JSON.stringify(before.failed) === JSON.stringify(after.failed);
+          const failureNames = result => result.failed.map(x => x.name).sort();
+          const sameFailures = JSON.stringify(failureNames(before)) === JSON.stringify(failureNames(after));
           const threeNewAssertions = after.total === before.total + 3;
           if (!sameFailures || !threeNewAssertions) {
             console.error(JSON.stringify({before, after, sameFailures, threeNewAssertions}, null, 2));

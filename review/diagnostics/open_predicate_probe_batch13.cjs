@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createRequire}=require('node:module');
 const smokePath=path.resolve(process.cwd(),'tests/smoke.cjs');
 let source=fs.readFileSync(smokePath,'utf8');
-const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,novemberDateSpecific:null,july16Study:null,offlineModule:null,novemberSources:null,july15Reminder:null,currentDayMissable:null,targets:null};
+const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,novemberDateSpecific:null,july16Study:null,offlineModule:null,novemberSources:null,july15Reminder:null,currentDayMissable:null,fullGridStatus:null,targets:null};
 const inventoryMarker='a.go("Inventory");\ncheck("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"';
 if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker changed; review probe.');
 source=source.replace(inventoryMarker,`a.go("Inventory");
@@ -65,6 +65,7 @@ source=source.replace(july15ReminderMarker,july15ReminderMarker+"\nconst savedJu
 const currentMissableMarker="check('Daily Plan shows current-day missable details without encounter confirmation',currentDatebook.includes('Phone invitation')&&currentDatebook.includes('Enter your bedroom'));";
 if(!source.includes(currentMissableMarker))throw new Error('Current-day missable predicate marker changed; review probe.');
 source=source.replace(currentMissableMarker,currentMissableMarker+"\ncapture.currentDayMissable={rawPhoneInvitation:currentDatebook.includes('Phone invitation'),rawBedroom:currentDatebook.includes('Enter your bedroom'),safePhoneInvitation:b.spoilerSafeHtml(currentDatebook).includes('Phone invitation'),safeBedroom:b.spoilerSafeHtml(currentDatebook).includes('Enter your bedroom'),sourceTriggerHasEnterTheBedroom:JSON.stringify(b.julyCalendarData['2011-07-15'].invitationTriggers||[]).includes('Enter the bedroom'),sourceTriggerHasRoomEntryLabel:JSON.stringify(b.julyCalendarData['2011-07-15'].invitationTriggers||[]).includes('Room-entry trigger')};");
+source=source.replace(collector,collector+`\ncapture.fullGridStatus={dateCount:julyEveningAuditCoverage.dateCount,categoryCount:julyEveningAuditCoverage.categoryCount,total:julyEveningAuditCoverageTotal,byStatus:julyEveningAuditCoverage.byStatus,may20BooksStatus:b.calendarCoverageForDate('2011-05-20').categories.find(x=>x.key==='books')?.status||null,june1BooksStatus:b.calendarCoverageForDate('2011-06-01').categories.find(x=>x.key==='books')?.status||null,assertionPassed:checks.find(x=>x.name==='Full-grid hangout and source audits reconcile without collapsing other statuses')?.ok||false};\n`);
 const collector='const failed=checks.filter(x=>!x.ok);';
 source=source.replace(collector,collector+`
 capture.offlineModule={currentReleaseCache:sw.includes('inaba-web-v090-rc4-release-13'),augSepScriptLoaded:html.includes('<script src="./data/august-september-calendar.js"></script>'),augSepWorkerAsset:sw.includes("'./data/august-september-calendar.js'"),octNovScriptLoaded:html.includes('<script src="./data/october-november-calendar.js"></script>'),octNovWorkerAsset:sw.includes("'./data/october-november-calendar.js'"),calendarCoverageScriptLoaded:html.includes('<script src="./data/calendar-coverage-audit.js"></script>'),calendarCoverageWorkerAsset:sw.includes("'./data/calendar-coverage-audit.js'")};
@@ -110,13 +111,13 @@ for(const date of socialDates){
 
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
-capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57|July 16 Daily Plan shows study candidates|July 15 phone invitation reminder is surfaced|Daily Plan shows current-day missable details without encounter confirmation|August\\/September data module is loaded and offline cached|October\\/November overview and offline cache are integrated/.test(x.name));
+capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57|July 16 Daily Plan shows study candidates|July 15 phone invitation reminder is surfaced|Daily Plan shows current-day missable details without encounter confirmation|Full-grid hangout and source audits reconcile without collapsing other statuses|August\\/September data module is loaded and offline cached|October\\/November overview and offline cache are integrated/.test(x.name));
 `);
 const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.novemberSources||!capture.july15Reminder||!capture.currentDayMissable||!capture.socialPlanning)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.novemberSources||!capture.july15Reminder||!capture.currentDayMissable||!capture.fullGridStatus||!capture.socialPlanning)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -133,6 +134,7 @@ const safeResult={
  novemberSources:capture.novemberSources,
  july15Reminder:capture.july15Reminder,
  currentDayMissable:capture.currentDayMissable,
+ fullGridStatus:capture.fullGridStatus,
  socialPlanning:capture.socialPlanning,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{

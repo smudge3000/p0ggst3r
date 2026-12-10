@@ -333,3 +333,19 @@ The diagnostic-only probe compared the raw datebook HTML and spoiler-filtered da
 **Disposition:** this narrows the two old predicates without resolving them. Their generic phone section and source provenance are present, and the July 2 seven-day hiding boundary behaves as expected. The exact old marker/route-label conjuncts are not present in the current datebook output; no evidence here establishes that the current source record is missing or that those labels should be restored. Keep both assertions in the partially replaced group and retain the original source classifications. No application code, research data, historical assertions or expected values were changed.
 
 Probe implementation: `review/diagnostics/open_predicate_probe_batch13.cjs`. The script temporarily injects observations into the in-memory copy of `tests/smoke.cjs`, reports only booleans, and leaves the checked-in application and historical test source unchanged. The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures during this run.
+
+
+### Date-specific Daily Plan probe — May 28/29 invitation categories
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48595123958
+
+The same read-only probe checked the May 28 and May 29 datebook output at the eligible in-game dates, plus the May 29 output when viewed from May 20 (outside the seven-day window). Only boolean presence/absence results were emitted.
+
+- **May 28:** the Phone invitations and Invitation conditions sections are present, and the Zoel source name is present. The exact historical `Daisuke/Kou` record label is absent.
+- **May 29:** the Phone invitations, Special day-off invitations, Invitation conditions and Other optional outings sections are all present. The Witch Detective book and Steamy Bathhouse outing records are present. The exact historical `Kanji has been rescued` condition wording is absent.
+- **May 29 outside the seven-day window:** the book record, phone record and special-invite marker are all hidden as expected.
+
+**Disposition:** both historical assertions remain partially replaced. The category separation and seven-day hiding behavior are directly demonstrated; the exact old record/condition labels are not present in the current datebook output. This does not prove that the underlying source records are missing, nor justify restoring exact labels. No source-conflict classification, application behavior, historical assertion or expected value was changed.
+
+The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures in this probe.

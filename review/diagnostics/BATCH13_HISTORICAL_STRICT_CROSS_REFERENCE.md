@@ -705,3 +705,48 @@ No historical smoke assertion or expected value was changed. No canonical gamepl
 Run #52's browser journey and the focused diagnostic prove the failure was the stale assertion described above; they do not count as a pass for the corrected assertion. A fresh focused-regression and actual-origin browser run is required against the corrected commit before this issue can be marked passed. RC4 remains private HOLD pending that rerun and all other required QA.
 
 Protected refs were checked before this correction: private `main` remained `558f3ceeb3031d7d97f749870d57881f1d674ff3`; public production `main` remained `e9ffc645a2354d8e371a97c70135b649068906a5`. Only `work/rc4-approved-targeted-fixes` was modified. No merge, deployment, publication or production change occurred.
+
+
+---
+
+## RC4 post-correction verification — run #53 (2026-12-10)
+
+Actions run #53:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48646712444
+
+Run #53 checked out the exact corrected branch commit `af0134cbc5731b01b73e56853066b09c88af0ee0`. Both required jobs completed successfully:
+
+- `focused-regressions`: **success**
+- `real-browser`: **success**
+
+### Focused regression results
+
+- The baseline comparison preserved the historical strict smoke outcome: baseline **1,028/1,189 passed, 161 historical failures**.
+- The candidate comparison reported **1,036/1,199 passed, 163 remaining historical failures**. The two-count increase is the three already-adjudicated projection drift assertions minus the one approved December seasonal-invitation fix; no unexpected new historical failures were reported.
+- All **10 focused regressions passed**.
+- Static release checks passed.
+- The diagnostic-only projected full-grid probe reported 306 dates × 13 categories = 3,978 cells and the corrected vector:
+  **471 / 808 / 1,840 / 351 / 91 / 23 / 394**.
+- The same probe explicitly reported Books as `source_conflict` on both **2011-05-20** and **2011-06-01**.
+- The focused output also retained the approved seven-day seasonal-invitation boundary check: visible within seven days and hidden at eight days.
+
+Historical smoke assertions and expected values were not edited.
+
+### Actual-origin browser results
+
+The browser job passed on both engines against the corrected commit:
+
+- **Chromium:** actual-origin save upgrade/reload/rollback, 25 pages, five Persona tabs, spoiler checks, 390px layout and invalid-save protection passed.
+- **WebKit:** the same actual-origin journey and protections passed.
+- Both engines reported release contracts **90/90**, reconciliation **15/15**, exact reconciliation **35/35**, research integrity **28/28**, and all listed Batch 6–12 suites passed.
+- Chromium additionally passed actual HTTPS service-worker install/control and offline reload with saved progress.
+
+This run therefore verifies the corrected research-integrity assertion; it is not a reuse of run #52.
+
+### Protected refs and scope
+
+After run #53, private `main` remained `558f3ceeb3031d7d97f749870d57881f1d674ff3` and public production `main` remained `e9ffc645a2354d8e371a97c70135b649068906a5`. Only `work/rc4-approved-targeted-fixes` was changed.
+
+No canonical gameplay data, Books classification, source labels, save structure or historical expected values were changed. No merge, deployment, publication or Netlify action occurred.
+
+**This specific post-correction research-integrity/browser gate is PASS.** RC4 remains private HOLD pending the remaining release gates and final approval.

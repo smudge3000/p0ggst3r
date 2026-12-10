@@ -1528,7 +1528,7 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  check('October 23 phone caller, trigger, receipt, separate Ride branch and unresolved Rise marker are integrated as metadata within seven days only',oct23Plan.includes('Chie if her Social Link is below max')&&oct23Plan.includes('Rise instead if Chie')&&oct23Plan.includes('exact prior trigger is not established')&&oct23Plan.includes('separate Ride branch')&&oct23Plan.includes('Phone1 and Phone2')&&oct23Plan.includes('not direct North American Nintendo Switch capture')&&oct23Calendar.includes('Phone invitation · conditional metadata')&&!oct23Plan.includes('Chariot Social Link activity')&&!oct23Hidden.includes('Caller branch'));
 {
  const priorDate=b.state.date;
- b.state.date='2011-12-16';
+ b.state.date='2011-12-17';
  const dec23=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-23'));
  const dec24=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-24'));
  const dec23Start=dec23.indexOf('Seasonal date-invitation trigger');

@@ -1668,18 +1668,70 @@ let novemberCoverageReconciled = false;
 function calendarCoverageForDate(date,skipNovemberClassification=false) {
   if (skipNovemberClassification !== true && !novemberCoverageReconciled && typeof novemberMonthClosureAudit !== "undefined") {
     novemberCoverageReconciled = true;
-    for (const cell of novemberMonthClosureAudit.dateCells) {
-      const baseRow = calendarCoverageForDate(cell.date,true).categories.find(row => row.key === cell.category);
-      if (baseRow && baseRow.status !== "not_researched") {
-        cell.status = baseRow.status;
-        cell.applicability = baseRow.applicability || cell.applicability;
-        cell.detail = baseRow.detail || cell.detail;
-      }
+    // Preserve the research-authored matrix separately; dateCells remains the
+    // live projection used by the calendar and its existing regression check.
+    const sourceDateCells = novemberMonthClosureAudit.dateCells.map(cell => ({
+      ...cell, sources:[...(cell.sources||[])],
+      value:Array.isArray(cell.value)?cell.value.slice():cell.value
+    }));
+    novemberMonthClosureAudit.sourceDateCells = sourceDateCells;
+    novemberMonthClosureAudit.sourceStatusTotals = {...novemberMonthClosureAudit.statusTotals};
+    novemberMonthClosureAudit.sourceCategorySummaries = JSON.parse(JSON.stringify(novemberMonthClosureAudit.categorySummaries));
+    const baseRowsByDate = {};
+    const projectedDateCells = sourceDateCells.map(cell => {
+      if (!baseRowsByDate[cell.date]) baseRowsByDate[cell.date] = calendarCoverageForDate(cell.date,true).categories;
+      const baseRow = baseRowsByDate[cell.date].find(row => row.key === cell.category);
+      if (!baseRow || baseRow.status === "not_researched") return {...cell,sources:[...cell.sources]};
+      return {...cell,status:baseRow.status,applicability:baseRow.applicability||cell.applicability,detail:baseRow.detail||cell.detail,sources:[...cell.sources]};
+    });
+    const projectedByKey = new Map(projectedDateCells.map(cell => [cell.date+"|"+cell.category,cell]));
+    const applyProjection = (date,category,patch) => {
+      const cell = projectedByKey.get(date+"|"+category);
+      if (cell) Object.assign(cell,patch);
+    };
+    applyProjection("2011-11-02","invitationTriggers",{
+      status:"indexed_unverified",applicability:"conditional",
+      detail:"A datebook movie-message/invitation candidate is indexed for this date, but the exact trigger type and receipt are not independently established. Keep this candidate separate from the November 3/4 outing-date discrepancy; do not infer acceptance or a guaranteed outing."
+    });
+    applyProjection("2011-11-22","phoneInvitations",{
+      status:"save_dependent",applicability:"conditional",
+      detail:"Separate November 22 Phone Call branches are indexed for Yosuke and Strength. The Yosuke branch requires the room-entry trigger to receive the call and acceptance of Yosuke's invite; the Strength branch is a follow-up conditioned on accepting the Strength invite. Keep caller/branch, trigger, receipt, acceptance and any later activity distinct; no completion is inferred."
+    });
+    applyProjection("2011-11-22","invitationTriggers",{
+      status:"save_dependent",applicability:"conditional",
+      detail:"The Golden Calendar's room-entry prompt is the trigger for a separate special invitation on November 23. Keep it distinct from the November 22 Yosuke phone invitation (room entry required to receive the call, then acceptance), the accepted-Strength phone follow-up, and the daytime Yosuke Day Invite. The prompt alone does not establish receipt, acceptance or availability."
+    });
+    applyProjection("2011-11-23","invitationTriggers",{
+      status:"save_dependent",applicability:"conditional",
+      detail:"This is the conditional follow-up to the prior accepted special invitation, not a new incoming phone call or an unconditional activity. Preserve the prior trigger/receipt/acceptance gates; no completion is inferred."
+    });
+    const classroomDates = new Set([
+      "2011-11-01","2011-11-04","2011-11-07","2011-11-11","2011-11-17",
+      "2011-11-22","2011-11-24","2011-11-25","2011-11-26",
+      "2011-11-28","2011-11-29","2011-11-30"
+    ]);
+    for (const date of classroomDates) {
+      const kind = date === "2011-11-01" ? "classroom and cooking" : date >= "2011-11-28" ? "exam" : "classroom";
+      applyProjection(date,"classroomCooking",{
+        status:"source_cross_checked",applicability:"available",
+        detail:"A dated "+kind+" answer prompt is source-cross-checked. The canonical answer payload remains owned by data/daily-life.js; classroom/exam evidence is kept distinct from boxed-lunch cooking evidence."
+      });
     }
+    // Preserve the established 20/10 hangout projection and both evidence owners.
+    for (const cell of projectedDateCells) {
+      if (cell.category !== "eveningHangouts") continue;
+      const evidence = typeof augustNovemberEveningHangoutEvidenceAudit !== "undefined" ? augustNovemberEveningHangoutEvidenceAudit[cell.date] : null;
+      if (!evidence) continue;
+      cell.status = evidence.status;
+      cell.applicability = evidence.applicability || cell.applicability;
+      cell.detail = evidence.detail || cell.detail;
+      cell.sources = [...(evidence.sources || cell.sources)];
+    }
+    novemberMonthClosureAudit.dateCells = projectedDateCells;
     const order = novemberMonthClosureAudit.statusOrder;
-    novemberMonthClosureAudit.statusTotals = Object.fromEntries(order.map(status => [status,novemberMonthClosureAudit.dateCells.filter(cell=>cell.status===status).length]));
-    novemberMonthClosureAudit.categorySummaries = Object.fromEntries(novemberMonthClosureAudit.categoryOrder.map(key => [key,{cells:30,statusCounts:Object.fromEntries(order.map(status=>[status,novemberMonthClosureAudit.dateCells.filter(cell=>cell.category===key&&cell.status===status).length]).filter(([,count])=>count))}]));
-    novemberMonthClosureAudit.closureGate.canonicalCoverageGridReconciled = novemberMonthClosureAudit.dateCells.length === 390;
+    novemberMonthClosureAudit.statusTotals = Object.fromEntries(order.map(status => [status,projectedDateCells.filter(cell=>cell.status===status).length]));
+    novemberMonthClosureAudit.categorySummaries = Object.fromEntries(novemberMonthClosureAudit.categoryOrder.map(key => [key,{cells:30,statusCounts:Object.fromEntries(order.map(status=>[status,projectedDateCells.filter(cell=>cell.category===key&&cell.status===status).length]).filter(([,count])=>count))}]));
+    novemberMonthClosureAudit.closureGate.canonicalCoverageGridReconciled = projectedDateCells.length === 390;
   }
   const record = calendarCoverageDatebookRecord(date);
   const month = date.slice(5,7);
@@ -2163,7 +2215,7 @@ function applyOctoberMonthlyCoverageClassifications(){
       const current=baseline[date].find(x=>x.key===category);
       if(!current)continue;
       const manual=octoberClosureOverrides[category]?.[date];
-      const forceEvidence=["classroomCooking","books","phoneInvitations","missables","shopStock"].includes(category);
+      const forceEvidence=["classroomCooking","books","phoneInvitations","missables","shopStock"].includes(category) || (category==="invitationTriggers" && date==="2011-10-23");
       if(forceEvidence&&manual){
         octoberMonthlyCategoryEvidenceAudit[date][category]={status:manual.status,applicability:manual.applicability,detail:manual.detail,sources:manual.sources,value:null};
         continue;

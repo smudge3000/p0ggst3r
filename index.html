@@ -1920,8 +1920,8 @@ function socialPlanStoreCandidate(record){
  const target=state.slots[record.date][record.slot],plans=Array.isArray(target.socialPlans)?target.socialPlans:[];
  if(!plans.some(x=>x&&x.id===id))target.socialPlans=plans.concat([{id,arcana:String(record.arcana),branch:String(record.branch||''),targetRank:Number(record.targetRank),date:record.date,slot:record.slot,character:String(record.character||'')}]);
  const title=String(record.title||((record.character||record.arcana)+' Social Link · Rank '+Number(record.targetRank)+' candidate')).trim();
- const current=String(target.task||'').trim(),parts=current?current.split(' · ').map(x=>x.trim()):[];
- if(title&&!parts.some(x=>x.toLowerCase()===title.toLowerCase()))target.task=parts.concat(title).join(' · ');
+ const current=String(target.task||'').trim();
+ if(title&&!current.toLowerCase().includes(title.toLowerCase()))target.task=current?current+' · '+title:title;
  return true;
 }
 function openPlannedSocialCandidate(record){

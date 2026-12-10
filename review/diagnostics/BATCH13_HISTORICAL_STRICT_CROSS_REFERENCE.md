@@ -572,3 +572,47 @@ https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834
 No additional historical assertion is promoted to fully replaced by this follow-up. Rows 13–15, 23, 32, 34, 37 and 39 retain partial status pending their exact remaining conjuncts. Row 28 now has direct static evidence for the RC4 equivalent of the header/fallback/footer/cache identity relationship; retain the historical RC3 label only as historical context and record this as a current-contract replacement, not a historical pass. The single genuinely open assertion remains the Post-Void metadata-only trigger/source question.
 
 No application behavior, historical assertions, expected values, research classifications, personal saves, deployment settings or production files were changed.
+
+
+---
+
+## Independent research reconciliation — rows 11, 13, 23 and 32
+
+**Source report:** `review/diagnostics/BATCH13_HISTORICAL_STRICT_RESEARCH_RECONCILIATION.md` (733 lines; complete phone/invitation inventory and November discrepancy tables retained).
+
+This addendum reconciles the independent report with the earlier cross-reference above. Where earlier prose described a larger research audit than the literal historical predicate, use the distinctions below. The historical assertions and their original red results remain unchanged.
+
+### Disposition matrix
+
+| Row | Confirmed current evidence | Superseded historical expectation | Genuinely unresolved |
+|---|---|---|---|
+| 11 — June Q20 book reward | Existing registered written sources, canonical Q20 data and the June 3 interaction all identify **The Punk's Way** as Q20's reward; June 3 remains conditional. The exact reward relationship is supported independently of the older giver/dependency check. | The June Books aggregate expected 3 source-cross-checked / 0 source-conflict rows. Current June is 2 source-cross-checked / 1 source-conflict; the stale aggregate must not be forced back. | Direct NA Switch reward receipt, a universal rain rule, and source independence beyond recorded lineage are not established. No further research is required for the exact reward-linkage claim at the current registered-source standard. |
+| 13 — phone/invitation | Current grid structurally contains 306 unique dates for each category, with complete enumerated phone, trigger, day-off and outing status/source-bundle inventory. The literal historical test checks only the global vector and 3,978 total. | Its label's implication that it proves every phone/invitation audit row is preserved is broader than the code predicate. The current full-grid vector is independently confirmed. | Claim-level support is not exhaustive: 40 phone and 41 trigger cells remain NR; 55 phone and 60 trigger cells are IU. Oct 23 has a CE raw trigger override but an IU projected trigger with no sources. Four November phone/trigger saved SD rows project to IU. Do not infer a call, receipt, acceptance or completion from a trigger. |
+| 23 — study/hangout/day-off/classroom | All 1,224 cells across the four named domains are enumerated and their seven-state buckets reconcile separately. The current global vector also reconciles. | The literal historical predicate tests the global vector only; it does not test the complete four-domain source audit implied by its descriptive label. | Source-level completeness and raw-versus-projected equivalence remain partial. November has 12 classroom/cooking and 30 evening-hangout status differences, among other category differences listed in the report. The source-owner/status question remains open; do not automatically restore raw statuses. |
+| 32 — 3,978-cell batch totals | The current 3,978 cells are directly enumerated in three disjoint blocks: early 42 dates / 546 cells, middle 192 / 2,496, late 72 / 936. The seven-state vectors and monthly evidence owners are recorded. | The literal historical predicate compares seven global totals; it does not establish batch identity, source lineage or independent historical before/after snapshots. | Historical batch-by-batch provenance remains partial. The archive does not contain an immutable per-cell pre/post matrix for every batch; November's 91 saved-versus-projected differences and the June/other monthly summary deltas require careful source-owner reconciliation. Do not manufacture historical provenance. |
+
+### Corrected global vector and protected classifications
+
+| Status | Historical expectation | Current observed |
+|---|---:|---:|
+| Not researched | 471 | 471 |
+| Indexed / unverified | 825 | 824 |
+| Verified no-entry | 1,840 | 1,840 |
+| Conditional entry | 350 | 350 |
+| Source conflict | 89 | 91 |
+| Save-dependent | 20 | 20 |
+| Source-cross-checked | 383 | 382 |
+| **Total** | **3,978** | **3,978** |
+
+The two-cell delta is consistent with the preserved **2011-05-20/books** IU → SC and **2011-06-01/books** XC → SC corrections. Both remain `source_conflict`. The vectors alone do not prove that no other compensating historical changes occurred. Do not alter either Books classification, source labels or stock facts to restore the old vector.
+
+### Required interpretation and remaining work
+
+1. Treat rows 11, 13, 23 and 32 as **historical failures with superseded aggregate premises**, not historical passes.
+2. Record row 11's exact Q20 reward-linkage current contract as supported; retain the rain/platform/source-independence caveats.
+3. Keep row 13's structural inventory separate from claim-level verification. The Oct 23 trigger projection and four November phone/trigger discrepancies need source-owner review before any classification change is considered.
+4. Keep row 23's domain counts separate from complete source verification. Review only the identified November raw/projected owner discrepancies against existing registered written evidence.
+5. Keep row 32's arithmetic verified and its historical batch provenance partial. Search existing version-pinned matrices, commits and logs only; if no immutable historical snapshots exist, document that limit rather than reconstructing guesses.
+6. Preserve April/May deferred scope, both Books conflicts, platform/source lineage labels, the closed December research, metadata-only optional content and the seven-day spoiler boundary.
+
+**No implementation authorization is implied.** This is a documentation reconciliation only. Do not change application code, canonical classifications, source labels, smoke tests, expected values, save structures or workflows on the strength of this addendum. RC4 remains private HOLD.

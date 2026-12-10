@@ -393,3 +393,19 @@ The workflow completed successfully. A second probe compared the raw datebook HT
 **Disposition:** the missing positive November 1 conjunct is not caused solely by the spoiler filter; the two answer markers are not present in the raw Daily Plan datebook output either. The negative eight-day boundary is directly demonstrated. Keep the assertion partially replaced and treat the positive marker absence as a datebook/source-integration question, not permission to weaken the spoiler boundary or copy answer text into the page.
 
 The same run reconfirmed November 22: both competing Quest 57 reward wordings and the room-entry trigger marker appear in raw and spoiler-filtered output; the exact “actual prompt” marker appears in neither. No protected answer content was emitted.
+
+
+### July 16 study datebook/source conjunct — Actions run #23
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48598026175
+
+The workflow completed successfully. The probe compared raw and spoiler-filtered July 16 datebook output at the July 15 seven-day checkpoint, and separately read the structured study-coverage row.
+
+- The Study opportunities section, Source conflict marker, TenSquare3 provenance marker and Vita marker appear in both raw and spoiler-filtered output.
+- The exact Rise name marker is absent from both raw and spoiler-filtered datebook output.
+- The structured July 16 study row remains `source_conflict` and retains the XBSX limitation and North American Switch caveat.
+
+**Disposition:** the datebook's section/provenance and conflict framing are directly demonstrated. The exact named candidate is not surfaced in the current datebook output, while the structured source record still retains the disagreement. Keep the historical row partially replaced and preserve the `source_conflict` classification and platform caveats. Do not force the name into the player-facing datebook merely to satisfy the old assertion.
+
+The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures. No application or historical-test code was changed.

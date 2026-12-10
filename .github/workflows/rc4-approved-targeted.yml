@@ -56,9 +56,9 @@ jobs:
           const newFailures = afterNames.filter(name => !beforeNames.includes(name));
           const fixedFailures = beforeNames.filter(name => !afterNames.includes(name));
           const approvedFixes = [
-  'December seasonal invitation metadata appears within seven days and remains hidden at eight days',
-  'November 1 Daily Plan answers appear at seven days and stay hidden at eight days'
-];
+          'December seasonal invitation metadata appears within seven days and remains hidden at eight days',
+          'November 1 Daily Plan answers appear at seven days and stay hidden at eight days'
+          ];
           // These three pre-existing aggregate assertions now describe superseded
           // projected vectors after the independently adjudicated date/category
           // corrections. Keep the historical assertions red and unchanged; the

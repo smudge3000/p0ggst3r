@@ -41,3 +41,5 @@ jobs:
 # Re-run after preserving synthetic probe state.
 
 # Run with final in-game-date and raw-content checks.
+
+# Confirm complete rendered Inventory view, not just its renderer.

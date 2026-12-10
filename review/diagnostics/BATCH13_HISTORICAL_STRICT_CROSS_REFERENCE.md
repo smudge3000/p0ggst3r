@@ -782,3 +782,38 @@ Prioritize direct, spoiler-safe evidence for the still-partial combinations: exa
 Other independent release holds remain: public source-rights/attribution clearance for the exact proposed payload, a complete spoiler audit, physical iPhone Safari testing, and confirmation of an existing-save backup. No public payload is rights-cleared by this QA result.
 
 Run #54 verifies the current documentation HEAD but does not resolve these independent release holds. No historical assertion, expected value, gameplay data, source classification, save data or application code was changed. No merge, deployment, publication or Netlify action occurred. RC4 remains private HOLD.
+
+
+## Run #54 granular date-specific diagnostic probes
+
+**Evidence source:** focused-regressions job `149511983600` in Actions run #54 (`48647067082`), tested against the preceding exact candidate HEAD `cc5ac420289f782e218c908da7e10c9b7bfba9c6`. The job emitted a structured diagnostic snapshot before its historical assertion summary. These observations are not a new test pass and do not change the historical smoke file.
+
+### Date-specific Daily Plan: conjunct-level results
+
+| Historical mixed assertion | Run #54 observed sub-claims | Current disposition |
+|---|---|---|
+| November 1 answers at seven days, hidden at eight | Two November 1 answer rows exist; classroom and lunch markers are present in the answer data. At seven days, both raw and spoiler-safe Daily Plan output lack the classroom and lunch answers. At eight days, the spoiler zone is present and both answers are hidden. | **Positive-window display remains open; eight-day withholding is verified.** The data is present, so investigate the Daily Plan projection/window path rather than researching the answers again. Do not weaken the eight-day boundary. |
+| November 22 Quest 57 reward conflict and invitation trigger metadata | Quest 57 exists; Assault Signal and Fire Signal source markers are present; the room-entry trigger is present in raw and spoiler-safe output. The actual-prompt source marker is false, and no actual prompt appears in either output. | **Reward disagreement + trigger metadata are present; actual prompt is unsupported.** Keep the two reward wordings and neutral trigger metadata. Do not invent prompt text or claim a source confirms it. |
+| May 28 phone call and trigger shown separately | Phone and trigger sections both render; source-name marker is present; the expected record-name marker is absent. | **Section separation is present; record identity/display remains open.** Check the intended source-backed record label and whether the current generic label is deliberate. Do not infer acceptance or a completed call. |
+| May 29 day-off, outing and missable shown separately | Phone, day-off, trigger and optional-outing sections render; book and outing records are present. The expected rescue-condition marker is absent. | **Category separation is present; rescue-condition wording remains open.** Verify whether the condition is represented elsewhere or omitted from the datebook projection. Do not convert a conditional outing into a guaranteed event. |
+| June 1 bookstore stock distinct from dungeon-gated Dojima shopping | Interaction exists; dungeon-gate phrase is present; expected bookstore phrase is absent; Books remains `source_conflict` with five sources. | **Dungeon gate and source conflict are preserved; bookstore distinction is not fully rendered.** This is a narrow presentation/data-string gap, not a reason to reclassify the Books row or collapse the source conflict. |
+| July 2 phone-trigger provenance within seven days | Phone heading and source provenance are present in raw and spoiler-safe output; the phone marker itself is absent. Beyond seven days, phone marker and invitation timing are hidden as expected. | **Positive-window phone marker remains open; outside-window withholding is verified.** Preserve the existing seven-day/eight-day behavior while fixing or explaining the missing within-window marker. |
+| July 15 route-specific phone conditions within seven days | Phone heading and source marker are present; Football and Basketball route labels are absent from both raw and spoiler-safe output. The eight-day phone and bedroom details are hidden. | **Route-specific condition display remains open; boundary withholding is verified.** Keep both source claims distinct and disputed; do not invent a universal Strength-rank gate or expose optional scene detail. |
+| July 16 study candidates and source-conflict details within seven days | Study section, source-conflict marker, TenSquare3 and Vita provenance, XBSX limitation and North American Switch caveat are present. The Rise candidate-name marker is absent. | **Study/provenance/conflict display is present; candidate identity is not.** Determine whether the name is intentionally behind identity confirmation. Do not bypass encounter/identity safeguards merely to satisfy the old named-candidate expectation. |
+
+### Related conjunction: datebook-to-Social-Link planning
+
+The Run #54 diagnostic snapshot reports the scenario, add-candidate action, already-planned state, open-planned action, matching Persona, relationship-bonus explanation, multiplier conflict, no-equipped-Persona inference, and matching plan date all present. Only the exact legacy bonus phrase is absent.
+
+**Disposition:** the behavior-level conjunction is substantially represented; the remaining mismatch is the old literal phrase. Compare the current explanation with the original assertion before treating this as a defect. Do not restore wording that implies an equipped Persona bonus when the app correctly avoids inferring equipment.
+
+### What this changes in the 39-assertion queue
+
+1. The November 1 eight-day negative boundary is verified; its seven-day positive rendering is the remaining defect.
+2. November 22's source-backed reward disagreement and trigger metadata are present; actual prompt text is not supported and must stay absent unless a permitted written source is found.
+3. May 28/29 and June 1 are not broad research gaps: the date-specific sections/records exist, with narrow record-label, rescue-condition, or bookstore-label sub-claims still open.
+4. July 2/15 have the correct section/provenance and eight-day withholding, but lack their within-window phone marker or route labels.
+5. July 16 has the study/source-conflict/provenance layer; the remaining name check must respect identity confirmation.
+6. The Social Link planning behavior is present except for an exact legacy phrase; judge semantics, not literal text.
+
+These are diagnostic findings only. No application code, gameplay data, save format, historical assertions, expected values, source classifications, or protected branch was changed. The 39-assertion queue remains open until each surviving conjunct has evidence or an explicit policy/source disposition.

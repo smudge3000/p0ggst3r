@@ -349,3 +349,22 @@ The same read-only probe checked the May 28 and May 29 datebook output at the el
 **Disposition:** both historical assertions remain partially replaced. The category separation and seven-day hiding behavior are directly demonstrated; the exact old record/condition labels are not present in the current datebook output. This does not prove that the underlying source records are missing, nor justify restoring exact labels. No source-conflict classification, application behavior, historical assertion or expected value was changed.
 
 The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures in this probe.
+
+
+### June 1 bookstore UI/source probe — Actions run #20
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48595317059
+
+The workflow completed successfully. The read-only probe reports the unchanged historical-strict baseline at 1,028/1,189 with 161 failures.
+
+For the June 1 interaction, the probe found:
+- The interaction is present.
+- The current dungeon-gate wording is present.
+- The old separately-labelled bookstore-stock wording is absent.
+- The Books category remains `source_conflict`.
+- Five source records are attached to that Books category.
+
+**Disposition:** this directly confirms the live UI's dungeon-gated shopping conjunct and confirms that the June 1 Books source conflict remains represented in the research model. It does not validate the old assertion's expectation that a separately-labelled bookstore-stock statement appears in that interaction. Keep the historical row partially replaced; do not change the `source_conflict` status or force the old wording into the UI.
+
+No application, research data, historical assertion or expected value was changed.

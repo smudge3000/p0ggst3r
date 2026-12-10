@@ -63,7 +63,7 @@ const collector='const failed=checks.filter(x=>!x.ok);';
 source=source.replace(collector,collector+`
 capture.offlineModule={currentReleaseCache:sw.includes('inaba-web-v090-rc4-release-13'),augSepScriptLoaded:html.includes('<script src="./data/august-september-calendar.js"></script>'),augSepWorkerAsset:sw.includes("'./data/august-september-calendar.js'"),octNovScriptLoaded:html.includes('<script src="./data/october-november-calendar.js"></script>'),octNovWorkerAsset:sw.includes("'./data/october-november-calendar.js'"),calendarCoverageScriptLoaded:html.includes('<script src="./data/calendar-coverage-audit.js"></script>'),calendarCoverageWorkerAsset:sw.includes("'./data/calendar-coverage-audit.js'")};
 const socialApp=run(document,localStorage,window);
-capture.socialPlanning={scenarioFound:false,alreadyPlannedButton:false,openPlannedAction:false,matchingPersonaShown:false,relationshipBonusExplained:false,multiplierConflictRetained:false,noEquippedPersonaInference:false};
+capture.socialPlanning={scenarioFound:false,addCandidateAction:false,alreadyPlannedButton:false,openPlannedAction:false,matchingPersonaShown:false,relationshipBonusExplained:false,multiplierConflictRetained:false,noEquippedPersonaInference:false,exactLegacyBonusPhrase:false};
 const socialDates=[...Array(30)].map((_,i)=>'2011-06-'+String(i+1).padStart(2,'0')).concat([...Array(31)].map((_,i)=>'2011-07-'+String(i+1).padStart(2,'0')),[...Array(31)].map((_,i)=>'2011-08-'+String(i+1).padStart(2,'0')));
 for(const date of socialDates){
  let found=false;
@@ -79,14 +79,20 @@ for(const date of socialDates){
    if(answer.branch==='basketball')socialApp.state.club='Basketball';
    if(answer.branch==='music')socialApp.state.culture='Music';
    if(answer.gate)socialApp.state.stats={...(socialApp.state.stats||{}),[answer.gate.stat]:answer.gate.rank};
+   socialApp.state.reveal={confirmedIdentities:[]};
    socialApp.confirmIdentityByName(answer.character);
-   const candidateDate=answer.candidateDate,slot=period==='day'?'Afternoon':'Evening';
-   const candidateTitle=answer.character+' Social Link · Rank '+(Number(answer.rankFrom)+1)+' candidate';
+   const candidateDate=answer.candidateDate;
    socialApp.state.date=candidateDate;
-   socialApp.state.slots={...(socialApp.state.slots||{}),[candidateDate]:{...(socialApp.state.slots?.[candidateDate]||{}),[slot]:{task:candidateTitle,done:false}}};
+   socialApp.state.slots={};
    socialApp.state.roster=[{name:'Synthetic matching Persona',arcana:answer.arcana,level:1}];
    const page=socialApp.socialDirectoryPage();
-   capture.socialPlanning={scenarioFound:true,alreadyPlannedButton:page.includes('Already in Daily Plan · Open'),openPlannedAction:page.includes('data-act="openPlannedSocial"'),matchingPersonaShown:page.includes('Synthetic matching Persona'),relationshipBonusExplained:page.includes('potential relationship-point bonus'),multiplierConflictRetained:page.includes('1.51× / 1.5×'),noEquippedPersonaInference:page.includes('Your roster does not confirm which Persona is currently equipped.'),candidatePlanTitleMatches:page.includes(candidateTitle)};
+   const addTag=page.match(/<button[^>]*data-act="addplanactivity"[^>]*>/)?.[0]||'';
+   const attr=(name)=>addTag.match(new RegExp(name+'="([^"]*)"'))?.[1]||'';
+   const planDate=attr('data-plan-date'),planSlot=attr('data-plan-slot'),planTitle=attr('data-plan-title');
+   if(!addTag||!planDate||!planSlot||!planTitle)continue;
+   socialApp.state.slots[planDate]={[planSlot]:{task:planTitle,done:false}};
+   const plannedPage=socialApp.socialDirectoryPage();
+   capture.socialPlanning={scenarioFound:true,addCandidateAction:true,alreadyPlannedButton:plannedPage.includes('Already in Daily Plan · Open'),openPlannedAction:plannedPage.includes('data-act="openPlannedSocial"'),matchingPersonaShown:plannedPage.includes('Synthetic matching Persona'),relationshipBonusExplained:plannedPage.includes('potential relationship-point bonus'),multiplierConflictRetained:plannedPage.includes('1.51× / 1.5×'),noEquippedPersonaInference:plannedPage.includes('Your roster does not confirm which Persona is currently equipped.'),exactLegacyBonusPhrase:plannedPage.includes('1.51× relationship-point bonus'),planDateMatches:plannedPage.includes('data-plan-date="'+planDate+'"')};
    found=true;break;
   }
   if(found)break;

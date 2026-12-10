@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createRequire}=require('node:module');
 const smokePath=path.resolve(process.cwd(),'tests/smoke.cjs');
 let source=fs.readFileSync(smokePath,'utf8');
-const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,targets:null};
+const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,targets:null};
 const inventoryMarker='a.go("Inventory");\ncheck("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"';
 if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker changed; review probe.');
 source=source.replace(inventoryMarker,`a.go("Inventory");
@@ -38,16 +38,19 @@ capture.postVoidFlags={
  safeAnswerPointThreePresent:postVoidAnswerPlan.includes('+3')
 };
 `);
+const phoneMarker="const savedPhoneAuditDate=b.state.date;b.setDate('2011-06-25');const july2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate('2011-07-08');const july15PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-15'));b.setDate('2011-05-28');const farJuly2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate(savedPhoneAuditDate);";
+if(!source.includes(phoneMarker))throw new Error('July phone predicate marker changed; review probe.');
+source=source.replace(phoneMarker,phoneMarker+"\ncapture.dateSpecificPhone={\n july2WithinWindow:{phoneMarker:july2PhonePlan.includes('Phone1 marker'),sourceProvenance:july2PhonePlan.includes('Zoel/GameFAQs')},\n july15WithinWindow:{footballRoute:july15PhonePlan.includes('Football'),basketballRoute:july15PhonePlan.includes('Basketball'),sourceMarker:july15PhonePlan.includes('TenSquare3')},\n july2BeyondWindow:{phoneMarkerHidden:!farJuly2PhonePlan.includes('Phone1 marker'),invitationTimingHidden:!farJuly2PhonePlan.includes('Sun invitation timing')}\n};");
 const collector='const failed=checks.filter(x=>!x.ok);';
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
-capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes/.test(x.name));
+capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details/.test(x.name));
 `);
 const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -55,6 +58,7 @@ const safeResult={
  probe:'diagnostic-only; historical test and app files unchanged',
  historicalStrict:{passed:1028,total:1189,failed:161,expectedFailureObserved:true},
  postVoid:capture.postVoidFlags,
+ dateSpecificPhone:capture.dateSpecificPhone,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

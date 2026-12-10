@@ -21,23 +21,29 @@ a.setDate('2012-01-18');
 a.go('Inventory');\ncapture.inventoryAllActive=output();
 a.state.quest=savedQuestStatuses;\na.state.reveal=savedReveal;\na.setDate(savedDate);
 check("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"`);
-const postVoidMarker="const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));";
-if(!source.includes(postVoidMarker))throw new Error('Post-Void assertion marker changed; review probe.');
-source=source.replace(postVoidMarker,postVoidMarker+`
-const rawPostVoid=b.dailyPlanDatebookContent('2011-08-01');
+const savedPostVoidDate=b.state.date;
+b.setDate('2011-07-25');
+const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));
+b.setDate('2011-07-24');
+const postVoidStartOutside=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-31'));
+b.setDate('2011-08-06');
+const postVoidEndOutside=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-13'));
+b.setDate('2011-07-24');
+const postVoidBeyond=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));
+const postVoidSource=b.socialProgressionTriggeredAnswers.find(x=>x.trigger?.dungeon==='Void Quest');
+const protectedPostVoidText=postVoidSource?[postVoidSource.prompt,...postVoidSource.choices.map(x=>x.text)]:[];
+b.setDate(savedPostVoidDate);
 capture.postVoidFlags={
- rawConditionalTrigger:rawPostVoid.includes('Only after Void Quest clear'),
- rawNonFixedDate:rawPostVoid.includes('not tied to a fixed calendar date'),
- rawProtectedAnswerPresent:rawPostVoid.includes('Asian American, soy flavored'),
- rawAnswerPointTwoPresent:rawPostVoid.includes('+2'),
- rawAnswerPointThreePresent:rawPostVoid.includes('+3'),
- safeConditionalTrigger:b.spoilerSafeHtml(rawPostVoid).includes('Only after Void Quest clear'),
- safeNonFixedDate:b.spoilerSafeHtml(rawPostVoid).includes('not tied to a fixed calendar date'),
- safeProtectedAnswerPresent:postVoidAnswerPlan.includes('Asian American, soy flavored'),
- safeAnswerPointTwoPresent:postVoidAnswerPlan.includes('+2'),
- safeAnswerPointThreePresent:postVoidAnswerPlan.includes('+3')
+ renderedWithinIndexedWindow:postVoidAnswerPlan.includes('Post-Void interaction · metadata only'),
+ afterClearTrigger:postVoidAnswerPlan.includes('After the player clears Void Quest'),
+ indexedWindowStart:!!postVoidSource&&postVoidAnswerPlan.includes(b.dateLabel(postVoidSource.trigger.windowStart)),
+ indexedWindowEnd:!!postVoidSource&&postVoidAnswerPlan.includes(b.dateLabel(postVoidSource.trigger.windowEnd)),
+ outsideWindowStartHidden:!postVoidStartOutside.includes('Post-Void interaction'),
+ outsideWindowEndHidden:!postVoidEndOutside.includes('Post-Void interaction'),
+ beyondSevenDayHidden:!postVoidBeyond.includes('Post-Void interaction'),
+ promptAndChoicesWithheld:!!postVoidSource&&!protectedPostVoidText.some(x=>postVoidAnswerPlan.includes(x)),
+ metadataOnly:postVoidAnswerPlan.includes('metadata only')
 };
-`);
 const mayMarker="const savedMayInviteDate=a.state.date;a.setDate('2011-05-28');const may28InvitePlan=a.dailyPlanDatebookContent('2011-05-28');a.setDate('2011-05-29');const may29InvitePlan=a.dailyPlanDatebookContent('2011-05-29');a.setDate('2011-05-20');const farMay29InvitePlan=a.dailyPlanDatebookContent('2011-05-29');a.setDate(savedMayInviteDate);";
 if(!source.includes(mayMarker))throw new Error('May datebook predicate marker changed; review probe.');
 source=source.replace(mayMarker,mayMarker+"\ncapture.mayDateSpecific={\n may28:{phoneSection:may28InvitePlan.includes('Phone invitations'),triggerSection:may28InvitePlan.includes('Invitation conditions'),recordName:may28InvitePlan.includes('Daisuke/Kou'),sourceName:may28InvitePlan.includes('Zoel')},\n may29:{phoneSection:may29InvitePlan.includes('Phone invitations'),dayOffSection:may29InvitePlan.includes('Special day-off invitations'),triggerSection:may29InvitePlan.includes('Invitation conditions'),optionalOutingsSection:may29InvitePlan.includes('Other optional outings'),bookRecord:may29InvitePlan.includes('Witch Detective'),outingRecord:may29InvitePlan.includes('Steamy Bathhouse'),rescueCondition:may29InvitePlan.includes('Kanji has been rescued')},\n may29BeyondWindow:{bookHidden:!farMay29InvitePlan.includes('Witch Detective'),phoneRecordHidden:!farMay29InvitePlan.includes('Daisuke/Kou'),specialInviteHidden:!farMay29InvitePlan.includes('Special Chariot')}\n};");

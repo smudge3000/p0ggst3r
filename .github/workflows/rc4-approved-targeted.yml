@@ -10,6 +10,7 @@ on:
       - tests/smoke.cjs
       - tests/release-static.cjs
       - tests/preview-smoke.cjs
+      - review/diagnostics/**
       - .github/workflows/rc4-approved-targeted.yml
 
 permissions:
@@ -50,9 +51,9 @@ jobs:
           const after = read(process.env.RUNNER_TEMP + '/candidate-smoke.log');
           const failureNames = result => result.failed.map(x => x.name).sort();
           const sameFailures = JSON.stringify(failureNames(before)) === JSON.stringify(failureNames(after));
-          const fourNewAssertions = after.total === before.total + 4;
-          if (!sameFailures || !fourNewAssertions) {
-            console.error(JSON.stringify({before, after, sameFailures, fourNewAssertions}, null, 2));
+          const fiveNewAssertions = after.total === before.total + 5;
+          if (!sameFailures || !fiveNewAssertions) {
+            console.error(JSON.stringify({before, after, sameFailures, fiveNewAssertions}, null, 2));
             process.exit(1);
           }
           console.log(JSON.stringify({
@@ -60,10 +61,12 @@ jobs:
             baseline: {passed: before.passed, total: before.total, historicalFailures: before.failed.length},
             candidate: {passed: after.passed, total: after.total, historicalFailures: after.failed.length},
             historicalFailureSetUnchanged: true,
-            fourNewRegressionsAddedAndPassed: true
+            fiveNewRegressionsAddedAndPassed: true
           }, null, 2));
           NODE
       - name: RC4 static release checks
         run: node tests/release-static.cjs
+      - name: Batch 13 Post-Void and open-predicate diagnostic probe
+        run: node review/diagnostics/open_predicate_probe_batch13.cjs
       - name: Frozen preview integrity checks
         run: node tests/preview-smoke.cjs

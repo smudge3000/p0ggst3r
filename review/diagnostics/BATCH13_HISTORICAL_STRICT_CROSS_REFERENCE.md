@@ -65,7 +65,7 @@ The 122 matched failing labels are already recorded verbatim, with line numbers,
 | 30 | 1243 | Early evidence classifications retain the 42-cell study completion and May 2 source conflict | No direct replacement found for both the 42-cell early-study classification and May 2 conflict in one current research contract. |
 | 31 | 1352 | August 26/28/29 Daily Plan surfaces exact Nanako homework answers and conditional invitations | Superseded by the spoiler/optional-content policy: Batch 11 #12–#14 explicitly tests metadata-only optional homework on those dates. Exact answer text must not be restored. |
 | 32 | 1406 | Full 3,978-cell status totals reconcile across the early, preserved baseline and late batches | Replacement evidence: research suite #1/#2 checks the same full 306-date, 3,978-cell universe and all 13 category totals. If the historical assertion also checks batch-by-batch provenance, that provenance sub-predicate still needs a dedicated comparison. |
-| 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | A conditional candidate vector is 9 / 753 / 1,171 / 237 / 83 / 16 / 227 (2,496 total), if June 1 Books explains the in-scope aggregate shift. This is not a measured current residual: the original run does not emit `priorStatusCounts` separately and no archived suite replays the 192-cell subset. |
+| 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | Diagnostic probe run #2 directly measured 192 dates / 2,496 cells and vector 9 / 753 / 1,171 / 237 / 83 / 16 / 227. This is a diagnostic runtime measurement, not a pass of the unchanged historical assertion. |
 | 34 | 1452 | July 15 phone invitation reminder is surfaced in the seven-day critical window | Partial: Batch 11 #4/#6 tests seven/eight-day phone reminder boundary; #16 tests archived provenance/conditional status. Exact July 15 reminder is not individually demonstrated. |
 | 35 | 1491 | Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate | Partial: `release-contract.js` #69–#71 and reconciliation suite #14–#17 test selected branch disclosure and reset behavior; Batch 12 #11–#12 preserve optional group metadata. Exact datebook-to-next-rank candidate matching is not tested as one end-to-end predicate. |
 | 36 | 1561 | Misnamed full-grid status-vector check labelled as December central coverage | Replacement evidence: research suite #3 passes the current full-grid status vector and bookstore reclassifications. The old predicate checks all 3,978 cells, not a December-only slice; separate December closure predicates cover 351 route-inclusive cells plus 52 fixed skips. |
@@ -236,13 +236,13 @@ The original predicate derives `priorStatusCounts` by subtracting the 42 early d
 
 `not_researched 9; indexed 753; verified-no-entry 1,171; conditional 237; source-conflict 82; save-dependent 16; source-cross-checked 228` (2,496 total).
 
-The current full-grid replacement vector and the historical full-grid expected vector differ in three status buckets. The code contains scoped Books conflict handling on May 20 and June 1; May 20 is in the 42-date early block removed by the predicate, while June 1 is inside the 192-date residual. The leading candidate residual vector, if the June 1 Books cell accounts for the in-scope conflict/cross-check shift, would be:
+The diagnostic-only probe run #2 now prints the actual residual directly from the unchanged smoke-test runtime. It measured:
 
-`not_researched 9; indexed 753; verified-no-entry 1,171; conditional 237; source-conflict 83; save-dependent 16; source-cross-checked 227` (2,496 total).
+`not_researched 9; indexed 753; verified-no-entry 1,171; conditional 237; source-conflict 83; save-dependent 16; source-cross-checked 227` (**2,496 total across 192 dates**).
 
-This is a **conditional derived candidate**, not a measured current residual vector. The original strict log does not print `priorStatusCounts` separately, and no archived suite independently asserts the 192-cell residual. `release-research.js` #3 **PASS** verifies the full-grid vector and the current May 20/June 1 Books conflict classifications, but it does not print or assert the residual subset vector.
+This is now a **direct runtime measurement**, not a derived candidate. The probe also printed the 42-date early block and 72-date late block separately, confirming that the residual is calculated by subtracting those blocks from the 306-date / 3,978-cell live grid. May 20 Books is in the early block; June 1 Books remains in the residual. `release-research.js` #3 **PASS** independently verifies the current full-grid vector and both Books conflict classifications. The probe is diagnostic-only and does not change or mark the historical assertions as passed.
 
-**Disposition:** the 192-date / 2,496-cell arithmetic is encoded by the predicate, but the current residual status vector remains **not independently verified**. The 83/227 candidate must not be treated as a confirmed result until a direct subset replay is available.
+**Disposition:** the 192-date / 2,496-cell arithmetic and its current status vector are now directly measured. The historical expected vector is stale by one source-conflict / source-cross-checked cell; June 1 Books is the leading identified cause, with the closure summary's lack of a per-cell expected matrix retained as an evidence limitation.
 
 ### Updated classification of the three arithmetic failures
 
@@ -250,9 +250,39 @@ This is a **conditional derived candidate**, not a measured current residual vec
 |---|---|
 | June 390-cell status vector | **Zero unresearched cells proven; aggregate vector mismatch localized but not fully isolated.** June 1 Books is the strongest identified discrepancy against the closure summary. |
 | May–June 507-cell status vector | **507 rows proven; one-cell aggregate difference.** June 1 Books is the leading explanation, but the closure summary lacks a per-cell expected matrix to prove uniqueness. |
-| May 23–November 30 2,496-cell residual | **Not independently verified.** A candidate vector can be derived conditionally, but the original run does not emit the residual counts and no replacement suite replays them. |
+| May 23–November 30 2,496-cell residual | **Directly measured by diagnostic probe run #2.** The current vector is 9 / 753 / 1,171 / 237 / 83 / 16 / 227; the historical expected vector differs by one conflict/cross-check cell. |
 
 The historical assertions remain untouched and red. This evidence does not alter release scope or justify changing expected values. The current release decision remains HOLD pending the broader historical-strict adjudication.
 
 
 **Evidence precision note:** the current live June and May–June vectors are directly present in the original strict job log. The June closure file is an aggregate summary, not a cell-by-cell expected matrix. Therefore the June 1 Books conflict is a strongly supported explanation for the one-bucket shift, but the report deliberately does not claim that the exact prior status of that cell or uniqueness of the attribution has been independently proven. The 192-cell residual vector remains conditional until a direct replay is performed.
+
+
+### Direct residual measurement — diagnostic probe run #2
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48589682667
+
+Job:
+`149305796881` — `coverage-subset-probe`
+
+Result: **probe PASS**. It executes the unchanged `tests/smoke.cjs` source in memory, captures the runtime counts, and deliberately catches the existing expected historical-strict failure. It confirmed the original strict result remains **1,028/1,189 with 161 failures**. This is not a green historical-strict run and does not waive any assertion.
+
+The probe captured:
+- June: 390 cells; 265 verified no-entry, 29 indexed/unverified, 39 conditional, 20 source-conflict, 3 save-dependent, 34 source-cross-checked, zero not-researched.
+- May–June: 39 dates / 507 cells; 9 not-researched, 29 indexed/unverified, 337 verified no-entry, 43 conditional, 39 source-conflict, 8 save-dependent, 42 source-cross-checked.
+- Prior residual: 192 dates / 2,496 cells; 9 not-researched, 753 indexed/unverified, 1,171 verified no-entry, 237 conditional, 83 source-conflict, 16 save-dependent, 227 source-cross-checked.
+- Early block: 42 dates / 546 cells; 462 not-researched, 7 indexed/unverified, 41 verified no-entry, 6 conditional, 5 source-conflict, 25 source-cross-checked.
+- Late block: 72 dates / 936 cells; 628 verified no-entry, 64 indexed/unverified, 107 conditional, 3 source-conflict, 4 save-dependent, 130 source-cross-checked.
+
+The probe printed both Books rows as `source_conflict` with conditional applicability:
+- May 20: competing first-stock date evidence; this date is part of the early block and is removed from the 192-date residual.
+- June 1: the same competing first-stock date evidence; this date remains in the 192-date residual.
+
+Probe source:
+`review/diagnostics/coverage_subset_probe_batch13.cjs`
+
+Workflow:
+`.github/workflows/batch13-coverage-subset-probe.yml`
+
+The probe reads the existing test source and inserts observations only in memory. It does not edit `tests/smoke.cjs`, application files, research data, expected values or player data. Its workflow has read-only repository permissions and runs only on the private diagnostic branch.

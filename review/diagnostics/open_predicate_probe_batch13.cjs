@@ -58,8 +58,43 @@ const july16Marker="const priorStudyAuditDate=a.state.date;a.setDate('2011-07-15
 if(!source.includes(july16Marker))throw new Error('July 16 study predicate marker changed; review probe.');
 source=source.replace(july16Marker,"const priorStudyAuditDate=a.state.date;a.setDate('2011-07-15');const july16StudyRaw=a.dailyPlanDatebookContent('2011-07-16');const july16StudyPlan=a.spoilerSafeHtml(july16StudyRaw);capture.july16Study={rawStudySection:july16StudyRaw.includes('Study opportunities'),safeStudySection:july16StudyPlan.includes('Study opportunities'),rawSourceConflict:july16StudyRaw.includes('Source conflict'),safeSourceConflict:july16StudyPlan.includes('Source conflict'),rawTenSquare3:july16StudyRaw.includes('TenSquare3'),safeTenSquare3:july16StudyPlan.includes('TenSquare3'),rawVita:july16StudyRaw.includes('Vita'),safeVita:july16StudyPlan.includes('Vita'),rawRise:july16StudyRaw.includes('Rise'),safeRise:july16StudyPlan.includes('Rise'),rowStatus:julyStudyStatus('2011-07-16')?.status||null,hasXbsxLimitation:julyStudyStatus('2011-07-16')?.detail.includes('XBSX')||false,hasNorthAmericanSwitchCaveat:julyStudyStatus('2011-07-16')?.detail.includes('North American Switch')||false};");
 
-source=source.replace(collector,collector+`\ncapture.offlineModule={currentReleaseCache:sw.includes('inaba-web-v090-rc4-release-13'),augSepScriptLoaded:html.includes('<script src="./data/august-september-calendar.js"></script>'),augSepWorkerAsset:sw.includes("'./data/august-september-calendar.js'"),octNovScriptLoaded:html.includes('<script src="./data/october-november-calendar.js"></script>'),octNovWorkerAsset:sw.includes("'./data/october-november-calendar.js'"),calendarCoverageScriptLoaded:html.includes('<script src="./data/calendar-coverage-audit.js"></script>'),calendarCoverageWorkerAsset:sw.includes("'./data/calendar-coverage-audit.js'")};\n`);
+
 const collector='const failed=checks.filter(x=>!x.ok);';
+source=source.replace(collector,collector+`
+capture.offlineModule={currentReleaseCache:sw.includes('inaba-web-v090-rc4-release-13'),augSepScriptLoaded:html.includes('<script src="./data/august-september-calendar.js"></script>'),augSepWorkerAsset:sw.includes("'./data/august-september-calendar.js'"),octNovScriptLoaded:html.includes('<script src="./data/october-november-calendar.js"></script>'),octNovWorkerAsset:sw.includes("'./data/october-november-calendar.js'"),calendarCoverageScriptLoaded:html.includes('<script src="./data/calendar-coverage-audit.js"></script>'),calendarCoverageWorkerAsset:sw.includes("'./data/calendar-coverage-audit.js'")};
+const socialApp=run(document,localStorage,window);
+capture.socialPlanning={scenarioFound:false,alreadyPlannedButton:false,openPlannedAction:false,matchingPersonaShown:false,relationshipBonusExplained:false,multiplierConflictRetained:false,noEquippedPersonaInference:false};
+const socialDates=[...Array(30)].map((_,i)=>'2011-06-'+String(i+1).padStart(2,'0')).concat([...Array(31)].map((_,i)=>'2011-07-'+String(i+1).padStart(2,'0')),[...Array(31)].map((_,i)=>'2011-08-'+String(i+1).padStart(2,'0')));
+for(const date of socialDates){
+ let found=false;
+ for(const period of ['day','night']){
+  for(const candidate of socialApp.monthlyCandidateRows(date,period)){
+   const candidateName=String(candidate[0]||'').toLowerCase();
+   const answer=socialApp.socialProgressionAnswers.find(r=>{
+    const character=String(r.character||'').toLowerCase();
+    return r.kind==='dialogue'&&(candidateName===character||(['kou','daisuke','ayane','yumi'].includes(character)&&candidateName.includes(character)))&&(!r.unlockAfter||date>=r.unlockAfter)&&!!r.candidateDate;
+   });
+   if(!answer)continue;
+   socialApp.state.links={...(socialApp.state.links||{}),[answer.arcana]:Number(answer.rankFrom)};
+   if(answer.branch==='basketball')socialApp.state.club='Basketball';
+   if(answer.branch==='music')socialApp.state.culture='Music';
+   if(answer.gate)socialApp.state.stats={...(socialApp.state.stats||{}),[answer.gate.stat]:answer.gate.rank};
+   socialApp.confirmIdentityByName(answer.character);
+   const candidateDate=answer.candidateDate,slot=period==='day'?'Afternoon':'Evening';
+   const candidateTitle=answer.character+' Social Link · Rank '+(Number(answer.rankFrom)+1)+' candidate';
+   socialApp.state.date=candidateDate;
+   socialApp.state.slots={...(socialApp.state.slots||{}),[candidateDate]:{...(socialApp.state.slots?.[candidateDate]||{}),[slot]:{task:candidateTitle,done:false}}};
+   socialApp.state.roster=[{name:'Synthetic matching Persona',arcana:answer.arcana,level:1}];
+   const page=socialApp.socialDirectoryPage();
+   capture.socialPlanning={scenarioFound:true,alreadyPlannedButton:page.includes('Already in Daily Plan · Open'),openPlannedAction:page.includes('data-act="openPlannedSocial"'),matchingPersonaShown:page.includes('Synthetic matching Persona'),relationshipBonusExplained:page.includes('potential relationship-point bonus'),multiplierConflictRetained:page.includes('1.51× / 1.5×'),noEquippedPersonaInference:page.includes('Your roster does not confirm which Persona is currently equipped.'),candidatePlanTitleMatches:page.includes(candidateTitle)};
+   found=true;break;
+  }
+  if(found)break;
+ }
+ if(found)break;
+}
+`);
+
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
 capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57|July 16 Daily Plan shows study candidates|August/September data module is loaded and offline cached|October/November overview and offline cache are integrated/.test(x.name));
@@ -68,7 +103,7 @@ const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.socialPlanning)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -82,6 +117,7 @@ const safeResult={
  novemberDateSpecific:capture.novemberDateSpecific,
  july16Study:capture.july16Study,
  offlineModule:capture.offlineModule,
+ socialPlanning:capture.socialPlanning,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

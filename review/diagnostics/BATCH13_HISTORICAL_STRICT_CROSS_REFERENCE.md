@@ -381,3 +381,15 @@ The workflow completed successfully and the unchanged historical-strict baseline
 - **November 22, Quest 57:** both conflicting reward wordings (Assault Signal and Fire Signal) and the room-entry trigger marker were present in raw and spoiler-filtered datebook output. The exact historical “actual prompt” marker was absent from both.
 
 **Disposition:** keep both historical rows partially replaced. November 1 requires a raw-versus-filtered check before attributing the absent eligible-window markers to the content source or spoiler filter. November 22's reward disagreement and trigger metadata are present; the exact “actual prompt” conjunct is not. No protected answer content was emitted or restored. No source classifications, app behavior, historical assertions or expected values were changed.
+
+
+### November 1 raw-versus-filtered follow-up — Actions run #22
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48597933859
+
+The workflow completed successfully. A second probe compared the raw datebook HTML with spoiler-filtered HTML at the eligible seven-day checkpoint. Both classroom and lunch answer markers were absent from the raw output as well as the filtered output. At eight days, the spoiler-zone boundary appeared and both markers remained hidden.
+
+**Disposition:** the missing positive November 1 conjunct is not caused solely by the spoiler filter; the two answer markers are not present in the raw Daily Plan datebook output either. The negative eight-day boundary is directly demonstrated. Keep the assertion partially replaced and treat the positive marker absence as a datebook/source-integration question, not permission to weaken the spoiler boundary or copy answer text into the page.
+
+The same run reconfirmed November 22: both competing Quest 57 reward wordings and the room-entry trigger marker appear in raw and spoiler-filtered output; the exact “actual prompt” marker appears in neither. No protected answer content was emitted.

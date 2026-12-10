@@ -484,3 +484,17 @@ The workflow completed successfully. At the July 12 working date, both raw and s
 **Disposition:** two of the three positive reminder conjuncts and the eight-day negative boundary are directly demonstrated. The exact bedroom-action wording is not present in the current July 12 datebook output. Keep row 34 partially replaced pending a check of the underlying July 15 phone/trigger source records; do not invent or restore that wording solely to satisfy the historical assertion.
 
 No app code, source data, historical assertion or expected value was changed.
+
+
+### July 15 trigger-source versus July 12 reminder rendering — Actions run #33
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48599838868
+
+The workflow completed successfully. The structured July 15 invitation-trigger source record contains the wording “Enter the bedroom,” the “Room-entry trigger” label and the July 17 group-study reference. It does not use the historical assertion's exact “Enter your bedroom” wording.
+
+At the July 12 working date, the raw and spoiler-filtered Daily Plan output contains “Do not miss” and “Phone invitation,” but none of the source trigger wording, room-entry label or July 17 invitation reference. At eight days ahead, the three historical reminder markers remain hidden.
+
+**Disposition:** the underlying invitation-trigger source record exists, but the July 12 Daily Plan does not render its trigger details. This is a datebook integration/presentation gap, not an absent source record. Keep row 34 partially replaced; preserve the source's actual wording and seven-day boundary. Do not invent the historical “Enter your bedroom” phrase.
+
+No application, source data, historical assertion or expected value was changed.

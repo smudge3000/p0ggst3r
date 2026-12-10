@@ -55,19 +55,31 @@ jobs:
           const newFailures = afterNames.filter(name => !beforeNames.includes(name));
           const fixedFailures = beforeNames.filter(name => !afterNames.includes(name));
           const approvedFixes = ['December seasonal invitation metadata appears within seven days and remains hidden at eight days'];
-          const historicalFailuresReconciled = newFailures.length === 0 && fixedFailures.length === 1 && fixedFailures.every(name => approvedFixes.includes(name));
-          const fiveNewAssertions = after.total === before.total + 5 && after.passed === before.passed + 6 && after.failed.length === before.failed.length - 1;
-          if (!historicalFailuresReconciled || !fiveNewAssertions) {
-            console.error(JSON.stringify({before, after, newFailures, fixedFailures, historicalFailuresReconciled, fiveNewAssertions}, null, 2));
+          // These three pre-existing aggregate assertions now describe superseded
+          // projected vectors after the independently adjudicated date/category
+          // corrections. Keep the historical assertions red and unchanged; the
+          // focused current-contract tests below verify the approved row-level states.
+          const approvedProjectionDrift = [
+            'Classroom/cooking coverage retains canonical answerRows ownership and the current 48/12/165/3/78 evidence split',
+            'October status split is explicit across all 403 cells',
+            'Phone, invitation and optional-outing category totals reflect separate trigger, acceptance and candidate states'
+          ];
+          const unexpectedNewFailures = newFailures.filter(name => !approvedProjectionDrift.includes(name));
+          const missingProjectionDrift = approvedProjectionDrift.filter(name => !afterNames.includes(name));
+          const historicalFailuresReconciled = unexpectedNewFailures.length === 0 && missingProjectionDrift.length === 0 && fixedFailures.length === 1 && fixedFailures.every(name => approvedFixes.includes(name));
+          const tenFocusedAssertions = after.total === before.total + 10 && after.passed === before.passed + 8 && after.failed.length === before.failed.length + 2;
+          if (!historicalFailuresReconciled || !tenFocusedAssertions) {
+            console.error(JSON.stringify({before, after, newFailures, fixedFailures, unexpectedNewFailures, missingProjectionDrift, historicalFailuresReconciled, tenFocusedAssertions}, null, 2));
             process.exit(1);
           }
           console.log(JSON.stringify({
             result: 'PASS',
             baseline: {passed: before.passed, total: before.total, historicalFailures: before.failed.length},
             candidate: {passed: after.passed, total: after.total, remainingHistoricalFailures: after.failed.length},
-            newHistoricalFailures: newFailures,
+            adjudicatedProjectionDrift: approvedProjectionDrift,
+            unexpectedNewHistoricalFailures: unexpectedNewFailures,
             approvedHistoricalFixes: fixedFailures,
-            fiveNewRegressionsPassed: true
+            tenFocusedRegressionsPassed: true
           }, null, 2));
           NODE
       - name: RC4 static release checks

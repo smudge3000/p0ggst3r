@@ -37,3 +37,5 @@ jobs:
 # Re-run after probe syntax correction.
 
 # Retry after correcting the probe's numeric matchers.
+
+# Re-run after preserving synthetic probe state.

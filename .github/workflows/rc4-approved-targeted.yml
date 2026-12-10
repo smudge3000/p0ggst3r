@@ -37,7 +37,6 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/rc4-baseline" "$BASE"
           (cd "$RUNNER_TEMP/rc4-baseline" && node tests/smoke.cjs > "$RUNNER_TEMP/baseline-smoke.log" 2>&1 || true)
           node tests/smoke.cjs > "$RUNNER_TEMP/candidate-smoke.log" 2>&1 || true
-          grep -A18 'POSTVOID_DEBUG' "$RUNNER_TEMP/candidate-smoke.log" || true
           node <<'NODE'
           const fs = require('node:fs');
           function read(path) {

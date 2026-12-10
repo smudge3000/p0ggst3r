@@ -7,7 +7,7 @@ const path = require('node:path');
 const { createRequire } = require('node:module');
 
 const smokePath = path.resolve(process.cwd(), 'tests/smoke.cjs');
-const source = fs.readFileSync(smokePath, 'utf8');
+let source = fs.readFileSync(smokePath, 'utf8');
 const capture = { data: null, smoke: null };
 
 const priorMarker = "const priorStatusCounts=Object.fromEntries(Object.entries(fullCoverageSummary.byStatus).map(([k,v])=>[k,v-(earlyStatusCounts[k]||0)-(lateCentralStatusCounts[k]||0)]));";

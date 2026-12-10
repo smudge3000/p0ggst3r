@@ -409,3 +409,33 @@ The workflow completed successfully. The probe compared raw and spoiler-filtered
 **Disposition:** the datebook's section/provenance and conflict framing are directly demonstrated. The exact named candidate is not surfaced in the current datebook output, while the structured source record still retains the disagreement. Keep the historical row partially replaced and preserve the `source_conflict` classification and platform caveats. Do not force the name into the player-facing datebook merely to satisfy the old assertion.
 
 The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures. No application or historical-test code was changed.
+
+
+### July 16 study datebook/source conjunct — Actions run #23
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48598026175
+
+The workflow completed successfully. The probe compared raw and spoiler-filtered July 16 datebook output at the July 15 seven-day checkpoint, and separately read the structured study-coverage row.
+
+- The Study opportunities section, Source conflict marker, TenSquare3 provenance marker and Vita marker appear in both raw and spoiler-filtered output.
+- The exact Rise name marker is absent from both raw and spoiler-filtered datebook output.
+- The structured July 16 study row remains `source_conflict` and retains the XBSX limitation and North American Switch caveat.
+
+**Disposition:** the datebook's section/provenance and conflict framing are directly demonstrated. The exact named candidate is not surfaced in the current datebook output, while the structured source record still retains the disagreement. Keep the historical row partially replaced and preserve the `source_conflict` classification and platform caveats. Do not force the name into the player-facing datebook merely to satisfy the old assertion.
+
+The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures. No application or historical-test code was changed.
+
+### August/September and October/November module/offline conjunction — Actions run #27
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48598593351
+
+The read-only probe confirmed that the current RC4 release manifest is `inaba-web-v090-rc4-release-13`, and that both the August/September and October/November calendar modules are loaded by the main HTML page and listed in the service-worker precache asset set. The central calendar-coverage module is also loaded and precached.
+
+This static evidence is paired with corrected worker-transition run #10:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834
+
+Run #10 verified the exact 30-entry candidate cache inventory and asset bytes, then passed offline reload/navigation/reconnection and rollback checks while preserving the synthetic save. Its request log includes successful requests for both month modules, and its precache inventory includes both module paths.
+
+**Disposition:** the previously missing module-loaded + current-release-cache + offline-cache conjunct is now directly reconciled for both rows 19 and 21. The historical assertions remain red because their old embedded cache-label expectation refers to release-6, while current RC4 uses release-13. Do not restore the obsolete cache label. This closes the replacement-evidence gap without changing application or historical tests.

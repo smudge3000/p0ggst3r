@@ -457,3 +457,18 @@ The historical assertion's exact phrase `1.51× relationship-point bonus` is not
 **Already-planned state remains unverified.** The initial runtime observation is recorded in run #27, and the focused Add-to-Plan follow-up is run #30: https://github.com/smudge3000/inaba-log-private-review/actions/runs/48598885420. It did not find an eligible Add-to-Plan action to turn into an already-planned state. A source/data cross-check explains why the legacy candidate path is not currently demonstrated: `socialDirectoryPage()` only derives its candidate date from `nextAnswers`, but those answers are gated by `!rc2Has(arc,rank)`. The current RC2 source-rank inventory has 225 rows: 189 general-branch rows covering 21 Arcana at ranks 1–9, plus 36 branch-specific rows covering both Strength club routes and both Sun club routes at ranks 1–9. For the 21 general-branch Arcana, `rc2Has` is true at every rank 1–9. Strength and Sun require the relevant club branch and link confirmation; once those gates are met, their branch-specific RC2 rows likewise satisfy `rc2Has`, while without the branch the legacy `socialProgressionIdentityVisible` filter prevents `nextAnswers` from being selected. Thus the legacy candidate-date path is not demonstrated for an eligible current Social Link rank. The runtime probe's follow-up could not find an eligible Add-to-Plan action to convert into an already-planned state.
 
 **Disposition:** row 39 remains partially replaced. The Persona bonus and no-equipped-Persona-inference conjuncts are directly demonstrated; the already-planned state is not. Do not claim the full historical predicate is covered, and do not change app behavior or historical assertions in this diagnostic pass.
+
+
+### November 1 answer-source versus datebook integration; Quest 57 source wording — Actions run #31
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48599481788
+
+The workflow completed successfully. It emitted booleans and counts only; no answer text was printed. The historical-strict baseline remained 1,028/1,189 with 161 failures.
+
+- **November 1:** the structured answer lookup contains two answer rows, and both historical answer markers are present in those rows. The same markers are absent from the raw datebook HTML and spoiler-filtered datebook output at the seven-day checkpoint. The eight-day spoiler boundary remains in place.
+- **Quest 57:** the structured quest record exists and contains both competing reward wordings. The exact historical “actual prompt” marker is absent from the structured Quest 57 source note as well as from raw and spoiler-filtered datebook output.
+
+**Disposition:** row 1 is now narrowed to a source-to-datebook integration gap: the answer records exist, but the Daily Plan datebook does not surface them. Keep the historical row partially replaced; do not copy answer text into the datebook or weaken the spoiler boundary without a separate approved content/policy decision. Row 2's conflicting reward wordings and room-entry trigger remain present, while the exact “actual prompt” wording is absent from the reviewed source note. Keep it partially replaced and do not invent that marker.
+
+No source data, application behavior, historical assertion or expected value was changed.

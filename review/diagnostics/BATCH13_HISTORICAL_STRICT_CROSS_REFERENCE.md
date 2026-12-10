@@ -99,3 +99,57 @@ That run passed all seven worker-transition checks with a trusted disposable CA 
 - Work is confined to `diagnostics/batch13-worker-cache-mismatch`.
 - No application code, historical assertions, expected values, production files, personal saves, deployment, merge, publication or Pages settings were changed.
 - No Netlify use.
+
+
+## Batch 13 follow-up — subset arithmetic and date-specific evidence
+
+This follow-up uses the original strict job output plus the archived Batch 12 replacement-suite result files. It is a diagnostic cross-reference only. No assertion or application file was changed.
+
+### Evidence sources and exact recorded results
+
+The original strict job is still the authority for the old assertions: run `48405196562`, job `148665451547`, tested commit `558f3ceeb3031d7d97f749870d57881f1d674ff3`. Each old predicate listed below appears in that job's `failed` output with `ok: false`.
+
+The current replacement evidence reviewed here is recorded in these Batch 12 result artifacts:
+
+| Suite | Recorded result | Result artifact |
+|---|---:|---|
+| `release-research.js` | **28/28 passed** | `review/batch12/qa/release-research.js.json` (blob `5dfcc987c3cc6d1894e6dae70964a771e5a575fa`) |
+| `release-contract.js` | **90/90 passed** | `review/batch12/qa/release-contract.js.json` (blob `b5992d97cd6f79024d3e626e0169212c7db3254f`) |
+| `release-batch11.js` | **28/28 passed** | `review/batch12/qa/release-batch11.js.json` (blob `9c40728b1da0dc37cc43f96f36c38367ebc7dc10`) |
+| `release-batch12.js` | **13/13 passed** | `review/batch12/qa/release-batch12.js.json` (blob `10cb7f3cbd37f23b9acbb7b6e2f9b1a33abdcc71`) |
+
+These are archived results, not newly run tests. A passing adjacent test is not promoted to a pass for a larger mixed historical predicate.
+
+### Subset arithmetic — exact outcomes
+
+| Historical assertion (smoke line) | Original strict result | Current replacement test and result | Unresolved part |
+|---|---|---|---|
+| June 30-day audit has zero unresearched rows (line 440) | **FAIL** | `release-research.js` #1 and #2 **PASS**: the full 306-date universe and 3,978 cells reconcile. The original smoke suite also contains separate June hangout, phone, invitation/outing and missable sub-audits; those are separate predicates, not the same 390-cell check. | No archived replacement result directly rechecks all 30 June dates × 13 categories = 390 cells and the exact June status vector. Global 3,978 totals do not prove this slice. |
+| May–June audit matrix reflects the completed May hangout/shop audit and retains exactly 507 rows (line 1142) | **FAIL** | `release-research.js` #1 and #2 **PASS** for global 306/3,978 reconciliation. The old smoke source separately checks May 23–31 hangout, shop, book and other category details. | No archived replacement test directly proves the combined 39-date × 13-category = 507-row matrix and its complete status vector. |
+| May 23–November 30 remains a 192-date, 2,496-cell subset (line 1407) | **FAIL** | `release-research.js` #1 and #2 **PASS** for the enclosing full-game universe only. | No archived replacement test directly verifies the 192-date range, its 2,496 cells, the status totals, and containment in the full-game universe. |
+| December central coverage totals reconcile the December classifications (line 1561) | **FAIL** | `release-research.js` #1 and #2 **PASS** for global totals only. | No archived replacement result directly checks the December-only slice (31 dates × 13 categories = 403 cells) and its own status vector. December gameplay research remains closed; this is only a test-evidence gap, not authorization to reopen research. |
+
+**Arithmetic guardrail:** 30 × 13 = 390; 39 × 13 = 507; 192 × 13 = 2,496; 31 × 13 = 403. These products establish expected row counts only. They do not establish the category statuses or source classifications inside any subset.
+
+### Date-specific Daily Plan assertions
+
+| Historical assertion (smoke line) | Original strict result | Closest archived replacement test(s) and result | Still unresolved / disposition |
+|---|---|---|---|
+| November 1 answer/detail at seven days and hidden at eight (line 99) | **FAIL** | `release-batch11.js` #9 and #10 **PASS** for seasonal-invitation metadata at the seven/eight-day boundary; `release-contract.js` #25 **PASS** for the reached November 1 monthly page. | Neither test verifies the November 1 answer/detail pair at both boundaries. Exact mixed predicate remains open. |
+| November 22 Quest 57 reward conflict plus invitation trigger metadata (line 102) | **FAIL** | `release-batch11.js` #11 **PASS** for retaining a reward disagreement with separate neutral invitation metadata. | Exact November 22 + Quest 57 conjunction is not independently replayed. |
+| May 28 phone call and trigger shown separately (line 169) | **FAIL** | `release-batch11.js` #16 **PASS** for archived phone-source and conflict/conditional classification. | Archived provenance is not the same as verifying the two separate items in the Daily Plan UI on May 28. |
+| May 29 day-off, Golden Calendar outing and missable shown as separate categories (line 170) | **FAIL** | `release-batch11.js` #15 **PASS** for separate reached optional day-off and evening categories. | The three-way May 29 UI presentation, including the outing and missable, is not covered by that test. |
+| June 1 bookstore stock distinct from dungeon-gated Dojima shopping (line 244) | **FAIL** | `release-research.js` #3 **PASS** for the documented May 20/June 1 bookstore-conflict reclassifications in the full grid. | This is source/grid evidence, not a UI test of the June 1 bookstore-versus-Dojima shopping distinction. |
+| July 2 phone-trigger provenance inside seven days (line 503) | **FAIL** | `release-batch11.js` #4 **PASS** for an indexed phone date exactly seven days ahead as metadata; #6 **PASS** for absence at eight days; #16 **PASS** for archived phone source and conflict/conditional classification. | No one archived replacement test checks the exact July 2 record, its trigger provenance, and its seven-day Daily Plan rendering together. |
+| July 15 route-specific phone conditions inside seven days (line 504) | **FAIL** | `release-batch11.js` #4, #6 and #16 **PASS** for the generic seven/eight-day metadata boundary and archived provenance classification. | The July 15 route-specific record and its exact Daily Plan presentation are not individually asserted by those replacements. Protected optional trigger prose must remain withheld. |
+| July 31 named optional evening candidates inside the seven-day window (line 508) | **FAIL** | `release-batch11.js` #7, #8 and #17 **PASS** for neutral seven-day optional-evening metadata, eight-day absence, and metadata-only legacy datebook presentation. | **Superseded expectation:** the old named-candidate disclosure is not a current requirement. Do not restore names or scene detail to make this historical assertion green. |
+| July 16 study candidates and source-conflict details in the seven-day window (line 1062) | **FAIL** | `release-batch12.js` #13 **PASS** for a reached ordinary-study record with XBSX provenance; `release-batch11.js` #16 **PASS** for archived source/conflict classification in the phone context. | Neither verifies the combined July 16 future-window Daily Plan display. The replacement contract intentionally retains neutral metadata and source limitations rather than disclosing named future candidates. |
+| Newly indexed July 2 optional evening candidate named on its date (line 507) | **FAIL** | `release-batch11.js` #7 and #17 **PASS** for optional-evening metadata-only handling. | **Superseded expectation:** exact optional candidate names are intentionally not exposed in the optional future panel. No defect is implied by the old assertion remaining red. |
+
+### What this narrows down
+
+1. The full-grid arithmetic has archived replacement evidence (28/28 research-integrity checks), but the four subset totals above do **not** have equivalent slice-level replacement tests.
+2. The May 28/29, June 1, July 2/15/16, and November 1/22 Daily Plan predicates remain partially evidenced; the closest replacement tests are named above with their exact recorded results.
+3. The July 2 and July 31 named optional-evening expectations are superseded by the metadata-only rule. This is a policy disposition, not a request to change the application or old test.
+4. The original 161 failures remain unchanged. This addendum does not turn any historical failure green and does not change the RC4 HOLD.
+

@@ -1531,7 +1531,7 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  const dec23=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-23'));
  const dec24=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-12-24'));
  const dec23Start=dec23.indexOf('Seasonal date-invitation trigger');
- const dec23Section=dec23.slice(dec23Start,dec23Start+2400);
+ const dec23End=dec23.indexOf('</section>',dec23Start);const dec23Section=dec23.slice(dec23Start,dec23End>=0?dec23End+10:dec23.length);
  b.state.date=priorDate;
  check('December 23 keeps invitation eligibility, trigger, receipt, acceptance, event availability and completion separate from the December 24 event and dungeon deadlines',dec23Section.includes('Eligibility')&&dec23Section.includes('Trigger')&&dec23Section.includes('receipt')&&dec23Section.includes('Acceptance')&&dec23Section.includes('Event availability')&&dec23Section.includes('Completion')&&dec23Section.includes('Separate Dec24 event')&&dec23Section.includes('Dec22 conservative recommended-clear cutoff')&&dec23Section.includes('Dec24 absolute rescue deadline')&&dec24.includes('Separate December 24 event · conditional metadata')&&!/Chie|Rise|Yukiko|Naoto/.test(dec23Section));
 

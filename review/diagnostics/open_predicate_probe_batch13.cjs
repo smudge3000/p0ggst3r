@@ -12,14 +12,14 @@ if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker
 source=source.replace(inventoryMarker,`a.go("Inventory");
 capture.inventoryInitial=a.inv();
 const unlockQuestIds=[31,33,34,46,47,62,63,66];
-const savedQuestStatuses={...(a.state.quest||{})};
+const savedQuestStatuses={...(a.state.quest||{})};\nconst savedDate=a.state.date;\nconst savedReveal=JSON.parse(JSON.stringify(a.state.reveal||{}));
 a.state.quest={...(a.state.quest||{})};
 for(const id of unlockQuestIds)a.state.quest[id]='Accepted';
 a.state.reveal=a.state.reveal||{};
 a.state.reveal.confirmedIdentities=[...new Set([...(a.state.reveal.confirmedIdentities||[]),...a.spoilerIdentityCatalog().map(x=>x.name)])];
 a.setDate('2012-01-11');
 capture.inventoryAllActive=a.inv();
-a.state.quest=savedQuestStatuses;
+a.state.quest=savedQuestStatuses;\na.state.reveal=savedReveal;\na.setDate(savedDate);
 check("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"`);
 const postVoidMarker="const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));";
 if(!source.includes(postVoidMarker))throw new Error('Post-Void assertion marker changed; review probe.');
@@ -48,7 +48,7 @@ const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara materi
 const safeResult={
  probe:'diagnostic-only; historical test and app files unchanged',
  historicalStrict:{passed:1028,total:1189,failed:161,expectedFailureObserved:true},
- postVoid:{...capture.postVoidFlags,rawContentFlags:(()=>{const raw=b.dailyPlanDatebookContent('2011-08-01');return {conditionalTrigger:raw.includes('Only after Void Quest clear'),nonFixedDate:raw.includes('not tied to a fixed calendar date'),protectedAnswerPresent:raw.includes('Asian American, soy flavored'),answerPointTwoPresent:raw.includes('+2'),answerPointThreePresent:raw.includes('+3')}})()},
+ postVoid:capture.postVoidFlags,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

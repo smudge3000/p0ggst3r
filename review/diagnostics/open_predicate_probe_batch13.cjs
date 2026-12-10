@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createRequire}=require('node:module');
 const smokePath=path.resolve(process.cwd(),'tests/smoke.cjs');
 let source=fs.readFileSync(smokePath,'utf8');
-const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,targets:null};
+const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,targets:null};
 const inventoryMarker='a.go("Inventory");\ncheck("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"';
 if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker changed; review probe.');
 source=source.replace(inventoryMarker,`a.go("Inventory");
@@ -41,6 +41,9 @@ capture.postVoidFlags={
 const mayMarker="const savedMayInviteDate=a.state.date;a.setDate('2011-05-28');const may28InvitePlan=a.dailyPlanDatebookContent('2011-05-28');a.setDate('2011-05-29');const may29InvitePlan=a.dailyPlanDatebookContent('2011-05-29');a.setDate('2011-05-20');const farMay29InvitePlan=a.dailyPlanDatebookContent('2011-05-29');a.setDate(savedMayInviteDate);";
 if(!source.includes(mayMarker))throw new Error('May datebook predicate marker changed; review probe.');
 source=source.replace(mayMarker,mayMarker+"\ncapture.mayDateSpecific={\n may28:{phoneSection:may28InvitePlan.includes('Phone invitations'),triggerSection:may28InvitePlan.includes('Invitation conditions'),recordName:may28InvitePlan.includes('Daisuke/Kou'),sourceName:may28InvitePlan.includes('Zoel')},\n may29:{phoneSection:may29InvitePlan.includes('Phone invitations'),dayOffSection:may29InvitePlan.includes('Special day-off invitations'),triggerSection:may29InvitePlan.includes('Invitation conditions'),optionalOutingsSection:may29InvitePlan.includes('Other optional outings'),bookRecord:may29InvitePlan.includes('Witch Detective'),outingRecord:may29InvitePlan.includes('Steamy Bathhouse'),rescueCondition:may29InvitePlan.includes('Kanji has been rescued')},\n may29BeyondWindow:{bookHidden:!farMay29InvitePlan.includes('Witch Detective'),phoneRecordHidden:!farMay29InvitePlan.includes('Daisuke/Kou'),specialInviteHidden:!farMay29InvitePlan.includes('Special Chariot')}\n};");
+const juneSourceMarker="check('June 1 bookstore stock is distinct from the dungeon-gated Dojima shopping opportunity',b.juneCalendarData['2011-06-01'].interactions[0][3].includes('Separately, Yomenaido bookstore stock')&&b.juneCalendarData['2011-06-01'].interactions[0][3].includes('if the current dungeon has been cleared'));";
+if(!source.includes(juneSourceMarker))throw new Error('June 1 bookstore predicate marker changed; review probe.');
+source=source.replace(juneSourceMarker,"check('June 1 bookstore stock is distinct from the dungeon-gated Dojima shopping opportunity',b.juneCalendarData['2011-06-01'].interactions[0][3].includes('Separately, Yomenaido bookstore stock')&&b.juneCalendarData['2011-06-01'].interactions[0][3].includes('if the current dungeon has been cleared'));\ncapture.juneBookstore={interactionPresent:!!b.juneCalendarData['2011-06-01'].interactions?.[0]?.[3],bookstorePhrase:b.juneCalendarData['2011-06-01'].interactions?.[0]?.[3]?.includes('Separately, Yomenaido bookstore stock')||false,dungeonGatePhrase:b.juneCalendarData['2011-06-01'].interactions?.[0]?.[3]?.includes('if the current dungeon has been cleared')||false,booksStatus:b.calendarCoverageForDate('2011-06-01').categories.find(x=>x.key==='books')?.status||null,booksSources:b.calendarCoverageForDate('2011-06-01').categories.find(x=>x.key==='books')?.sources?.length||0};");
 const phoneMarker="const savedPhoneAuditDate=b.state.date;b.setDate('2011-06-25');const july2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate('2011-07-08');const july15PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-15'));b.setDate('2011-05-28');const farJuly2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate(savedPhoneAuditDate);";
 const phoneReplacement="const savedPhoneAuditDate=b.state.date;b.setDate('2011-06-25');const july2PhoneRaw=b.dailyPlanDatebookContent('2011-07-02');const july2PhonePlan=b.spoilerSafeHtml(july2PhoneRaw);b.setDate('2011-07-08');const july15PhoneRaw=b.dailyPlanDatebookContent('2011-07-15');const july15PhonePlan=b.spoilerSafeHtml(july15PhoneRaw);b.setDate('2011-05-28');const farJuly2PhonePlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-07-02'));b.setDate(savedPhoneAuditDate);";
 if(!source.includes(phoneMarker))throw new Error('July phone predicate marker changed; review probe.');
@@ -54,7 +57,7 @@ const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -64,6 +67,7 @@ const safeResult={
  postVoid:capture.postVoidFlags,
  dateSpecificPhone:capture.dateSpecificPhone,
  mayDateSpecific:capture.mayDateSpecific,
+ juneBookstore:capture.juneBookstore,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

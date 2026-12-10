@@ -280,6 +280,7 @@ header .version{background:transparent!important;border:1px solid #4b4b41!import
 <script src="./data/june-calendar.js"></script>
 <script src="./data/july-calendar.js"></script>
 <script src="./data/august-september-calendar.js"></script>
+<script src="./data/october-phone-invitation-state-crosscheck.js"></script>
 <script src="./data/october-november-calendar.js"></script>
 <script src="./data/october-13-category-month-closure-audit.js"></script>
 <script src="./data/november-13-category-month-closure-audit.js"></script>
@@ -600,6 +601,11 @@ function dailyPlanSocialAnswerReferences(date){
  return matches;
 }
 function protectedStudyMetadata(row,d){return d>state.date||/\b(?:group study|special group|day[- ]off|phone invitation|optional outing|homework)\b/i.test((row||[]).join(' '));}
+function phoneInvitationMetadataHtml(meta,date){
+ if(!meta||spoilerFar(date))return '';
+ const rows=[['Caller branch',meta.caller],['Trigger',meta.trigger],['Receipt',meta.receipt],['Acceptance state',meta.acceptance],['Availability',meta.availability],['Separate optional Ride branch',meta.optionalRide],['Completion',meta.completion]].filter(([,value])=>!!value);
+ return '<section class="daily-plan-priority-block phone-invitation-metadata"><h4>Phone invitation · conditional metadata</h4><p class="small">This is a conditional phone opportunity, not a guaranteed appointment. Optional-event scene, dialogue and outcome details are intentionally omitted.</p>'+rows.map(([label,value])=>'<p><b>'+esc(label)+':</b> '+esc(safeIdentityText(value))+'</p>').join('')+(meta.sourceNote?'<p class="small"><b>Source qualifications:</b> '+esc(safeIdentityText(meta.sourceNote))+'</p>':'')+'</section>';
+}
 function dailyPlanDatebookContent(d){
  const record=dailyPlanRecord(d);
  if(typeof decemberMonthClosureAudit!=='undefined'&&decemberMonthClosureAudit.scope.fixedSkippedDates.includes(d))return '<section class="daily-plan-section daily-plan-daybook"><h3>Fixed calendar skip</h3><p>No player-controlled daily slots occur on this fixed story time-skip label. This is not a verified no-entry day.</p></section>';
@@ -671,8 +677,8 @@ function dailyPlanDatebookContent(d){
  const eventHtml=otherEvents.length?dailyPlanEventRows(otherEvents,d):'<p class="small">No other fixed events or one-time interactions indexed for this date.</p>';
  const activityHtml=(otherEvents.length||answerHtml)?'<section class="daily-plan-day-activities"><h4>Activities today</h4><div class="daily-plan-event-grid">'+answerHtml+(otherEvents.length?dailyPlanCompactEventRows(otherEvents,d):'')+'</div></section>':'';
  // Keep questLifecycleHtml outside this collapsed reference block so date-linked requests remain visible in the primary Plan view.
- const moreHtml='<details class="daily-plan-accordion daily-plan-more-details"><summary>More for this date · reminders and reference notes</summary>'+missables+priorityToday+triggeredAnswerHtml+socialAnswerHtml+preparationHtml+fox+studyHtml+extrasHtml+jobShiftHtml+usefulToday+dailyPlanPersonalNotesContent(d)+coverageHtml+sourceStatus+'</details>';
- const hasDatebookContext=!!(record.partialDatebook||record.availabilitySource||record.dayLinks?.length||record.nightLinks?.length||record.weather||record.priorities?.length||record.missables?.length||dateEvents.length||answerHtml);
+ const moreHtml='<details class="daily-plan-accordion daily-plan-more-details"><summary>More for this date · reminders and reference notes</summary>'+missables+priorityToday+triggeredAnswerHtml+socialAnswerHtml+phoneInvitationMetadataHtml(record.phoneInvitationStateMetadata,d)+preparationHtml+fox+studyHtml+extrasHtml+jobShiftHtml+usefulToday+dailyPlanPersonalNotesContent(d)+coverageHtml+sourceStatus+'</details>';
+ const hasDatebookContext=!!(record.partialDatebook||record.availabilitySource||record.dayLinks?.length||record.nightLinks?.length||record.weather||record.priorities?.length||record.missables?.length||dateEvents.length||answerHtml||record.phoneInvitationStateMetadata);
  return (activityHtml||hasDatebookContext||questLifecycleHtml)?'<section class="daily-plan-section daily-plan-daybook"><div class="daily-plan-section-heading"><div><span class="eyebrow">Selected date</span><h3>What is happening</h3></div><span class="pill">'+(record.partialDatebook?'Partial datebook':'Date-specific entry')+' · '+esc(dateContextLabel)+'</span></div>'+activityHtml+questLifecycleHtml+moreHtml+'</section>':questLifecycleHtml+moreHtml;
 }
 function dailyPlanPersonalNotesContent(d){
@@ -871,7 +877,7 @@ function monthlyCalendarCard(d){
  (visibleList(x.studyActivities).length?'<h3>Study opportunities</h3>'+mayActivityRows(visibleList(x.studyActivities),d):'')+
  ((x.interactions||[]).length?'<h3>Important events and one-time interactions</h3>'+mayEventRows(events,d):'')+
  (visibleList(x.eveningHangouts).length?'<h3>Optional evening hangouts</h3>'+mayActivityRows(visibleList(x.eveningHangouts),d)+'<p class="small">Guide-route examples, not guaranteed invitations or appearances.</p>':'')+
- (visibleList(x.phoneInvitations).length?'<h3>Phone invitations</h3>'+mayActivityRows(visibleList(x.phoneInvitations),d):'')+
+ (visibleList(x.phoneInvitations).length?'<h3>Phone invitations</h3>'+mayActivityRows(visibleList(x.phoneInvitations),d):'')+phoneInvitationMetadataHtml(x.phoneInvitationStateMetadata,d)+
  (visibleList(x.dayOffInvites).length?'<h3>Special day-off invitations</h3>'+mayActivityRows(visibleList(x.dayOffInvites),d):'')+
  (visibleList(x.invitationTriggers).length?'<h3>Invitation trigger notes</h3>'+mayActivityRows(visibleList(x.invitationTriggers),d):'')+
  (visibleList(x.optionalOutings).length?'<h3>Other optional outings</h3>'+mayActivityRows(visibleList(x.optionalOutings),d):'')+

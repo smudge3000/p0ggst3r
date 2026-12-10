@@ -231,6 +231,20 @@ function buildOctoberNovemberDaybook(month,meetings,weather,events,sourceNotes,m
   if(missables[String(day).padStart(2,"0")])out[d].missables=missables[String(day).padStart(2,"0")];
   if(phoneInvites[String(day).padStart(2,"0")])out[d].phoneInvitations=phoneInvites[String(day).padStart(2,"0")];
   if(invitationTriggers[String(day).padStart(2,"0")])out[d].invitationTriggers=invitationTriggers[String(day).padStart(2,"0")];
+  if(d==="2011-10-23"&&typeof octoberPhoneInvitationStateCrosscheck!=="undefined"){
+   const phoneRecord=octoberPhoneInvitationStateCrosscheck.records.find(x=>x.date===d),sourceSet=octoberPhoneInvitationStateCrosscheck.sources;
+   if(phoneRecord)out[d].phoneInvitationStateMetadata={
+    caller:phoneRecord.caller,
+    trigger:phoneRecord.trigger,
+    receipt:phoneRecord.receipt,
+    acceptance:"Accept/decline is a separate conditional state. Scene, dialogue and outcome details are intentionally omitted.",
+    availability:"A possible daytime branch; actual appearance remains conditional on the current save and the in-game prompt.",
+    optionalRide:"If Chie's invitation is declined while her Social Link is below max, the Golden calendar lists a separate Ride branch. The Rise phone marker type remains unresolved between Phone1 and Phone2.",
+    completion:phoneRecord.completion,
+    evidenceStatus:phoneRecord.evidenceStatus,
+    sourceNote:[sourceSet.tenSquareOptionalEvents.title+" ("+sourceSet.tenSquareOptionalEvents.platform+")",sourceSet.goldenCalendar.title+" ("+sourceSet.goldenCalendar.platform+")",sourceSet.privespa.title+" ("+sourceSet.privespa.platform+")","No direct North American Nintendo Switch capture is present."].join("; ")
+   };
+  }
  }
  return out;
 }

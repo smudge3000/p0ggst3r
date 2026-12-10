@@ -48,9 +48,9 @@ jobs:
           const before = read(process.env.RUNNER_TEMP + '/baseline-smoke.log');
           const after = read(process.env.RUNNER_TEMP + '/candidate-smoke.log');
           const sameFailures = JSON.stringify(before.failed) === JSON.stringify(after.failed);
-          const twoNewAssertions = after.total === before.total + 2;
-          if (!sameFailures || !twoNewAssertions) {
-            console.error(JSON.stringify({before, after, sameFailures, twoNewAssertions}, null, 2));
+          const threeNewAssertions = after.total === before.total + 3;
+          if (!sameFailures || !threeNewAssertions) {
+            console.error(JSON.stringify({before, after, sameFailures, threeNewAssertions}, null, 2));
             process.exit(1);
           }
           console.log(JSON.stringify({
@@ -58,7 +58,7 @@ jobs:
             baseline: {passed: before.passed, total: before.total, historicalFailures: before.failed.length},
             candidate: {passed: after.passed, total: after.total, historicalFailures: after.failed.length},
             historicalFailureSetUnchanged: true,
-            twoNewRegressionsAddedAndPassed: true
+            threeNewRegressionsAddedAndPassed: true
           }, null, 2));
           NODE
       - name: RC4 static release checks

@@ -1516,6 +1516,16 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  b.state.date=priorDate;b.state.links=priorLinks;b.state.club=priorClub;b.state.culture=priorCulture;
  check('Date-eligible Social Link candidate remains visible when corrected rank-dialogue coverage has no matching row',!!independentScenario);
 {
+ const priorDate=b.state.date;
+ b.state.date='2011-10-16';
+ const oct23Plan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-10-23'));
+ const oct23Calendar=b.spoilerSafeHtml(b.monthlyCalendarCard('2011-10-23'));
+ b.state.date='2011-10-15';
+ const oct23Hidden=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-10-23'));
+ b.state.date=priorDate;
+ check('October 23 phone caller, trigger, receipt, separate Ride branch and unresolved Rise marker are integrated as metadata within seven days only',oct23Plan.includes('Chie if her Social Link is below max')&&oct23Plan.includes('Rise instead if Chie')&&oct23Plan.includes('exact prior trigger is not established')&&oct23Plan.includes('separate Ride branch')&&oct23Plan.includes('Phone1 and Phone2')&&oct23Plan.includes('not direct North American Nintendo Switch capture')&&oct23Calendar.includes('Phone invitation · conditional metadata')&&!oct23Plan.includes('Chariot Social Link activity')&&!oct23Hidden.includes('Caller branch'));
+}
+{
  const before=JSON.parse(JSON.stringify(b.state));
  let scenario=null;
  const dates=Array.from({length:183},(_,i)=>{const d=new Date('2011-06-01T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)});

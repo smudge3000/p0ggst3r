@@ -1,0 +1,71 @@
+name: RC4 approved targeted regression checks
+
+on:
+  push:
+    branches:
+      - work/rc4-approved-targeted-fixes
+    paths:
+      - index.html
+      - tests/smoke.cjs
+      - tests/release-static.cjs
+      - tests/preview-smoke.cjs
+      - .github/workflows/rc4-approved-targeted.yml
+
+permissions:
+  contents: read
+
+jobs:
+  focused-regressions:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preserve historical smoke failures and require new focused regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="${GITHUB_EVENT_BEFORE}"
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            echo "Push event did not provide a usable parent SHA."
+            exit 1
+          fi
+          git worktree add --detach "$RUNNER_TEMP/rc4-baseline" "$BASE"
+          (cd "$RUNNER_TEMP/rc4-baseline" && node tests/smoke.cjs > "$RUNNER_TEMP/baseline-smoke.log" 2>&1 || true)
+          node tests/smoke.cjs > "$RUNNER_TEMP/candidate-smoke.log" 2>&1 || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          function read(path) {
+            const s = fs.readFileSync(path, 'utf8');
+            const start = s.lastIndexOf('{\n  "passed"');
+            if (start < 0) throw new Error('Smoke JSON summary missing: ' + path);
+            const end = s.indexOf('\n}', start);
+            if (end < 0) throw new Error('Smoke JSON summary incomplete: ' + path);
+            return JSON.parse(s.slice(start, end + 2));
+          }
+          const before = read(process.env.RUNNER_TEMP + '/baseline-smoke.log');
+          const after = read(process.env.RUNNER_TEMP + '/candidate-smoke.log');
+          const sameFailures = JSON.stringify(before.failed) === JSON.stringify(after.failed);
+          const oneNewAssertion = after.total === before.total + 1;
+          if (!sameFailures || !oneNewAssertion) {
+            console.error(JSON.stringify({before, after, sameFailures, oneNewAssertion}, null, 2));
+            process.exit(1);
+          }
+          console.log(JSON.stringify({
+            result: 'PASS',
+            baseline: {passed: before.passed, total: before.total, historicalFailures: before.failed.length},
+            candidate: {passed: after.passed, total: after.total, historicalFailures: after.failed.length},
+            historicalFailureSetUnchanged: true,
+            oneNewRegressionAddedAndPassed: true
+          }, null, 2));
+          NODE
+      - name: RC4 static release checks
+        run: node tests/release-static.cjs
+      - name: Frozen preview integrity checks
+        run: node tests/preview-smoke.cjs

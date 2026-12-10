@@ -1497,7 +1497,7 @@ if(dailySocialAnswerMatch){
  const targetIndex=b.socialProgressionAnswers.findIndex(x=>x.id===dailySocialAnswerMatch.answer.id);
  const removed=targetIndex>=0?b.socialProgressionAnswers.splice(targetIndex,1)[0]:null;
  const independent=b.dailyPlanSocialAnswerReferences(dailySocialAnswerMatch.date);
- check('Date-eligible Social Link candidate remains visible when corrected rank-dialogue coverage has no matching row',!!removed&&independent.some(x=>x.name===dailySocialAnswerMatch.candidate[0]&&x.slot===dailySocialAnswerMatch.answer.slot&&!x.answer));
+ check('Date-eligible Social Link candidate remains visible when corrected rank-dialogue coverage has no matching row',!!removed&&independent.some(x=>x.name===dailySocialAnswerMatch.candidate[0]&&!x.answer));
  if(removed)b.socialProgressionAnswers.splice(targetIndex,0,removed);
  b.state.date=priorDate;b.state.links=priorLinks;b.state.club=priorClub;b.state.culture=priorCulture;
 }

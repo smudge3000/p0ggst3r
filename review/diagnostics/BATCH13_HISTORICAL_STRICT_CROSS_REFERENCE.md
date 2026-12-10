@@ -286,3 +286,18 @@ Workflow:
 `.github/workflows/batch13-coverage-subset-probe.yml`
 
 The probe reads the existing test source and inserts observations only in memory. It does not edit `tests/smoke.cjs`, application files, research data, expected values or player data. Its workflow has read-only repository permissions and runs only on the private diagnostic branch.
+
+
+### 39-assertion disposition roll-up
+
+The following classifications refer to the quality of current evidence, not to changes in the original historical test. All 39 original predicates remain unchanged and red in the 1,028/1,189 historical-strict run.
+
+| Disposition | Assertion rows | Count | Meaning |
+|---|---|---:|---|
+| Fully replaced by archived current-contract suite evidence | 7, 27, 36 | 3 | The 3,978-cell universe, 306-date/category total and current global status vector are directly covered by the 28/28 research-integrity suite. Row 36 is mislabeled as December-only but actually checks the full grid. |
+| Directly reconciled by diagnostic runtime probe; historical expected vector is stale | 12, 26, 33 | 3 | Run #2 measured the exact June, May–June and 192-date residual vectors from the unchanged smoke runtime. This is diagnostic evidence, not a pass of the old assertions. |
+| Superseded by spoiler / metadata-only policy | 8, 16, 17, 31 | 4 | The old assertions expect named optional evening candidates or optional homework answers that current policy intentionally withholds. Do not restore the old disclosure. |
+| Partially replaced; at least one conjunct remains open | 1, 2, 3, 4, 5, 6, 9, 11, 13, 14, 15, 19, 20, 21, 23, 24, 25, 28, 29, 32, 34, 35, 37 | 23 | Related current tests exist, but they do not prove every date-specific, UI, source, version or offline conjunct in the old predicate. |
+| Genuinely open; no direct replacement found in reviewed archived suites | 10, 18, 22, 30, 38, 39 | 6 | Footer/cache label consistency; Post-Void conditional trigger; Quick Reference version/cache; early 42-cell evidence plus May 2 conflict; eight Daidara unlocks; planned Social Link state plus Persona bonus. These need dedicated safe checks. |
+
+**Next engineering/QA priority:** write diagnostic-only, read-only probes for the six genuinely open predicates, then close the partial rows by testing their missing conjuncts. Do not modify app behavior or historical assertions. For RC3-labelled checks (rows 28–29), preserve the historical record but test the equivalent RC4 release identity rather than reintroducing RC3 labels.

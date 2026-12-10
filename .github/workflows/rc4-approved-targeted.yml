@@ -70,7 +70,7 @@ jobs:
           ];
           const unexpectedNewFailures = newFailures.filter(name => !approvedProjectionDrift.includes(name));
           const missingProjectionDrift = approvedProjectionDrift.filter(name => !afterNames.includes(name));
-          const historicalFailuresReconciled = unexpectedNewFailures.length === 0 && missingProjectionDrift.length === 0 && fixedFailures.length === 1 && fixedFailures.every(name => approvedFixes.includes(name));
+          const historicalFailuresReconciled = unexpectedNewFailures.length === 0 && missingProjectionDrift.length === 0 && fixedFailures.length === 2 && fixedFailures.every(name => approvedFixes.includes(name));
           // Run #59 accounting: all ten added focused assertions pass; two adjudicated
           // historical failures are fixed; three already-approved projection-drift
           // assertions become newly failing. Net change: +9 passed, +1 failed.

@@ -39,3 +39,5 @@ jobs:
 # Retry after correcting the probe's numeric matchers.
 
 # Re-run after preserving synthetic probe state.
+
+# Run with final in-game-date and raw-content checks.

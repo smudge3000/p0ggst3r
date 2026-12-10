@@ -1543,7 +1543,7 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
   duplicateSafe=stored.socialPlans?.length===1&&stored.task==='Keep this existing note · '+title&&stored.done===false&&stored.customField?.keep===true&&!b.state.dailyActivities[scenario.date];
   const beforeDate=b.state.date;
   b.openPlannedSocialCandidate(record);
-  openSafe=b.state.date===beforeDate&&b.planPreviewDate===scenario.date&&b.planPreviewSlot===scenario.slot&&b.page==='Today';
+  openSafe=b.state.date===beforeDate&&b.planPreviewDate===(scenario.date===beforeDate?'':scenario.date)&&b.planPreviewSlot===scenario.slot&&b.page==='Today';
  }
  Object.keys(b.state).forEach(k=>delete b.state[k]);Object.assign(b.state,before);b.save();
  check('Structured Social Link plans deduplicate by Arcana, branch, rank, date and slot; preserve notes, avoid completion, and open the correct preview without advancing the save date',!!scenario&&duplicateSafe&&openSafe);

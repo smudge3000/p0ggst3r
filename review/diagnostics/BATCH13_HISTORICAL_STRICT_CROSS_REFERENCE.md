@@ -662,3 +662,46 @@ This is a projected vector, not a reconstruction of historical batch provenance.
 - Real-browser QA remains **not passed**. The existing browser test stops at `tests/release-browser.cjs:25`: with saved date 2011-06-10 and preview date 2011-07-02, it finds one generic `.p14-event` banner. Diagnostic text contains only the generic scheduled-event placeholder. `index.html` was not changed in this work; investigate this browser assertion separately before any release decision.
 
 No canonical gameplay data, source labels, save structures, historical test expectations, Books classifications or public production files were changed. No merge, deployment or publication occurred. RC4 remains private HOLD.
+
+
+---
+
+## RC4 browser QA — stale projected full-grid assertion corrected (2026-12-10)
+
+### Run #52 diagnosis
+
+Actions run #52:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48644119669
+
+The actual-origin Chromium session completed its browser journey before the final contract assertion: save upgrade/reload/rollback, 25 pages, five Persona tabs, spoiler checks, 390px mobile layout and invalid-save protection all passed. The job then failed only because the third research-integrity assertion in `tests/release-research.js` still compared the runtime full-grid summary with the pre-October/November-projection vector.
+
+The focused diagnostic output from the same run directly observed 306 dates × 13 categories = 3,978 cells and this runtime vector:
+
+| Status | Runtime projected cells |
+|---|---:|
+| Not researched | 471 |
+| Indexed / unverified | 808 |
+| Verified no-entry | 1,840 |
+| Conditional entry | 351 |
+| Source conflict | 91 |
+| Save-dependent | 23 |
+| Source-cross-checked | 394 |
+| **Total** | **3,978** |
+
+The runtime probe also directly reported `source_conflict` for Books on 2011-05-20 and 2011-06-01. This matches the current projected vector documented in the approved October/November implementation section above. The earlier vector (471 / 824 / 1840 / 350 / 91 / 20 / 382) is stale for the live projected grid; it describes the prior aggregate state, not the current October/November projection.
+
+### Narrow correction
+
+Changed only the third research-integrity assertion in `tests/release-research.js`:
+
+- Replaced the stale expected vector with the documented projected vector: 471 / 808 / 1840 / 351 / 91 / 23 / 394.
+- Retained explicit checks that both 2011-05-20 Books and 2011-06-01 Books are `source_conflict`.
+- Updated the assertion label to identify the projected October/November reconciliation.
+
+No historical smoke assertion or expected value was changed. No canonical gameplay data, source classification, source label, saved data, save structure, browser behavior or application code was changed. The report update itself records this diagnosis and correction only.
+
+### Verification status
+
+Run #52's browser journey and the focused diagnostic prove the failure was the stale assertion described above; they do not count as a pass for the corrected assertion. A fresh focused-regression and actual-origin browser run is required against the corrected commit before this issue can be marked passed. RC4 remains private HOLD pending that rerun and all other required QA.
+
+Protected refs were checked before this correction: private `main` remained `558f3ceeb3031d7d97f749870d57881f1d674ff3`; public production `main` remained `e9ffc645a2354d8e371a97c70135b649068906a5`. Only `work/rc4-approved-targeted-fixes` was modified. No merge, deployment, publication or production change occurred.

@@ -38,7 +38,7 @@ The 122 matched failing labels are already recorded verbatim, with line numbers,
 | 3 | 169 | Daily Plan displays the May 28 phone call and trigger separately | Partial: Batch 11 #16 preserves within-window phone source and conflict/conditional classification in archived datebook. Exact May 28 presentation pair is not tested by that result. |
 | 4 | 170 | Daily Plan displays May 29 day-off, Golden Calendar outing and missable as separate categories | Partial: Batch 11 #15 tests separate reached optional day-off and evening categories. Exact three-way May 29 category rendering is not shown in that assertion. |
 | 5 | 244 | June 1 bookstore stock is distinct from the dungeon-gated Dojima shopping opportunity | Partial: research suite #3 verifies documented bookstore-conflict reclassifications in the full grid. It does not verify this exact UI distinction or every date-specific stock entry. |
-| 6 | 278 | Full-grid hangout and source audits reconcile without collapsing other statuses | Partial: research suite #1/#2 reconciles 306 dates and 13 category totals. Exact hangout/source sub-audit statuses need their own row-level comparison. |
+| 6 | 278 | Full-grid hangout and source audits reconcile without collapsing other statuses | Directly reconciled by current full-grid vector: 306 dates / 13 categories / 3,978 cells, with 382 source-cross-checked and 350 conditional. The old predicate expects 383 cross-checked; the one-cell reduction is explained by the June 1 Books source-conflict reclassification, while May 20 Books is the additional indexed-to-conflict reclassification. Research suite #3 passes the current vector. |
 | 7 | 284 | Full-grid source audit preserves the 3,978-row total | Replacement evidence: research suite #1/#2 checks the 306-date universe and all 13 category totals against 3,978. The original audit's separate source-level composition still needs to be checked if it is part of the original predicate. |
 | 8 | 286 | Daily Plan shows the named evening-hangout candidate on its current in-game date | Current policy differs: Batch 11 #7/#8/#17 and Batch 12 #11/#12 enforce neutral metadata-only handling for optional evening opportunities and preserve protected source records. Named candidate exposure is not an acceptable replacement. |
 | 9 | 289 | RC4 refreshes the service-worker cache and app label | Fully replaced across current checks: `release-static.cjs` passed in Batch 13 run #1 and verifies the RC4 app-version label plus exact `inaba-web-v090-rc4-release-13` cache identity; corrected worker run #10 (`48418505834`) verifies the actual upgrade/rollback cache transition. |
@@ -295,9 +295,9 @@ The following classifications refer to the quality of current evidence, not to c
 | Disposition | Assertion rows | Count | Meaning |
 |---|---|---:|---|
 | Fully replaced by current-contract / current RC4 evidence | 7, 9, 10, 19, 21, 22, 27, 29, 36 | 9 | The full-grid totals are covered by the research suite; current RC4 app/cache identity and both month-module offline paths are covered by `release-static.cjs`, the module manifest probe and worker run #10. Row 36 is mislabeled as December-only but actually checks the full grid. |
-| Directly reconciled by diagnostic runtime probe; historical expected vector/condition is stale | 12, 26, 30, 33, 38 | 5 | Run #2 measured the calendar subsets; run #48593374251 verified all eight date/journal-gated Daidara rows in the rendered Inventory page under a synthetic eligible state. This is diagnostic evidence, not a pass of the old assertions. |
+| Directly reconciled by diagnostic runtime probe; historical expected vector/condition is stale | 6, 12, 26, 30, 33, 38 | 6 | Run #35 measured the current 3,978-cell vector and confirmed May 20 / June 1 Books as source conflicts; run #2 measured the calendar subsets; run #48593374251 verified all eight date/journal-gated Daidara rows in the rendered Inventory page under a synthetic eligible state. This is diagnostic evidence, not a pass of the old assertions. |
 | Superseded by spoiler policy or corrected source classification | 8, 16, 17, 24, 31 | 5 | The old assertions expect named optional candidates/homework answers or classify the disputed June 1 book date as cross-checked. Current policy/evidence requires metadata-only handling or a source-conflict label. |
-| Partially replaced; at least one conjunct remains open | 1, 2, 3, 4, 5, 6, 11, 13, 14, 15, 20, 23, 25, 28, 32, 34, 35, 37, 39 | 19 | Related current tests exist, but they do not prove every date-specific, UI, source or Social Link planning conjunct in the old predicate. |
+| Partially replaced; at least one conjunct remains open | 1, 2, 3, 4, 5, 11, 13, 14, 15, 20, 23, 25, 28, 32, 34, 35, 37, 39 | 18 | Related current tests exist, but they do not prove every date-specific, UI, source or Social Link planning conjunct in the old predicate. |
 | Genuinely open; no direct replacement found in reviewed archived suites | 18 | 1 | The Post-Void assertion's positive trigger/answer markers are absent from current raw and rendered datebook output. A metadata-only trigger's necessity and source remain unresolved; no answer content should be restored. |
 
 **Next engineering/QA priority:** resolve the remaining Post-Void metadata-only trigger/source question, then continue closing the 19 partial rows by testing their exact missing conjuncts. The eight Daidara unlocks now have direct rendered-page evidence under their date/journal gates. Do not modify app behavior or historical assertions. For RC3-labelled checks (rows 28–29), preserve the historical record but test the equivalent RC4 release identity rather than reintroducing RC3 labels.
@@ -508,3 +508,23 @@ https://github.com/smudge3000/inaba-log-private-review/actions/runs/48600014039
 The workflow completed successfully. With the smoke harness's unconfirmed starting state, the July 15 current-day datebook contains the Phone invitation marker in both raw and spoiler-filtered output. The historical “Enter your bedroom” marker is absent from both. The structured invitation-trigger record does exist and contains the alternate source wording “Enter the bedroom” plus the “Room-entry trigger” classification.
 
 **Disposition:** the phone-invitation visibility without encounter confirmation is demonstrated; the exact current-day bedroom instruction is not rendered. This aligns with the July 12 reminder finding: the source trigger exists, but its detail is not surfaced in the current Daily Plan. Keep row 20 partially replaced and preserve the source wording. No identity confirmation, application behavior, source data, historical assertion or expected value was changed.
+
+
+### Full-grid status-vector predicate / Books source-conflict attribution — Actions run #35
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48600402778
+
+The read-only runtime probe confirmed the current full-grid vector:
+- 306 dates × 13 categories = 3,978 cells.
+- 471 not researched.
+- 824 indexed/unverified.
+- 1,840 verified no-entry.
+- 350 conditional.
+- 91 source conflicts.
+- 20 save-dependent.
+- 382 source-cross-checked.
+
+The old line-278 predicate expects 383 source-cross-checked and 350 conditional. The conditional count is unchanged; the cross-checked count is one lower. The probe also directly confirmed both May 20 Books and June 1 Books are `source_conflict`. These two deliberate reclassifications explain the full vector difference: May 20 moves from indexed/unverified to source-conflict, and June 1 moves from source-cross-checked to source-conflict.
+
+**Disposition:** row 6 is directly reconciled as a stale expected status vector, not a missing hangout/source audit. The current full-grid vector remains complete and the other statuses remain distinct. Preserve both Books `source_conflict` classifications. The unchanged historical-strict baseline remains 1,028/1,189 with 161 failures; no assertion or expected value was changed.

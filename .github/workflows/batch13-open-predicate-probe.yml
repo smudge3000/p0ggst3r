@@ -29,3 +29,5 @@ jobs:
           node-version: 22
       - name: Read-only predicate and Inventory structure probe
         run: node review/diagnostics/open_predicate_probe_batch13.cjs
+
+# Diagnostic-only workflow; no application or historical-test writes.

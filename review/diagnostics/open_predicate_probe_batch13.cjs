@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createRequire}=require('node:module');
 const smokePath=path.resolve(process.cwd(),'tests/smoke.cjs');
 let source=fs.readFileSync(smokePath,'utf8');
-const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,novemberDateSpecific:null,targets:null};
+const capture={inventoryInitial:null,inventoryAllActive:null,postVoidFlags:null,dateSpecificPhone:null,mayDateSpecific:null,juneBookstore:null,novemberDateSpecific:null,july16Study:null,targets:null};
 const inventoryMarker='a.go("Inventory");\ncheck("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"';
 if(!source.includes(inventoryMarker))throw new Error('Inventory assertion marker changed; review probe.');
 source=source.replace(inventoryMarker,`a.go("Inventory");
@@ -54,16 +54,19 @@ if(!source.includes(nov1RawMarker))throw new Error('November 1 raw/safe capture 
 source=source.replace(nov1RawMarker,nov1RawMarker.replace('a.setDate("2011-10-24");','const nov1RawWithinSpoilerWindow=a.dailyPlanDatebookContent("2011-11-01");a.setDate("2011-10-24");'));
 if(!source.includes(novemberMarker))throw new Error('November 1 spoiler-window predicate marker changed; review probe.');
 source=source.replace(novemberMarker,novemberMarker+"\nconst savedNov22ProbeDate=a.state.date;a.setDate('2011-11-22');const nov22QuestRaw=a.dailyPlanDatebookContent('2011-11-22');const nov22QuestSafe=a.spoilerSafeHtml(nov22QuestRaw);a.setDate(savedNov22ProbeDate);\ncapture.novemberDateSpecific={nov1:{rawWithinWindowClassroom:nov1RawWithinSpoilerWindow.includes('Geometric shapes'),rawWithinWindowLunch:nov1RawWithinSpoilerWindow.toLowerCase().includes('california rolls'),safeWithinWindowClassroom:nov1WithinSpoilerWindow.includes('Geometric shapes'),safeWithinWindowLunch:nov1WithinSpoilerWindow.toLowerCase().includes('california rolls'),outsideWindowSpoilerZone:nov1OutsideSpoilerWindow.includes('SPOILER ZONE'),outsideWindowClassroomHidden:!nov1OutsideSpoilerWindow.includes('Geometric shapes'),outsideWindowLunchHidden:!nov1OutsideSpoilerWindow.toLowerCase().includes('california rolls')},nov22:{rawAssaultSignal:nov22QuestRaw.includes('Assault Signal'),safeAssaultSignal:nov22QuestSafe.includes('Assault Signal'),rawFireSignal:nov22QuestRaw.includes('Fire Signal'),safeFireSignal:nov22QuestSafe.includes('Fire Signal'),rawRoomEntryTrigger:nov22QuestRaw.includes('room-entry trigger'),safeRoomEntryTrigger:nov22QuestSafe.includes('room-entry trigger'),rawActualPrompt:nov22QuestRaw.includes('actual prompt'),safeActualPrompt:nov22QuestSafe.includes('actual prompt')}};");
+const july16Marker="const priorStudyAuditDate=a.state.date;a.setDate('2011-07-15');const july16StudyPlan=safe(a.dailyPlanDatebookContent('2011-07-16'));";
+if(!source.includes(july16Marker))throw new Error('July 16 study predicate marker changed; review probe.');
+source=source.replace(july16Marker,"const priorStudyAuditDate=a.state.date;a.setDate('2011-07-15');const july16StudyRaw=a.dailyPlanDatebookContent('2011-07-16');const july16StudyPlan=a.spoilerSafeHtml(july16StudyRaw);capture.july16Study={rawStudySection:july16StudyRaw.includes('Study opportunities'),safeStudySection:july16StudyPlan.includes('Study opportunities'),rawSourceConflict:july16StudyRaw.includes('Source conflict'),safeSourceConflict:july16StudyPlan.includes('Source conflict'),rawTenSquare3:july16StudyRaw.includes('TenSquare3'),safeTenSquare3:july16StudyPlan.includes('TenSquare3'),rawVita:july16StudyRaw.includes('Vita'),safeVita:july16StudyPlan.includes('Vita'),rawRise:july16StudyRaw.includes('Rise'),safeRise:july16StudyPlan.includes('Rise'),rowStatus:julyStudyStatus('2011-07-16')?.status||null,hasXbsxLimitation:julyStudyStatus('2011-07-16')?.detail.includes('XBSX')||false,hasNorthAmericanSwitchCaveat:julyStudyStatus('2011-07-16')?.detail.includes('North American Switch')||false};");
 const collector='const failed=checks.filter(x=>!x.ok);';
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
-capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57/.test(x.name));
+capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57|July 16 Daily Plan shows study candidates/.test(x.name));
 `);
 const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study)throw new Error('Probe did not reach expected diagnostic capture.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
 const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara material-sale unlocks · (\d+) reached active request/ )?.[1]||0);
@@ -75,6 +78,7 @@ const safeResult={
  mayDateSpecific:capture.mayDateSpecific,
  juneBookstore:capture.juneBookstore,
  novemberDateSpecific:capture.novemberDateSpecific,
+ july16Study:capture.july16Study,
  targetChecks:capture.targets.map(x=>({name:x.name,passed:x.ok})),
  inventory:{
   initial:{headingPresent:capture.inventoryInitial.includes('Daidara material-sale unlocks'),unlockQuestIds:ids(capture.inventoryInitial)},

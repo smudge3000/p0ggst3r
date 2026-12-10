@@ -56,7 +56,8 @@ capture.data = {
       projectedStatusTotals:a.novemberMonthClosureAudit.statusTotals,
       changedCellCount:changedCells.length,
       changedByCategory:Object.fromEntries([...new Set(changedCells.map(row=>row.category))].map(key=>[key,changedCells.filter(row=>row.category===key).length])),
-      requested45:changedCells.filter(row=>['fusionForecast','optionalOutings','walkthroughReferences','missables','books','jobShifts'].includes(row.category))
+      requested45:changedCells.filter(row=>['fusionForecast','optionalOutings','walkthroughReferences','missables','books','jobShifts'].includes(row.category)),
+      otherChanges:changedCells.filter(row=>!['fusionForecast','optionalOutings','walkthroughReferences','missables','books','jobShifts'].includes(row.category))
     };
   })()
 };

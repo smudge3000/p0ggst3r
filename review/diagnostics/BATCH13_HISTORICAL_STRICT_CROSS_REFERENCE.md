@@ -68,7 +68,7 @@ The 122 matched failing labels are already recorded verbatim, with line numbers,
 | 33 | 1407 | May 23–November 30 remains a 192-date, 2,496-cell subset within the full-game universe | No direct replacement found for the exact 192-date / 2,496-cell subset arithmetic and containment assertion. |
 | 34 | 1452 | July 15 phone invitation reminder is surfaced in the seven-day critical window | Partial: Batch 11 #4/#6 tests seven/eight-day phone reminder boundary; #16 tests archived provenance/conditional status. Exact July 15 reminder is not individually demonstrated. |
 | 35 | 1491 | Daily Plan surfaces only matching, branch-gated next-rank Social Link dialogue references for an eligible datebook candidate | Partial: `release-contract.js` #69–#71 and reconciliation suite #14–#17 test selected branch disclosure and reset behavior; Batch 12 #11–#12 preserve optional group metadata. Exact datebook-to-next-rank candidate matching is not tested as one end-to-end predicate. |
-| 36 | 1561 | December central coverage totals reconcile the wiki-backed December classifications | Partial: research suite #1/#2 checks global coverage and all 13 categories; no December-only slice comparison is named in the reviewed suite output. |
+| 36 | 1561 | Misnamed full-grid status-vector check labelled as December central coverage | Replacement evidence: research suite #3 passes the current full-grid status vector and bookstore reclassifications. The old predicate checks all 3,978 cells, not a December-only slice; separate December closure predicates cover 351 route-inclusive cells plus 52 fixed skips. |
 | 37 | 1579 | December seasonal invitation metadata appears within seven days and remains hidden at eight days | Replacement evidence: Batch 11 #9/#10 explicitly test the seasonal invitation metadata inside exactly seven days and absent eight days ahead. |
 | 38 | 1748 | Inventory exposes the eight researched Daidara unlocks without adding inventory tracking | Partial: preparation/inventory tests distinguish unknown from zero and avoid falsely recording ownership (`release-contract.js` #42/#43; supplement #13–#15). No test enumerates all eight researched unlocks in the Inventory view. |
 | 39 | 1809 | Social Link planning shows an already-planned state and the recorded Persona bonus without inferring equipment | Partial: Batch 12 #3–#6 tests dashboard semantic columns, distinct rank/schedule/current-rank cells, desktop layout and withholding on known-name-only rows. The already-planned state + recorded bonus + no-equipment-inference conjunction is not fully covered by those assertions. |
@@ -78,7 +78,7 @@ The 122 matched failing labels are already recorded verbatim, with line numbers,
 The 39 later assertions are the outstanding cross-reference set. Their current supporting tests range from strong replacement coverage to only adjacent evidence. The most important still-unverified conjuncts are:
 
 1. **Date-specific evidence:** exact July 2, July 15, July 16 and July 31 datebook/phone/study combinations; May 28/29 category presentation; November 1/22 combinations.
-2. **Research subset arithmetic:** June's 30-day audit, May–June's 507 rows, May 23–November 30's 192 dates / 2,496 cells, and December-only coverage totals. Global 306-date / 3,978-cell totals do not prove these subsets.
+2. **Research subset arithmetic:** June's 30-day audit, May–June's 507 rows, and May 23–November 30's 192 dates / 2,496 cells. The December-labelled failure is actually a full-grid status-vector check, not a December-only slice.
 3. **Version and offline presentation:** Quick Reference/footer/app label relationships and RC4's app label alongside the already-verified worker/cache transition.
 4. **Research/UI conjunctions:** bookstore platform/date distinctions, all eight researched Daidara unlocks, and the combined datebook-to-branch-gated Social Link reference behavior.
 5. **Policy-sensitive assertions:** exact optional homework answers and named optional evening candidates are not outstanding product defects; their old expected exposure is superseded by metadata-only/spoiler boundaries.
@@ -127,9 +127,9 @@ These are archived results, not newly run tests. A passing adjacent test is not 
 | June 30-day audit has zero unresearched rows (line 440) | **FAIL** | `release-research.js` #1 and #2 **PASS**: the full 306-date universe and 3,978 cells reconcile. The original smoke suite also contains separate June hangout, phone, invitation/outing and missable sub-audits; those are separate predicates, not the same 390-cell check. | No archived replacement result directly rechecks all 30 June dates × 13 categories = 390 cells and the exact June status vector. Global 3,978 totals do not prove this slice. |
 | May–June audit matrix reflects the completed May hangout/shop audit and retains exactly 507 rows (line 1142) | **FAIL** | `release-research.js` #1 and #2 **PASS** for global 306/3,978 reconciliation. The old smoke source separately checks May 23–31 hangout, shop, book and other category details. | No archived replacement test directly proves the combined 39-date × 13-category = 507-row matrix and its complete status vector. |
 | May 23–November 30 remains a 192-date, 2,496-cell subset (line 1407) | **FAIL** | `release-research.js` #1 and #2 **PASS** for the enclosing full-game universe only. | No archived replacement test directly verifies the 192-date range, its 2,496 cells, the status totals, and containment in the full-game universe. |
-| December central coverage totals reconcile the December classifications (line 1561) | **FAIL** | `release-research.js` #1 and #2 **PASS** for global totals only. | No archived replacement result directly checks the December-only slice (31 dates × 13 categories = 403 cells) and its own status vector. December gameplay research remains closed; this is only a test-evidence gap, not authorization to reopen research. |
+| December central coverage totals reconcile the December classifications (line 1561) | **FAIL** | `release-research.js` #3 **PASS** for the current full-grid status vector: 471 not researched, 824 indexed/unverified, 1,840 verified no-entry, 350 conditional, 91 source conflicts, 20 save-dependent, and 382 source-cross-checked (3,978 total). The old predicate expects 825 / 89 / 383 for the last three differing buckets. Separate December closure predicates in the same historical suite are not in the failed list: they verify 351 route-inclusive cells, 52 fixed not-applicable cells, zero unresearched December cells, and reconciliation to the central grid. | The old assertion's name is misleading: its predicate iterates `fullDates` and checks the **global** 3,978-cell status vector, not December-only totals. This is a stale expected vector, not an open December audit. Do not reopen December research. |
 
-**Arithmetic guardrail:** 30 × 13 = 390; 39 × 13 = 507; 192 × 13 = 2,496; 31 × 13 = 403. These products establish expected row counts only. They do not establish the category statuses or source classifications inside any subset.
+**Arithmetic guardrail:** 30 × 13 = 390; 39 × 13 = 507; 192 × 13 = 2,496. December's formal audit is not a 403-cell full rectangle: it explicitly records 351 route-inclusive cells and 52 fixed not-applicable cells. Row-count arithmetic alone does not establish category statuses.
 
 ### Date-specific Daily Plan assertions
 
@@ -153,3 +153,21 @@ These are archived results, not newly run tests. A passing adjacent test is not 
 3. The July 2 and July 31 named optional-evening expectations are superseded by the metadata-only rule. This is a policy disposition, not a request to change the application or old test.
 4. The original 161 failures remain unchanged. This addendum does not turn any historical failure green and does not change the RC4 HOLD.
 
+
+
+### Correction after inspecting the December closure predicates
+
+The earlier draft of this follow-up incorrectly treated the December-labelled failing assertion as a December-only 403-cell check. Inspection of the exact source at `tests/smoke.cjs` lines 1545–1565 shows that this predicate builds `rows` from `fullDates`, then compares the **global 3,978-cell** status vector. Its name overstates its scope.
+
+The current archived replacement `release-research.js` #3 passes the current vector:
+- 471 not researched
+- 824 indexed/unverified
+- 1,840 verified no-entry
+- 350 conditional
+- 91 source conflict
+- 20 save-dependent
+- 382 source-cross-checked
+
+The historical predicate expects 825 / 89 / 383 for indexed, conflict, and cross-checked respectively. The total remains 3,978; the three status buckets differ by -1 / +2 / -1. This is a status reclassification, not missing coverage.
+
+The separate December closure assertions in `tests/smoke.cjs` are absent from the original strict job's failed list. They verify 351 route-inclusive cells, 52 fixed skips, zero unresearched applicable cells, and agreement with the central coverage grid. December remains closed. The only unresolved arithmetic slices from this priority set are June 390, May–June 507, and May 23–November 30 2,496.

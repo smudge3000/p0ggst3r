@@ -1523,6 +1523,7 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  const oct23Calendar=b.spoilerSafeHtml(b.monthlyCalendarCard('2011-10-23'));
  b.state.date='2011-10-15';
  const oct23Hidden=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-10-23'));
+ console.log('OCT23_DEBUG',JSON.stringify({record:b.octoberCalendarData?.['2011-10-23']?.phoneInvitationStateMetadata,plan:oct23Plan.slice(Math.max(0,oct23Plan.indexOf('Phone invitation')-300),oct23Plan.indexOf('Phone invitation')+2200),calendar:oct23Calendar.slice(Math.max(0,oct23Calendar.indexOf('Phone invitation')-300),oct23Calendar.indexOf('Phone invitation')+2200),hiddenHasCaller:oct23Hidden.includes('Caller branch')},null,2));
  b.state.date=priorDate;
  check('October 23 phone caller, trigger, receipt, separate Ride branch and unresolved Rise marker are integrated as metadata within seven days only',oct23Plan.includes('Chie if her Social Link is below max')&&oct23Plan.includes('Rise instead if Chie')&&oct23Plan.includes('exact prior trigger is not established')&&oct23Plan.includes('separate Ride branch')&&oct23Plan.includes('Phone1 and Phone2')&&oct23Plan.includes('not direct North American Nintendo Switch capture')&&oct23Calendar.includes('Phone invitation · conditional metadata')&&!oct23Plan.includes('Chariot Social Link activity')&&!oct23Hidden.includes('Caller branch'));
 }

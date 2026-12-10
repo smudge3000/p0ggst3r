@@ -66,6 +66,6 @@ if (capture.smoke.total !== 1194 || capture.smoke.failedCount !== 160) {
 }
 console.log(JSON.stringify({
   probe: 'diagnostic-only; historical assertions unchanged',
-  historicalStrict: capture.smoke,
+  currentCandidateSmoke: capture.smoke,
   coverageVectors: capture.data
 }, null, 2));

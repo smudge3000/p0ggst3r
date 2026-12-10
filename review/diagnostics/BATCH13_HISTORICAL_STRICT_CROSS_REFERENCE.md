@@ -528,3 +528,47 @@ The read-only runtime probe confirmed the current full-grid vector:
 The old line-278 predicate expects 383 source-cross-checked and 350 conditional. The conditional count is unchanged; the cross-checked count is one lower. The probe also directly confirmed both May 20 Books and June 1 Books are `source_conflict`. These two deliberate reclassifications explain the full vector difference: May 20 moves from indexed/unverified to source-conflict, and June 1 moves from source-cross-checked to source-conflict.
 
 **Disposition:** row 6 is directly reconciled as a stale expected status vector, not a missing hangout/source audit. The current full-grid vector remains complete and the other statuses remain distinct. Preserve both Books `source_conflict` classifications. The unchanged historical-strict baseline remains 1,028/1,189 with 161 failures; no assertion or expected value was changed.
+
+
+## Batch 13 follow-up — run #35 log review and RC4 presentation cross-check
+
+Reviewed the complete job log for Actions run #35:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48600402778
+
+The job checked out probe commit `ae138cc6c3231078c6a4a059b8ac3b8c89db5e4c`. The probe file is unchanged in the current diagnostic branch commit reviewed for this follow-up; the report-only commit that followed did not change the probe or application files.
+
+### Phone/invitation and aggregate evidence
+
+Run #35 repeats the known date-specific observations:
+- July 2: the phone section and source provenance are present inside the seven-day window; the historical phone marker is absent. The phone marker and timing detail remain hidden outside the window.
+- July 15: the phone section and source marker are present; the historical Football/Basketball route labels are absent.
+- May 28/29: category sections and some datebook records are present; the exact old Daisuke/Kou record label and Kanji-rescue condition wording are absent. The tested records remain hidden outside the seven-day window.
+- July 15 reminder: the July 12 datebook contains the general “Do not miss” and “Phone invitation” reminders, but not the bedroom instruction, room-entry label, or July 17 group-study reference. The structured July 15 trigger source contains “Enter the bedroom”, the “Room-entry trigger” classification and the July 17 reference. The eight-day negative boundary remains intact.
+- November 1 answer markers remain absent from raw and safe datebook output despite both answer rows existing in structured answer data. November 22 retains both conflicting reward descriptions and room-entry metadata; the exact “actual prompt” marker is absent from both the datebook and the inspected Quest 57 source note.
+- July 16 retains the study section, source-conflict framing, source provenance and platform caveats; the exact Rise name is absent from raw and safe datebook output.
+
+These are confirmations of the earlier run-specific findings, not new proof that missing display text should be restored. Preserve the current source wording, platform caveats and seven-day boundary.
+
+The full-grid count remains 306 dates × 13 categories = 3,978 cells, with 471 not researched, 824 indexed/unverified, 1,840 verified no-entry, 350 conditional, 91 source conflicts, 20 save-dependent and 382 source-cross-checked. May 20 Books and June 1 Books both remain `source_conflict`. This directly supports the corrected global vector for rows 6/36, but does not supply the separate batch-by-batch provenance proof still needed for row 32, nor the combined domain-by-domain aggregate conjunction for row 23. Row 11's June Quest 20 reward linkage also remains only partly evidenced.
+
+### Social Link sweep interpretation
+
+Run #35's June–August synthetic sweep again reported `scenarioFound: false` and `addCandidateAction: false`. Its subsequent fields for already-planned state, matching Persona, bonus explanation and equipment inference are therefore untested in that sweep; their `false` values are not negative findings. The separate focused run #27 remains the evidence for the matching Persona display, potential Arcana bonus, retained multiplier disagreement and explicit no-equipped-Persona-inference wording. Run #30 did not find an eligible Add-to-Plan action. The source-rank inventory cross-check explains why the legacy next-answer candidate route is not demonstrated for eligible current ranks, but the date/branch space has not been exhaustively exhausted. Keep row 39 partially replaced.
+
+### RC4 header / fallback / footer / cache relationship
+
+A static read-only cross-check of the current `index.html` and `sw.js` confirms:
+- Header app-version label: `v0.9.0-rc4`.
+- JavaScript-disabled fallback app-version label: `v0.9.0-rc4`.
+- Shared footer label: `v0.9.0-rc4 · integration candidate`.
+- Service-worker cache identity: `inaba-web-v090-rc4-release-13`.
+- No RC3-labelled version text remains in the current HTML.
+
+This directly verifies the equivalent current RC4 presentation relationship requested by row 28. It does not make the historical RC3 assertion pass and does not justify restoring RC3 labels. The worker cache's actual upgrade/offline/rollback behavior remains separately covered by corrected worker run #10:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834
+
+### Remaining disposition
+
+No additional historical assertion is promoted to fully replaced by this follow-up. Rows 13–15, 23, 32, 34, 37 and 39 retain partial status pending their exact remaining conjuncts. Row 28 now has direct static evidence for the RC4 equivalent of the header/fallback/footer/cache identity relationship; retain the historical RC3 label only as historical context and record this as a current-contract replacement, not a historical pass. The single genuinely open assertion remains the Post-Void metadata-only trigger/source question.
+
+No application behavior, historical assertions, expected values, research classifications, personal saves, deployment settings or production files were changed.

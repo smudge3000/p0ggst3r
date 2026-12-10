@@ -750,3 +750,35 @@ After run #53, private `main` remained `558f3ceeb3031d7d97f749870d57881f1d674ff3
 No canonical gameplay data, Books classification, source labels, save structure or historical expected values were changed. No merge, deployment, publication or Netlify action occurred.
 
 **This specific post-correction research-integrity/browser gate is PASS.** RC4 remains private HOLD pending the remaining release gates and final approval.
+
+
+---
+
+## RC4 exact-HEAD repeat verification and next release blocker — run #54 (2026-12-10)
+
+Actions run #54:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48647067082
+
+Run #54 was triggered by the documentation-only HEAD `cc5ac420289f782e218c908da7e10c9b7bfba9c6`. Both jobs completed successfully:
+
+- `focused-regressions`: success
+- `real-browser`: success
+
+The focused job again reported baseline **1,028/1,189 (161 historical failures)** and candidate **1,036/1,199 (163 remaining historical failures)**, with **zero unexpected new historical failures**, the single approved December seasonal-invitation fix, and all **10 focused regressions passing**. Static release checks and frozen-preview integrity also passed. The diagnostic probes again confirmed the 3,978-cell projected vector **471 / 808 / 1,840 / 351 / 91 / 23 / 394**, both Books `source_conflict` rows (2011-05-20 and 2011-06-01), and the seven-day / eight-day disclosure boundary.
+
+Actual-origin browser QA passed in Chromium and WebKit: save upgrade/reload/rollback, 25 pages, five Persona tabs, spoiler checks, 390px layout and invalid-save protection. Each engine reported release contracts **90/90**, reconciliation **15/15**, exact reconciliation **35/35**, research integrity **28/28**, and Batch 6–12 suites passing. Chromium also passed HTTPS service-worker install/control and offline reload with saved progress.
+
+### Next unresolved release blocker: historical-strict evidence reconciliation
+
+The next engineering gate is **not another browser or worker-cache fix**. Those current gates are passing. It is the remaining historical-strict reconciliation:
+
+- The original 161-failure strict baseline remains preserved and red; the current candidate has 163 remaining failures.
+- The cross-reference maps 122 of the 161 labels to the preserved 124-case Batch 11/12 adjudication ledger (85 current replacement contracts, 37 superseded premises; the two ledger items now passing are not among the 161).
+- The other **39 later mixed assertions** do not yet have complete conjunct-by-conjunct evidence dispositions. Nearby tests are not sufficient to call a whole mixed assertion resolved.
+- Three aggregate-only historical assertions still encode the superseded October/November projection distributions. Keep those historical assertions and expected values unchanged; the current projected grid is separately tested and correct.
+
+Prioritize direct, spoiler-safe evidence for the still-partial combinations: exact date-specific Daily Plan/phone/study displays (including July 2, July 15, July 16, July 31, May 28/29 and November 1/22); research subset arithmetic and provenance; June bookstore date/platform distinctions; and the combined datebook-to-branch-gated Social Link reference behavior. Preserve metadata-only optional content. The Post-Void conditional trigger remains a separate unresolved metadata/source question; do not restore protected answer text.
+
+Other independent release holds remain: public source-rights/attribution clearance for the exact proposed payload, a complete spoiler audit, physical iPhone Safari testing, and confirmation of an existing-save backup. No public payload is rights-cleared by this QA result.
+
+Run #54 verifies the current documentation HEAD but does not resolve these independent release holds. No historical assertion, expected value, gameplay data, source classification, save data or application code was changed. No merge, deployment, publication or Netlify action occurred. RC4 remains private HOLD.

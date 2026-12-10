@@ -318,3 +318,18 @@ The read-only probe ran the unchanged historical smoke suite, caught its expecte
 Probe: `review/diagnostics/open_predicate_probe_batch13.cjs`  
 Workflow: `.github/workflows/batch13-open-predicate-probe.yml`  
 The probe restores its synthetic date, quest statuses and reveal state before continuing; it does not access personal saves or change application/test files.
+
+
+### Date-specific Daily Plan probe — July phone records
+
+Run:
+https://github.com/smudge3000/inaba-log-private-review/actions/runs/48594931329
+
+The diagnostic-only probe compared the raw datebook HTML and spoiler-filtered datebook HTML for the two July phone predicates, using synthetic in-memory dates. It emitted only boolean marker results; no save data or protected answer text was used.
+
+- **July 2, viewed from June 25:** the Phone invitations section and the recorded Zoel/GameFAQs source provenance are present in both raw and spoiler-filtered output. The exact historical `Phone1 marker` token is absent from both outputs. When viewed from May 28 (outside the seven-day window), both the phone marker and invitation-timing marker remain hidden.
+- **July 15, viewed from July 8:** the Phone invitations section and the `TenSquare3` source marker are present in both raw and spoiler-filtered output. The exact historical `Football` and `Basketball` route labels are absent from both outputs.
+
+**Disposition:** this narrows the two old predicates without resolving them. Their generic phone section and source provenance are present, and the July 2 seven-day hiding boundary behaves as expected. The exact old marker/route-label conjuncts are not present in the current datebook output; no evidence here establishes that the current source record is missing or that those labels should be restored. Keep both assertions in the partially replaced group and retain the original source classifications. No application code, research data, historical assertions or expected values were changed.
+
+Probe implementation: `review/diagnostics/open_predicate_probe_batch13.cjs`. The script temporarily injects observations into the in-memory copy of `tests/smoke.cjs`, reports only booleans, and leaves the checked-in application and historical test source unchanged. The unchanged historical-strict baseline remained 1,028/1,189 with 161 failures during this run.

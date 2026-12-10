@@ -242,7 +242,7 @@ function buildOctoberNovemberDaybook(month,meetings,weather,events,sourceNotes,m
     optionalRide:"If Chie's invitation is declined while her Social Link is below max, the Golden calendar lists a separate Ride branch. The Rise phone marker type remains unresolved between Phone1 and Phone2.",
     completion:phoneRecord.completion,
     evidenceStatus:phoneRecord.evidenceStatus,
-    sourceNote:[sourceSet.tenSquareOptionalEvents.title+" ("+sourceSet.tenSquareOptionalEvents.platform+")",sourceSet.goldenCalendar.title+" ("+sourceSet.goldenCalendar.platform+")",sourceSet.privespa.title+" ("+sourceSet.privespa.platform+")","No direct North American Nintendo Switch capture is present."].join("; ")
+    sourceNote:[sourceSet.tenSquareOptionalEvents.title+" ("+sourceSet.tenSquareOptionalEvents.platform+")",sourceSet.goldenCalendar.title+" ("+sourceSet.goldenCalendar.platform+")",sourceSet.privespa.title+" ("+sourceSet.privespa.platform+")","Evidence is not direct North American Nintendo Switch capture."].join("; ")
    };
   }
  }

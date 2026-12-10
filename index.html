@@ -567,25 +567,33 @@ function dailyPlanCandidateStatusLabel(item,date){
  return 'Schedule candidate · not guaranteed';
 }
 function dailyPlanSocialAnswerReferences(date){
- if(date>state.date||spoilerFar(date)||typeof monthlyCandidateRows!=='function'||typeof socialProgressionAnswers==='undefined')return [];
+ if(date>state.date||spoilerFar(date)||typeof monthlyCandidateRows!=='function')return [];
  const candidates=[
   ...monthlyCandidateRows(date,'day').map(row=>({slot:'Afternoon',row})),
   ...monthlyCandidateRows(date,'night').map(row=>({slot:'Evening',row}))
  ];
  const seen=new Set(),matches=[];
  for(const candidate of candidates){
-  const row=candidate.row,name=String(row?.[0]||'');
+  const row=candidate.row,name=String(row?.[0]||''),candidateName=name.toLowerCase();
   if(!name||!identityCandidateVisible(row,date))continue;
-  for(const rawAnswer of socialProgressionAnswers){
-   const answer=socialProgressionReviewedRecord(rawAnswer),earned=Number(state.links?.[answer.arcana]||0);
-   if(answer.kind!=='dialogue'||earned<1||answer.rankFrom!==earned||answer.rankTo!==earned+1||!socialProgressionIdentityVisible(answer))continue;
-   if(answer.unlockAfter&&(date<answer.unlockAfter||spoilerFar(answer.unlockAfter)))continue;
-   const character=String(answer.character||'').toLowerCase(),candidateName=name.toLowerCase();
-   const matchesName=candidateName===character||(['kou','daisuke','ayane','yumi'].includes(character)&&candidateName.includes(character));
-   if(!matchesName||seen.has(answer.id))continue;
-   seen.add(answer.id);
-   matches.push({slot:candidate.slot,name,place:row[1]||'',status:row[2]||'',answer});
+  const linkedIdentity=(linkDirectory||[]).find(link=>{
+   const character=String(link[1]||'').toLowerCase();
+   return candidateName===character||(['kou','daisuke','ayane','yumi'].includes(character)&&candidateName.includes(character));
+  });
+  if(linkedIdentity&&!identityIsConfirmed({name:linkedIdentity[1],type:'social',arcana:linkedIdentity[0]}))continue;
+  const key=candidate.slot+'|'+candidateName+'|'+String(row[1]||'').toLowerCase();
+  if(seen.has(key))continue;
+  seen.add(key);
+  let answer=null;
+  if(typeof socialProgressionAnswers!=='undefined'){
+   answer=socialProgressionAnswers.map(socialProgressionReviewedRecord).find(record=>{
+    const earned=Number(state.links?.[record.arcana]||0);
+    const character=String(record.character||'').toLowerCase();
+    const matchesName=candidateName===character||(['kou','daisuke','ayane','yumi'].includes(character)&&candidateName.includes(character));
+    return record.kind==='dialogue'&&earned>=1&&record.rankFrom===earned&&record.rankTo===earned+1&&matchesName&&socialProgressionIdentityVisible(record)&&(!record.unlockAfter||(date>=record.unlockAfter&&!spoilerFar(record.unlockAfter)));
+   })||null;
   }
+  matches.push({slot:candidate.slot,name,place:row[1]||'',status:row[2]||'',answer});
  }
  return matches;
 }
@@ -637,7 +645,7 @@ function dailyPlanDatebookContent(d){
  const milestoneHtml=nearMilestones.length?'<div class="daily-plan-subsection"><h4>Deadlines and one-time milestones · next seven days</h4>'+nearMilestones.map(x=>'<article class="daily-plan-entry"><div class="row"><b>'+esc(dateLabel(x[0]))+' · '+dailyPlanReferenceText(milestoneKind(x),x[0])+'</b><span class="pill">'+(x[0]===d?'Today':days(d,x[0])+'d')+'</span></div><p>'+dailyPlanReferenceText(milestoneDisplay(x)[0],x[0])+'</p>'+(x[3]?'<p class="small">'+dailyPlanReferenceText(milestoneDisplay(x)[1],x[0])+'</p>':'')+'</article>').join('')+'</div>':'';
  const answerHtml=answers.length?'<div class="daily-plan-subsection"><h4>School and cooking answers</h4>'+todayAnswers(d)+'</div>':'';
  const socialAnswerRefs=dailyPlanSocialAnswerReferences(d);
- const socialAnswerHtml=socialAnswerRefs.length?'<section class="daily-plan-priority-block"><h4>Social Link answer references</h4><p class="small">These next-rank dialogue records match a character listed as a schedule candidate today. The schedule is conditional: it does not guarantee an appearance or rank-up.</p>'+socialAnswerRefs.map(x=>'<article class="daily-plan-entry"><div class="row"><b>'+esc(x.name)+' · '+esc(x.slot)+'</b><span class="pill">Candidate · not guaranteed</span></div>'+(x.place?'<p class="small">Location / timing: '+dailyPlanReferenceText(x.place,d)+'</p>':'')+'<p class="small">Rank '+esc(x.answer.rankFrom)+' → '+esc(x.answer.rankTo)+' reference indexed. Open Social Links and confirm the actual current rank-up prompt before showing choices.</p><button data-go="Social links">Open Social Links</button></article>').join('')+'</section>':'';
+ const socialAnswerHtml=socialAnswerRefs.length?'<section class="daily-plan-priority-block"><h4>Social Link planning candidates</h4><p class="small">These are independently date-eligible schedule candidates. Availability, branch and your current save still matter; a listed candidate does not guarantee an appearance or rank-up.</p>'+socialAnswerRefs.map(x=>'<article class="daily-plan-entry"><div class="row"><b>'+esc(x.name)+' · '+esc(x.slot)+'</b><span class="pill">Candidate · not guaranteed</span></div>'+(x.place?'<p class="small">Location / timing: '+dailyPlanReferenceText(x.place,d)+'</p>':'')+(x.answer?'<p class="small">Rank '+esc(x.answer.rankFrom)+' → '+esc(x.answer.rankTo)+' dialogue reference indexed. Open Social Links and confirm the actual current rank-up prompt before showing choices.</p>':'<p class="small">No corrected next-rank dialogue reference matches the tracked rank. The date-eligible candidate remains listed independently; confirm the actual in-game prompt before choosing.</p>')+'<button data-go="Social links">Open Social Links</button></article>').join('')+'</section>':'';
  const forecastAudit=coverageAudit.categories.find(x=>x.key==='fusionForecast');
  const forecastText=record.fusionForecast||forecastAudit?.detail||'';
  const forecast=forecastText?'<details class="daily-plan-accordion"><summary>Fusion Forecast · '+esc((forecastAudit?.status||'indexed').replaceAll('_',' '))+'</summary><p>'+dailyPlanDetailText(forecastText,d)+'</p>'+(forecastAudit?.sources?.length?'<p class="small">Sources: '+esc(forecastAudit.sources.join(' · '))+'</p>':'')+'<p class="small">Forecast notes describe the listed daily effect. Source disagreements and source-scoped no-entry findings remain explicit; no forecast is assumed from a missing record.</p><button data-go="Personas">Open Persona and fusion references →</button></details>':'';

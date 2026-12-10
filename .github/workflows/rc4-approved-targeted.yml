@@ -56,7 +56,9 @@ jobs:
           const newFailures = afterNames.filter(name => !beforeNames.includes(name));
           const fixedFailures = beforeNames.filter(name => !afterNames.includes(name));
           const approvedFixes = [
+          'Daily Plan shows current-day missable details without encounter confirmation',
           'December seasonal invitation metadata appears within seven days and remains hidden at eight days',
+          'July 15 phone invitation reminder is surfaced in the seven-day critical window',
           'November 1 Daily Plan answers appear at seven days and stay hidden at eight days'
           ];
           // These three pre-existing aggregate assertions now describe superseded
@@ -70,11 +72,11 @@ jobs:
           ];
           const unexpectedNewFailures = newFailures.filter(name => !approvedProjectionDrift.includes(name));
           const missingProjectionDrift = approvedProjectionDrift.filter(name => !afterNames.includes(name));
-          const historicalFailuresReconciled = unexpectedNewFailures.length === 0 && missingProjectionDrift.length === 0 && fixedFailures.length === 2 && fixedFailures.every(name => approvedFixes.includes(name));
-          // Run #59 accounting: all ten added focused assertions pass; two adjudicated
+          const historicalFailuresReconciled = unexpectedNewFailures.length === 0 && missingProjectionDrift.length === 0 && fixedFailures.length === 4 && fixedFailures.every(name => approvedFixes.includes(name));
+          // Run #63 accounting: all ten added focused assertions pass; four adjudicated
           // historical failures are fixed; three already-approved projection-drift
-          // assertions become newly failing. Net change: +9 passed, +1 failed.
-          const tenFocusedAssertions = after.total === before.total + 10 && after.passed === before.passed + 9 && after.failed.length === before.failed.length + 1;
+          // assertions become newly failing. Net change: +11 passed, -1 failed.
+          const tenFocusedAssertions = after.total === before.total + 10 && after.passed === before.passed + 11 && after.failed.length === before.failed.length - 1;
           if (!historicalFailuresReconciled || !tenFocusedAssertions) {
             console.error(JSON.stringify({before, after, newFailures, fixedFailures, unexpectedNewFailures, missingProjectionDrift, historicalFailuresReconciled, tenFocusedAssertions}, null, 2));
             process.exit(1);

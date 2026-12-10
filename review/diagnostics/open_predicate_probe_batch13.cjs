@@ -18,7 +18,7 @@ for(const id of unlockQuestIds)a.state.quest[id]='Accepted';
 a.state.reveal=a.state.reveal||{};
 a.state.reveal.confirmedIdentities=[...new Set([...(a.state.reveal.confirmedIdentities||[]),...a.spoilerIdentityCatalog().map(x=>x.name)])];
 a.setDate('2012-01-18');
-capture.inventoryAllActive=a.inv();
+a.go('Inventory');\ncapture.inventoryAllActive=output();
 a.state.quest=savedQuestStatuses;\na.state.reveal=savedReveal;\na.setDate(savedDate);
 check("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"`);
 const postVoidMarker="const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));";

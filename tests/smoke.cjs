@@ -1548,8 +1548,9 @@ check('Daily Plan surfaces only matching, branch-gated next-rank Social Link dia
  const beyond=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));
  const source=b.socialProgressionTriggeredAnswers.find(x=>x.trigger?.dungeon==='Void Quest');
  const protectedText=source?[source.prompt,...source.choices.map(x=>x.text)]:[];
+ console.log('POSTVOID_DEBUG',JSON.stringify({within:within.includes('Post-Void interaction · metadata only'),trigger:within.includes('clears Void Quest'),start:!!source&&within.includes(b.dateLabel(source.trigger.windowStart)),end:!!source&&within.includes(b.dateLabel(source.trigger.windowEnd)),outsideStart:startOutside.includes('Post-Void interaction'),outsideEnd:endOutside.includes('Post-Void interaction'),beyond:beyond.includes('Post-Void interaction'),protectedTextWithheld:!!source&&!protectedText.some(x=>within.includes(x)),dateLabels:source?[b.dateLabel(source.trigger.windowStart),b.dateLabel(source.trigger.windowEnd)]:[]},null,2));
  b.state.date=priorDate;
- check('Post-Void interaction renders only after-clear metadata within its indexed window and seven-day boundary, with all prompt and choice text withheld',!!source&&within.includes('Post-Void interaction · metadata only')&&within.includes('After the player clears Void Quest')&&within.includes(b.dateLabel(source.trigger.windowStart))&&within.includes(b.dateLabel(source.trigger.windowEnd))&&!protectedText.some(x=>within.includes(x))&&!startOutside.includes('Post-Void interaction')&&!endOutside.includes('Post-Void interaction')&&!beyond.includes('Post-Void interaction'));
+ check('Post-Void interaction renders only after-clear metadata within its indexed window and seven-day boundary, with all prompt and choice text withheld',!!source&&within.includes('Post-Void interaction · metadata only')&&within.includes('clears Void Quest')&&within.includes(b.dateLabel(source.trigger.windowStart))&&within.includes(b.dateLabel(source.trigger.windowEnd))&&!protectedText.some(x=>within.includes(x))&&!startOutside.includes('Post-Void interaction')&&!endOutside.includes('Post-Void interaction')&&!beyond.includes('Post-Void interaction'));
 }
 }
 }

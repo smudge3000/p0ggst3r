@@ -616,3 +616,49 @@ The two-cell delta is consistent with the preserved **2011-05-20/books** IU → 
 6. Preserve April/May deferred scope, both Books conflicts, platform/source lineage labels, the closed December research, metadata-only optional content and the seven-day spoiler boundary.
 
 **No implementation authorization is implied.** This is a documentation reconciliation only. Do not change application code, canonical classifications, source labels, smoke tests, expected values, save structures or workflows on the strength of this addendum. RC4 remains private HOLD.
+
+
+---
+
+## Approved October / November projection implementation — 2026-12-10
+
+The narrow projection repair was implemented on private branch `work/rc4-approved-targeted-fixes`. This section records current implementation and verification; it does not revise the independent research findings or historical expected values.
+
+### Implementation
+
+- October 23 `invitationTriggers` now applies its existing `conditional_entry` override only on that date. The five registered source IDs remain attached to the monthly evidence record. Caller, phone trigger, receipt, acceptance and Ride availability remain distinct; Rise's phone type remains unresolved.
+- November's original research-authored `dateCells` are preserved as `sourceDateCells`, with separate `sourceStatusTotals` and `sourceCategorySummaries`. The existing `dateCells` property remains the live projected interface.
+- November 2 invitation trigger remains `indexed_unverified`, with the movie-message candidate and Nov 3/4 outing-date discrepancy retained.
+- November 22 phone invitation, November 22 invitation trigger and November 23 accepted-invitation follow-up project as `save_dependent`, with separate Yosuke / Strength branches and room-entry / acceptance gates.
+- The 12 adjudicated classroom/cooking dates project as `source_cross_checked`; Nov 1 is identified as classroom plus cooking, Nov 4–26 listed dates as classroom, and Nov 28–30 as exams. `data/daily-life.js` remains the canonical answer owner.
+- Evening hangouts retain 20 `indexed_unverified` candidate dates and ten source-scoped `verified_no_entry` dates. Both `tenSquareOptionalEvents` and `tenSquareSocialActivities` are retained, with route, rank, relationship and previous-event gates.
+
+### Current projected full-grid vector
+
+The current 3,978-cell projected vector is:
+
+| Status | Current projected cells |
+|---|---:|
+| Not researched | 471 |
+| Indexed / unverified | 808 |
+| Verified no-entry | 1,840 |
+| Conditional entry | 351 |
+| Source conflict | 91 |
+| Save-dependent | 23 |
+| Source-cross-checked | 394 |
+| **Total** | **3,978** |
+
+This is a projected vector, not a reconstruction of historical batch provenance. Both Books rows remain `source_conflict`: 2011-05-20 and 2011-06-01. Their source facts and labels were not changed.
+
+### Verification
+
+- Ten added focused current-contract assertions pass.
+- Smoke comparison: original diagnostic base 1,028/1,189 (161 failures); current candidate 1,036/1,199 (163 failures). One existing December seven-day assertion is now green. Three existing aggregate-only assertions remain red because they encode the superseded October/November status distributions:
+  - `Classroom/cooking coverage retains canonical answerRows ownership and the current 48/12/165/3/78 evidence split`
+  - `October status split is explicit across all 403 cells`
+  - `Phone, invitation and optional-outing category totals reflect separate trigger, acceptance and candidate states`
+- The original smoke assertions and expected values remain unchanged. The private workflow explicitly identifies only these three aggregate deltas; it does not change saved classifications to restore the former totals.
+- Static release checks, Post-Void/open-predicate diagnostic, historical coverage-subset diagnostic and frozen-preview integrity checks pass.
+- Real-browser QA remains **not passed**. The existing browser test stops at `tests/release-browser.cjs:25`: with saved date 2011-06-10 and preview date 2011-07-02, it finds one generic `.p14-event` banner. Diagnostic text contains only the generic scheduled-event placeholder. `index.html` was not changed in this work; investigate this browser assertion separately before any release decision.
+
+No canonical gameplay data, source labels, save structures, historical test expectations, Books classifications or public production files were changed. No merge, deployment or publication occurred. RC4 remains private HOLD.

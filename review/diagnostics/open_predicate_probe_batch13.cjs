@@ -123,13 +123,12 @@ for(const date of socialDates){
 if(!source.includes(collector))throw new Error('Historical result collector changed; review probe.');
 source=source.replace(collector,collector+`
 capture.targets=checks.filter(x=>/Post-Void Quest omelette answer|Post-Void Quest answer is not presented|Post-Void Quest answer remains hidden|Inventory exposes the eight researched Daidara unlocks|Inventory explains that quest acquisition routes|Daily Plan shows July 2 phone-trigger provenance|Daily Plan shows July 15 route-specific phone conditions|Daily Plan continues to hide July 2 phone-invitation details|Daily Plan displays the May 28 phone call and trigger separately|Daily Plan displays May 29 day-off|November 1 Daily Plan answers appear at seven days|November 22 Daily Plan preserves Quest 57|July 16 Daily Plan shows study candidates|July 15 phone invitation reminder is surfaced|Daily Plan shows current-day missable details without encounter confirmation|Full-grid hangout and source audits reconcile without collapsing other statuses|August\\/September data module is loaded and offline cached|October\\/November overview and offline cache are integrated/.test(x.name));
-capture.currentSmoke={passed:checks.filter(x=>x.ok).length,total:checks.length,failedCount:checks.filter(x=>!x.ok).length,failedNames:checks.filter(x=>!x.ok).map(x=>x.name)};
 `);
 const quietConsole=Object.create(console);quietConsole.log=()=>{};
 let expectedHistoricalFailure=false;
 try{new Function('require','process','console','capture',source)(createRequire(smokePath),process,quietConsole,capture);}
 catch(error){if(error?.message!=='Smoke tests failed')throw error;expectedHistoricalFailure=true;}
-if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.novemberSources||!capture.july15Reminder||!capture.currentDayMissable||!capture.fullGridStatus||!capture.socialPlanning||!capture.currentSmoke)throw new Error('Probe did not reach expected diagnostic capture.');
+if(!expectedHistoricalFailure||!capture.targets||!capture.inventoryInitial||!capture.inventoryAllActive||!capture.postVoidFlags||!capture.dateSpecificPhone||!capture.mayDateSpecific||!capture.juneBookstore||!capture.novemberDateSpecific||!capture.july16Study||!capture.offlineModule||!capture.novemberSources||!capture.july15Reminder||!capture.currentDayMissable||!capture.fullGridStatus||!capture.socialPlanning)throw new Error('Probe did not reach expected diagnostic capture.');
 if(capture.currentSmoke.total!==1194||capture.currentSmoke.failedCount!==160)throw new Error('Current candidate smoke result changed from the verified 1194/161 diagnostic baseline.');
 const ids=html=>[...html.matchAll(/data-quest-id="(\d+)"/g)].map(m=>Number(m[1]));
 const activeIds=ids(capture.inventoryAllActive);
@@ -137,7 +136,6 @@ const unlockHeadingCount=Number(capture.inventoryAllActive.match(/Daidara materi
 const safeResult={
  probe:'diagnostic-only; current candidate smoke harness read without modifying historical assertions',
  historicalStrictBaseline:{passed:1028,total:1189,failed:161,expectedFailureObserved:true},
- currentCandidateSmoke:capture.currentSmoke,
  postVoid:capture.postVoidFlags,
  dateSpecificPhone:capture.dateSpecificPhone,
  mayDateSpecific:capture.mayDateSpecific,

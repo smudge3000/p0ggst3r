@@ -17,19 +17,25 @@ a.state.quest={...(a.state.quest||{})};
 for(const id of unlockQuestIds)a.state.quest[id]='Accepted';
 a.state.reveal=a.state.reveal||{};
 a.state.reveal.confirmedIdentities=[...new Set([...(a.state.reveal.confirmedIdentities||[]),...a.spoilerIdentityCatalog().map(x=>x.name)])];
-a.setDate('2012-01-11');
+a.setDate('2012-01-18');
 capture.inventoryAllActive=a.inv();
 a.state.quest=savedQuestStatuses;\na.state.reveal=savedReveal;\na.setDate(savedDate);
 check("Inventory exposes the eight researched Daidara unlocks without adding inventory tracking"`);
 const postVoidMarker="const postVoidAnswerPlan=b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01'));";
 if(!source.includes(postVoidMarker))throw new Error('Post-Void assertion marker changed; review probe.');
 source=source.replace(postVoidMarker,postVoidMarker+`
+const rawPostVoid=b.dailyPlanDatebookContent('2011-08-01');
 capture.postVoidFlags={
- conditionalTrigger:b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01')).includes('Only after Void Quest clear'),
- nonFixedDate:b.spoilerSafeHtml(b.dailyPlanDatebookContent('2011-08-01')).includes('not tied to a fixed calendar date'),
- protectedAnswerPresent:postVoidAnswerPlan.includes('Asian American, soy flavored'),
- answerPointTwoPresent:postVoidAnswerPlan.includes('+2'),
- answerPointThreePresent:postVoidAnswerPlan.includes('+3')
+ rawConditionalTrigger:rawPostVoid.includes('Only after Void Quest clear'),
+ rawNonFixedDate:rawPostVoid.includes('not tied to a fixed calendar date'),
+ rawProtectedAnswerPresent:rawPostVoid.includes('Asian American, soy flavored'),
+ rawAnswerPointTwoPresent:rawPostVoid.includes('+2'),
+ rawAnswerPointThreePresent:rawPostVoid.includes('+3'),
+ safeConditionalTrigger:b.spoilerSafeHtml(rawPostVoid).includes('Only after Void Quest clear'),
+ safeNonFixedDate:b.spoilerSafeHtml(rawPostVoid).includes('not tied to a fixed calendar date'),
+ safeProtectedAnswerPresent:postVoidAnswerPlan.includes('Asian American, soy flavored'),
+ safeAnswerPointTwoPresent:postVoidAnswerPlan.includes('+2'),
+ safeAnswerPointThreePresent:postVoidAnswerPlan.includes('+3')
 };
 `);
 const collector='const failed=checks.filter(x=>!x.ok);';

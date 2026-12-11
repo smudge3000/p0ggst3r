@@ -1,3 +1,38 @@
+## Current personal-use acceptance status — 2026-12-11
+
+**Purpose:** finish the owner's private, single-user Persona 4 Golden companion. No public beta, public release, commercial distribution or redistribution is planned. Public rights-clearance and MIT-license review are therefore not project acceptance gates. Preserve source provenance and do not redistribute the private candidate; this is not a legal determination that personal use removes copyright restrictions.
+
+**Current branch:** `work/rc4-approved-targeted-fixes`  
+**Checkpoint before this documentation/test update:** `11c47beb40725a07877d709e36956c80bdfc9128`  
+**Application QA checkpoint:** `c5da30e9858a21c9dabf78c8e82e9c176a3b3796`  
+**Exact Actions run:** [#86 — 48810478423](https://github.com/smudge3000/inaba-log-private-review/actions/runs/48810478423), success on the exact application checkpoint. The ten commits from that QA checkpoint to the current branch changed only five private review documents; application code, data, tests and service worker were unchanged in that interval.
+
+### Verified private application behavior
+
+- Focused regression job passed, including static checks, the diagnostic probes and frozen-preview integrity.
+- Chromium and WebKit actual-origin browser checks passed on isolated HTTPS with synthetic data.
+- Each engine passed: 90/90 release contracts, 15/15 reconciliation, 35/35 exact reconciliation, 28/28 research-integrity checks, and Batch 6–12 suites (17/17, 17/17, 29/29, 40/40, 30/30, 28/28, 13/13).
+- Browser checks covered 25 pages, five Persona tabs, 390px responsive layout, synthetic save upgrade/reload/rollback, import/export, malformed-save protection and spoiler safeguards. Chromium also passed HTTPS service-worker install/control and offline reload.
+- The service-worker TLS diagnosis is closed: corrected diagnostic run [#10 — 48418505834](https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834) passed all seven worker-transition checks, including exact 30/30 cache hashes, natural activation, offline behavior, synthetic-save preservation and rollback.
+
+### Calendar and save expectations
+
+- Retain the existing P4G calendar labels from **2011-04-11 through 2012-03-20 inclusive: 345 dates**.
+- The 345 labels are not 345 ordinary playable days. Preserve the five date segments (310 + 1 + 32 + 1 + 1), the 306-date research/coverage universe, and route-dependent or fixed time jumps.
+- Save key `inaba-log-v01` and its schema remain unchanged. Synthetic browser tests preserve unknown future fields and validate reload, rollback, import/export and invalid-save handling.
+- The owner has reported no current personal save. Existing-save backup is not currently applicable; do not invent a save or ask for one.
+
+### Genuine remaining work
+
+1. Add and run a direct regression assertion for the 345-date calendar envelope in both browser engines.
+2. Complete a physical iPhone Safari session once a private, authenticated route to the exact candidate is available. Current desktop/WebKit/390px checks do not count as physical iPhone testing. Do not create a public staging URL or use Netlify.
+3. Keep the historical smoke result visible: the differential run compared 1,028/1,189 baseline with 1,039/1,199 candidate; 160 historical assertions remain red. Four approved historical failures were fixed, ten focused assertions were added and passed, and no unexpected new historical failures appeared. The old suite remains intentionally unchanged; it is not green.
+4. Continue only with actionable gameplay/usability defects and specific unverified current behavior. Do not restart public-rights investigations or broad closed-month research.
+
+No production merge, public PR, deployment or publication is part of completion. Private app completion and private-device usability are the acceptance goals.
+
+---
+
 ## RC4 Batch 5 — private QA staging checkpoint
 
 **HOLD — private testing candidate only.** Shared Social Link rank-gate review and partial-source corrections, generic unconfirmed milestone labels, exact next-rank planner references, and browser-runner research count fixed. Cache `inaba-web-v090-rc4-release-6`; storage key unchanged. Current synthetic Chromium checks: 168/168, static and frozen preview PASS. Strict historical suite: 1064/1189, identical 125 failures; do not bypass. Actual-origin navigation blocked in this environment; WebKit and HTTPS offline not run. No rights clearance or remote HEAD verification. Full research memo and source-review evidence are kept in the private handoff, not a public upload.

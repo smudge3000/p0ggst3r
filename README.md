@@ -1,3 +1,25 @@
+# Current project directive — personal-use Inaba Log (2026-12-11)
+
+**This directive supersedes older public-preview, redistribution-clearance and release-readiness instructions elsewhere in this historical working file.**
+
+Inaba Log is the owner's private Persona 4 Golden companion. It is for one person's use. It is not a public product, commercial release, public beta or redistribution project.
+
+- Do not make publisher permissions, third-party redistribution clearance, MIT compatibility, public-payload review or public release readiness prerequisites for completing the private application.
+- Do not create a public repo, public PR, public staging URL, merge to production, deploy, publish or change either main branch unless the owner explicitly changes this instruction.
+- Continue preserving source citations, provenance, platform labels, source disagreements, factual/expressive distinctions and uncertainty. Personal use does not erase copyright restrictions and is not a claim of legal clearance; do not redistribute the private candidate.
+- Retain the P4G calendar envelope in the private application: 2011-04-11 through 2012-03-20 inclusive (345 calendar labels). Preserve the distinction between calendar labels, the 306-date research/coverage universe, route-dependent skips and dates with no ordinary free-time activity. Do not replace it with a generic planner merely because an earlier public-preview review held the date range for redistribution.
+- Prioritize working gameplay tools, mobile usability, data integrity, save compatibility and honest QA. Daily Plan remains the primary decision surface; keep the dark-only iPhone Safari design and the seven-day spoiler boundary.
+- Save key remains `inaba-log-v01`. Use synthetic saves for QA. The owner has reported no current personal save, so there is no existing-save backup gate at this time. Never request or create a personal save.
+- Preserve the original historical test suite and expected values. Report inherited failures honestly; use focused replacement tests to verify current behavior rather than deleting or weakening old assertions.
+- Physical iPhone Safari remains a real validation goal. Do not substitute desktop/mobile emulation or a public staging URL. Find a genuinely private device-access route before claiming device QA.
+- GitHub Pages is the only previously authorized hosting platform; never use Netlify. No hosting/deployment action is authorized by this directive.
+
+**Current private working location:** `smudge3000/inaba-log-private-review`, branch `work/rc4-approved-targeted-fixes`. Work only on that branch. Keep private `main` and production `smudge3000/p0gger0n1` read-only. PR #87 remains untouched.
+
+Historical rights-clearance reports remain archived as records of a hypothetical public-distribution review. They are not current engineering blockers for this personal project.
+
+---
+
 ## v0.9.0-rc4 — Batch 4 private research checkpoint (2026-12-09)
 
 **HOLD — private testing only.** Targeted Golden-specific item and quest research reconciliation; see `BATCH4_GOLDEN_RESEARCH_PRIVATE.md`. 160/160 synthetic-storage Chromium checks; 1064/1189 strict historical assertions remain unchanged. Actual-origin browser, public-source scope and required CI gates remain open. All research archives and frozen previews preserved; no save-key changes.

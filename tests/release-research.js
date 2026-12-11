@@ -2,6 +2,9 @@
 () => {
  const results=[],check=(label,ok)=>results.push({group:'research-integrity',label,ok:!!ok});
  const summary=calendarCoverageAuditSummary(),dates=coverageDates(),ingredients=Object.values(personaFusionIngredientIndex),profiles=ingredients.map(p=>p13Profile(p.name)),rows=Object.fromEntries(coverageAudit().map(x=>[x.name,x]));
+ const envelope=calendarDateUniverse.calendarRange,segments=calendarDateUniverse.dateSegments;
+ check('Personal P4G calendar retains the complete 345-label envelope and all five story/time-skip segments',envelope.startDate==='2011-04-11'&&envelope.endDate==='2012-03-20'&&envelope.inclusiveCalendarDays===345&&segments.reduce((n,x)=>n+x.inclusiveCalendarDays,0)===345&&segments.map(x=>x.inclusiveCalendarDays).join(',')==='310,1,32,1,1');
+
  check('Coverage uses the same 306 dates as the formal calendar audit',dates.length===306&&JSON.stringify(dates)===JSON.stringify(calendarCoverageAllDates()));
  check('All 13 category totals reconcile with the 3978-cell research universe',summary.categoryCount===13&&Object.values(summary.byStatus).reduce((a,b)=>a+b,0)===3978&&Object.values(summary.byCategory).every(({label,...counts})=>Object.values(counts).reduce((a,b)=>a+b,0)===306));
  check('Projected full grid matches the documented October/November reconciliation and preserves both Books conflicts',JSON.stringify(summary.byStatus)===JSON.stringify({not_researched:471,indexed_unverified:808,verified_no_entry:1840,conditional_entry:351,source_conflict:91,save_dependent:23,source_cross_checked:394})&&['2011-05-20','2011-06-01'].every(d=>calendarCoverageForDate(d).categories.find(x=>x.key==='books').status==='source_conflict'));

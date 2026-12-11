@@ -98,3 +98,20 @@ Next work must define the smallest runtime needed for the approved reduced-beta 
 | Production deployment/release | Not authorized |
 
 **Decision:** continue private payload-scope engineering and rights review. Keep RC4 **PRIVATE HOLD**. Do not publish until every included item in the exact hashed payload is cleared and the required checks pass.
+
+
+## Targeted static payload inspection — 2026-12-11
+
+A read-only static scan was performed against the working-branch runtime files after recording the owner decisions. This was a triage scan, not a complete legal or expression audit.
+
+- `index.html` is 1,300,264 bytes. It contains a single large inline application script of approximately 1.23 MB, a separate inline service-worker registration snippet, and 23 local script references under `data/` and `app/`. It is not a clean, separable shell: the inline script begins with embedded application state/data and includes source/provenance fields. It cannot be copied as a whole into a reduced public payload without full expression/data review.
+- `index.html` contains 289 literal external URL occurrences, including 243 references to `persona.mtwildwood.net`, 45 to `megatenwiki.com`, and links to Neoseeker, GameFAQs, RPG Site, Gameriv, ArcanaFuse, Steam Community, Samurai Gamers, VelvetCalc, Push Square, PC Gamer and SlashGear. These are evidence of source dependence/citation targets, not proof of permission or proof that each cited page's expression is reproduced. They must be mapped to actual use before inclusion.
+- `lite.html` is a separate legacy entry page with outbound links to Megami Tensei Wiki, the Aqiu384 fusion tool and RPG Site. It is not an approved fallback payload.
+- The inspected data modules also contain source URLs: `data/persona-index.js` has 180 MTWildwood references; `data/daily-life.js` has references to RPG Site, GitHub, Gameriv, Astravoy, Megami Tensei Wiki and Final Weapon; `data/social-progression.js` has GameFAQs, RPG Site, ArcanaFuse, Megami Tensei Wiki, Neoseeker, Fandom, PlayStationTrophies, Persona4Revival, QuestCompendium and Last Word on Gaming references; calendar modules contain Neoseeker, GameFAQs, Megami Tensei Wiki and other source links; `data/persona-fusion.js` points to the pinned fusion tool and ArcanaFuse.
+- The four inspected `app/*.js` modules contain no literal external URLs or ES module imports in the scanned source. That does not by itself establish authorship, license compatibility, or absence of embedded third-party expression.
+- `manifest.webmanifest` and `sw.js` are local runtime files and need review as part of any exact payload. The service worker's cache list must be rebuilt for the reduced package rather than inherited blindly.
+- The 30-entry dependency inventory and every actual runtime reference still need reconciliation against the proposed minimal build. The 23 script tags in the current shell are not a substitute for that complete dependency/cache audit.
+
+### Static-scan conclusion
+
+No current populated RC4 file is approved for direct copying into a public preview. The smallest viable path is a new, deliberately minimal public-preview package built privately from verified original application code, with independently reviewed/rewritten data and replacement or exclusion of uncleared assets. The exact package must then be hashed and audited. The static scan does not clear any of the above files or source-derived records.

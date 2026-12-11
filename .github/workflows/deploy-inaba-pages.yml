@@ -1,0 +1,82 @@
+name: Deploy Inaba Log to GitHub Pages
+
+on:
+  push:
+    branches:
+      - work/rc4-approved-targeted-fixes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out approved app branch
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble app-only website
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/data site/app
+          cp index.html lite.html sw.js manifest.webmanifest icon-192.png icon-512.png .nojekyll site/
+          for file in \
+            daily-life.js late-calendar.js calendar-date-universe.js \
+            early-calendar-research.js late-calendar-research.js social-progression.js \
+            expansion.js bathhouse.js persona-index.js persona-skills.js persona-fusion.js \
+            may-calendar.js june-calendar.js july-calendar.js \
+            august-september-calendar.js october-november-calendar.js \
+            october-13-category-month-closure-audit.js \
+            november-13-category-month-closure-audit.js \
+            december-13-category-month-closure-audit.js calendar-coverage-audit.js
+          do
+            test -f "data/$file"
+            cp "data/$file" site/data/
+          done
+          for file in strategist.js coverage.js social-progression.js social-plan.js
+          do
+            test -f "app/$file"
+            cp "app/$file" site/app/
+          done
+
+          # Verify every app script reference and every service-worker precache entry exists.
+          grep -oE '(src|href)="\./(data|app)/[^"]+"' site/index.html | cut -d '"' -f 2 | while read -r asset; do
+            test -f "site/$asset"
+          done
+          grep -oE "'\./[^']+'" site/sw.js | tr -d "'" | while read -r asset; do
+            test -f "site/$asset"
+          done
+
+          # Fail closed if project notes, research, QA, tests, or workflow files enter the artifact.
+          test -f site/index.html
+          test -f site/manifest.webmanifest
+          test -f site/sw.js
+          test ! -e site/README.md
+          test ! -e site/review
+          test ! -e site/tests
+          test ! -e site/.github
+          echo "App-only website files:"
+          find site -type f -print | sort
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

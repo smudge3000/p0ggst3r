@@ -734,7 +734,7 @@ const quests=[
   ],
   [],
   "",
-  "Prerequisite disagreement: Final Weapon, AstraVoy and Megami Tensei Wiki support Quest 42; RPG Site, GameRiv, SteamSolo and Vita-labelled guides support Quest 47. Quest 42 is the current working value, not a settled fact. The stored Quest 47 field is retained as historical tracker provenance but is not enforced as a universal gate; check the in-game request board."
+  "Prerequisite disagreement: Final Weapon, AstraVoy and Megami Tensei Wiki support Quest 42; RPG Site, GameRiv, SteamSolo and Vita-labelled guides support Quest 47. Quest 42 is the current working value, not a settled fact. The tracker retains Quest 47 as a provisional working prerequisite only for legacy provenance; neither value is enforced as a universal gate. Check the in-game request board."
  ],
  [
   56,

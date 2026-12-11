@@ -125,3 +125,18 @@ If the owner has original independent notes or direct game observations supporti
 - PR #87 remains untouched.
 - April/May was not reopened; December was not reopened.
 - November fusion source-owner/classification mismatch remains unresolved and unchanged.
+
+
+## Targeted date-spine rights investigation update — 2026-12-11
+
+The narrow investigation is recorded in full in [RC4_FIRST_DATASET_PROVENANCE_MANIFEST_2026-12-11.md](RC4_FIRST_DATASET_PROVENANCE_MANIFEST_2026-12-11.md), section 9.
+
+**Decision: the 345-date calendar spine remains HELD.** The inspected Megami Tensei Wiki calendar revision (oldid=424605) is explicitly Japanese-guidebook-derived and warns about discrepancies/conditional availability. Its broad chronology and the existing English guide references corroborate the endpoints as secondary evidence, but do not provide an independent primary basis for the exact North American Switch calendar envelope. The other guide publishers' redistribution permissions remain undocumented; no permission request or grant was obtained.
+
+The legal/provenance distinction is now explicit: Gregorian weekdays are mechanically derivable; ISO date labels are factual; the game-specific choice of endpoints/range is a factual selection currently traceable to a multi-source compilation; compilation selection/arrangement may be protected depending on applicable law and originality; guidebook annotations, expressive descriptions, schedule layout and availability matrices remain excluded. CC BY-NC-SA 4.0 is not MIT and is not a blanket permission for material the wiki contributors may not own. Creative Commons guidance distinguishes facts from protected compilation/database structure and describes attribution, noncommercial, share-alike and applicable database-right conditions. Canadian research-data guidance similarly distinguishes raw facts from potentially protected compilations. This is a practical clearance assessment, not legal advice or a jurisdiction-specific legal determination.
+
+**Record disposition:** zero of 345 date records cleared; zero records partially cleared for shipment. Weekday mechanics are independently generable but do not create a useful Inaba Log date spine without a cleared game-specific envelope. No data file or runtime was implemented.
+
+A generic user-selected-date planner remains a separate possible alternative only: no preloaded P4G date range, dates, events or game-specific labels. It must not be presented as an Inaba Log calendar. No implementation is authorized by this documentation update.
+
+No gameplay research was reopened, no personal save was used, and no source disagreement or historical assertion was altered. RC4 remains PRIVATE HOLD. Production and private main remain outside the working branch; no PR, merge, deployment or publication occurred.

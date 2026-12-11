@@ -1111,3 +1111,120 @@ The reviewed renderer removes the disputed entrance gate for Justice 2→3, Just
 - Private staging only. No public repository changes, merge, deployment, publication or release authorization.
 
 **Research decision:** broad historical reconciliation is complete enough to stop. Remaining work is a short, named accuracy/presentation queue, not another full research pass: (1) reconcile Q55's disputed prerequisite behavior; (2) surface the Q56/Q58/Q38/Q68 caveats at the Quest access point; (3) soften the November 16 “Final safe day” wording; and (4) reconcile the 15 positive fusion forecast source_cross_checked labels with the active source policy. RC4 remains **private HOLD**.
+
+
+## Research-lead targeted completion — 2026-12-11
+
+This is a bounded reconciliation of the existing register and the 39-row historical cross-reference. It is not a new broad research pass. The existing row-by-row 1–39 table remains the audit index; the dispositions below supersede earlier “still open” wording where the RC4 contract has since been implemented or the old expectation is now explicitly superseded.
+
+### 1. Final disposition of the 39 historical assertions
+
+The categories below are primary dispositions; a row can also carry a separate source/platform limitation.
+
+**Current-contract verification or replacement**
+- **1** — November 1 answer visibility is implemented with the separate datebook answer renderer; the seven-day boundary is retained and the eight-day boundary remains withheld.
+- **5** — June 1 has a separate bookstore-stock conflict block. It does not merge the Dojima dungeon-clear interaction with book stock.
+- **6, 7, 12, 26, 27, 30, 33, 36** — Current full-grid and named-subset arithmetic is measured. The historical expected vectors that differ remain unchanged; the December-labelled predicate is a global vector, not a reason to reopen December.
+- **9, 10, 19, 21, 22, 29** — Current RC4 app/cache identity and offline integration replace the obsolete RC3 labels and cache expectations.
+- **20** — Current-day missable details are not gated on encounter confirmation.
+- **34** — The July 15 neutral bedroom-trigger reminder is surfaced within the seven-day boundary.
+- **37** — December seasonal invitation metadata has the tested seven-day/eight-day boundary. December research remains closed.
+- **38** — Eight Daidara unlocks are state/date-gated and were verified with synthetic accepted-request state; no inventory ownership inference was added.
+
+**Superseded historical expectations**
+- **8, 16, 17** — Exact optional evening candidate names are not a current requirement. Keep optional activities metadata-only.
+- **18** — The old expectation to show the Post-Void prompt/answer is superseded. The current neutral interaction is sufficient for the RC4 metadata-only contract; see §6.
+- **24** — June 1 is a source conflict, not a cross-checked first-stock date. June 11 Golden Forever Macho remains distinct from the original Persona 4 June 1 listing.
+- **28, 29** — RC3 labels/version are historical, not current RC4 acceptance targets.
+- **31** — Exact optional homework answers remain withheld by policy.
+- **36** — The old “December central coverage” label is inaccurate; its predicate checks the full 3,978-cell vector. December remains closed.
+
+**Presentation or combined-coverage predicates that are only partially evidenced**
+- **2** — November 22 invitation metadata is researched and the Quest 57 reward caveat is now available in the Quest access evidence panel. Keep phone-call branches, room-entry trigger, day-invites and optional outings separate. The original combined historical UI assertion is not a historical-test pass.
+- **3, 4** — May 28 caller/trigger and May 29 day-off / separate outing / missable records remain distinct. The exact multi-category Daily Plan conjunction is not independently asserted by the old replacement tests.
+- **11** — June Books classifications are source-corrected; the precise Quest 20 reward linkage remains less directly tested than its giver/dependency.
+- **13, 23** — Full-grid totals and selected phone/invitation/study/hangout contracts are covered; the old all-rows/all-domains conjunction is not promoted to a pass from representative tests.
+- **14, 15** — July 2 and July 15 trigger metadata remain source-qualified; the date/marker and route/rank disagreements are preserved rather than converted into guaranteed appointments.
+- **25** — July 16 future-study candidate names remain hidden. The source/platform disagreement remains recorded in metadata.
+- **35, 39** — Branch/current-rank Social Link disclosure and the already-planned/base-CP/multiplier/no-equipped-Persona conjunction have partial replacement coverage; no unsupported equipment inference or disputed entrance gate is added.
+
+**Genuine evidence limitations / bounded uncertainty**
+- **14** — July 2 previous-day phone trigger versus July 3 Golden Calendar Phone1 marker remains a source-alignment conflict.
+- **15** — July 15 exact Strength-rank threshold remains route/source-disputed. The UI only says to check the bedroom trigger; no universal threshold is enforced.
+- **18** — The metadata contract is satisfied, but target-platform capture is unavailable.
+- **25** — July 16 candidate roster remains route/platform-specific and non-exhaustive; future names remain protected.
+- **32** — No immutable historical per-cell/per-batch provenance exists for all 3,978 cells. Do not manufacture it from totals.
+- **33** — The 192-date / 2,496-cell subset is measured in the current diagnostic, but no immutable historical per-cell snapshot exists for that earlier state.
+
+The remaining May 28/29, June 11/12, July 2/3, July 15/16 and November 22 differences are already documented, bounded source disagreements—not invitations to restart those research sweeps. The current implementation keeps the stages separate and optional activity detail metadata-only.
+
+### 2. Three aggregate projection-drift assertions — exact current accounting
+
+Historical test predicates and expected values are unchanged.
+
+| Aggregate | Historical expected classification | Current classification | Exact affected records and source owner |
+|---|---|---|---|
+| Classroom / cooking | not_researched **30**, indexed_unverified **12**, verified_no_entry **182**, conditional_entry **3**, source_cross_checked **79** | **30 / 0 / 182 / 3 / 91** | Twelve rows moved from indexed_unverified to source_cross_checked: **Nov 1, 4, 7, 11, 17, 22, 24, 25, 26, 28, 29, 30**. Canonical answer rows are owned by data/daily-life.js; the November reconciliation is data/november-13-category-month-closure-audit.js. Registered English answer/lunch references: RPG Site, GameRiv and TenSquare3 lunch (XBSX-labelled shared Golden reference). These are now source-cross-checked records, not missing answer payloads. No direct North American Switch capture is claimed. |
+| October 403-cell status split | **0 / 243 / 79 / 13 / 32 / 36 / 0** in status order not_researched / indexed / verified-no-entry / source-conflict / source-cross-checked / conditional / save-dependent | **0 / 242 / 79 / 13 / 32 / 37 / 0** | **2011-10-23 · invitationTriggers** changed indexed_unverified → conditional_entry. Owner: octoberClosureOverrides.invitationTriggers["2011-10-23"] in data/october-13-category-month-closure-audit.js. Registered sources: Golden Calendar, TenSquare3 Optional Events, Neoseeker October, Zoel and Privespa October. The row is a conditional invitation marker only; it does not establish receipt, acceptance, caller identity or guaranteed activity availability. |
+| Phone / invitation / optional-outing category totals | Historical predicate: phoneInvitations indexed **55**, cross-checked **2**; invitationTriggers indexed **60**; optionalOutings indexed **83**, conditional **35** | phoneInvitations: indexed **54**, cross-checked **2**, save-dependent **1**. invitationTriggers: indexed **57**, conditional **7**, source-conflict **12**, save-dependent **3**, cross-checked **6**. optionalOutings: indexed **83**, conditional **35**, source-conflict **5**, save-dependent **2**, cross-checked **1**. | **Nov 22 · phoneInvitations** is save-dependent: TenSquare3 Optional Events records separate Strength and Yosuke phone branches; receipt, room-entry trigger and acceptance remain separate. **Nov 22 and Nov 23 · invitationTriggers** are save-dependent: Golden Calendar, TenSquare3 and Neoseeker preserve trigger/follow-up stages, not accepted completion. **Oct 23 · invitationTriggers** is conditional_entry as above. **Nov 2 · invitationTriggers** is normalized save_dependent → indexed_unverified: a message/invitation candidate is indexed, but exact trigger type and receipt are not independently established. Optional-outing totals themselves still match the historical predicate. |
+
+The third historical assertion stores aggregate counts, not an immutable per-cell prior snapshot. Current records and net category counts are exact; a full historical before-state for every phone/trigger date cannot be reconstructed. No per-cell provenance was invented.
+
+### 3. November discrepancy set — all 45 remain in the current central projection
+
+The previous 45 differences are confirmed. Their source/projection comparison is:
+
+| Category | Exact dates | Source status → current central projection | Disposition |
+|---|---|---|---|
+| Fusion forecasts (30) | Nov 1–30 | indexed_unverified → 15 source_cross_checked / 15 verified_no_entry | Consequential source-owner/classification mismatch; details below. |
+| Optional outings (5) | Nov 22, 23, 24, 25, 27 | save_dependent → indexed_unverified | Candidate-only; no accepted save state inferred. Keep each stage separate and metadata-only. |
+| Walkthrough references (5) | Nov 1, 3, 7, 12, 17 | source_conflict → indexed_unverified | These are monthly walkthrough headings, not date-specific contradictory event claims. Candidate rosters remain route-specific and non-exhaustive. |
+| Missables (3) | Nov 1, 16, 20 | Nov 1 source_conflict; Nov 16/20 conditional_entry → indexed_unverified | Daily Plan still renders the actual date-specific reminders under “Critical reminders · check against your save.” November 16 wording is now a conservative target; November 20 is explicitly guide-reported with target-platform caveat. |
+| Books (1) | Nov 1 | source_cross_checked → indexed_unverified | Appropriate conservative projection: the dated acquisition index is not proof of ownership, purchase or reading. Sources remain TenSquare3 Books and Neoseeker November. |
+| Job shifts (1) | Nov 15 | conditional_entry → save_dependent | Selected-route example only; no job title/slot is established. Weekday, weather, stats, job acceptance and free-time state still govern availability. |
+
+**Fusion forecast owner mismatch:** the 15 positive dates are Nov 2, 3, 4, 7, 8, 9, 11, 12, 13, 15, 18, 19, 24, 26 and 29. The 15 source-scoped no-entry dates are Nov 1, 5, 6, 10, 14, 16, 17, 20, 21, 22, 23, 25, 27, 28 and 30.
+
+The central novemberFusionForecastAudit still carries Golden Calendar + TenSquare3 as its two source IDs and retains 15 source_cross_checked / 15 verified_no_entry classifications. The formal November closure dateCells instead classifies all 30 fusionForecast cells indexed_unverified, with TenSquare3 as the sole active English reference. The Golden Calendar is Japanese-guidebook-derived historical provenance and is excluded from the active English evidence pool in this pass. TenSquare3 is XBSX-labelled shared Golden evidence, not direct Switch capture.
+
+A trial change aligning the central 30 rows to the closure ledger's single-source indexed_unverified state created an unexpected failure in the frozen smoke assertion “November fusion forecast audit classifies all 30 dates with the documented source totals” (which requires 15 source_cross_checked and 15 verified_no_entry). That change was reverted. **No historical test or expected value was edited.** Therefore the 30-row mismatch remains explicitly unresolved rather than being hidden or forced green. It is a source-owner/classification inconsistency, not a request for a new fusion research sweep.
+
+The other 15 differences retain their dispositions above. The optional-outing records do not prove acceptance; walkthrough headings are not event conflicts; the Books entry does not prove acquisition/reading; the job-shift row is save/route-dependent. The discrepancy set is not 45 missing game facts.
+
+### 4. Targeted player-facing accuracy corrections
+
+- **Q55:** the stored Q47 field is retained as legacy tracker provenance, but the Quest Journal no longer blocks the request solely on Q47. The access summary says Q42 is the current working value, Q47 is also reported, and neither is enforced as a universal gate. The in-game request board remains the confirmation point. Q64 still retains its separate Q55 prerequisite.
+- **Q56 / Q58:** existing Q1-vs-Q2 and Q19-vs-Q33 disagreements are now surfaced in the Quest access evidence panel. Q2 and Q33 remain the stronger working values; alternatives and Vita/platform labels remain visible.
+- **Q57:** the Quest access evidence panel surfaces Assault Signal ×3 versus Fire Signal ×3 with the existing source attribution. The tracker reward remains Assault Signal ×3; the names are not treated as equivalent.
+- **Q38 / Q68:** existing July 24/25 and January 18/19 date disagreements are now surfaced in the Quest access evidence panel, and those rows are labelled as working dates with source disagreement rather than settled first-availability dates.
+- **Q25 / Q32:** their existing June 5/7 and June 14/19 working-date caveats remain visible in the same evidence panel.
+- **November 16:** “Final safe day” wording is removed. The datebook now calls November 16 a conservative completion target for Q30, Q35, Q36, Q43 and Q52 when following guides that say before November 17. The later Golden-source availability claim through November 23 remains. This is not a universal hard expiry; Q53 is not added to the documented cutoff list.
+- **November 20:** the Heaven rescue cutoff is labelled guide-reported, asks the player to confirm the active dungeon/in-game status, and retains the no-direct-North-American-Switch-verification caveat.
+- **Q5:** remains disputed; only a hard deadline can trigger expiry. Q30, Q35, Q36, Q43 and Q52 remain recommended, not hard. November 1 Jester Rank-6 remains a checkpoint, not a confirmed hard expiry.
+- **Other quest mechanics:** Q31's Iai Katana/Cleaning Mop route remains separate from the Okina + Hospital Janitor gate for the Cleaning Uniform. Q21/Q22 feeding counts, Q34 five-vs-ten Thick Hides and Q38 seedling yield/timing remain qualified planning notes, not guaranteed quantities/timers.
+- **Missables completeness:** the existing register does not establish an exhaustive permanent-missables list. No claim of exhaustive coverage or guaranteed recoverability is made.
+- **Social Link progression:** the reviewed UI continues to avoid enforcing the disputed Justice 2→3, Justice 4→5 and Hierophant 5→6 entrance gates. Hierophant 4→5 Expression 4 remains source-backed. Base CP and the 1.51× / 1.5× multiplier disagreement remain separate; no equipped-Persona inference is made.
+
+### 5. Invitation, outing, Books and study-stage preservation
+
+- **May 28/29:** phone caller/trigger, acceptance, day-off invitation, Golden Calendar special outing and the separate Kanji-rescue-gated outing remain distinct records. No universal route/rank gate is inferred.
+- **June 11/12:** Yukiko's phone invitation and the separate June 12 outing remain distinct; the trigger-date disagreement remains. June 11 Golden Forever Macho is not merged with the original Persona 4 June 1 listing. The June Croco Fur June 11 XBSX versus June 19 Vita stock/prerequisite conflict also remains source-labelled.
+- **July 2/3:** phone trigger, Golden Calendar Phone1 marker and the later daytime outing remain separate. No marker date is silently promoted to the call date.
+- **July 15:** the neutral bedroom-trigger reminder remains separate from the later study activity. The disputed Strength threshold is not enforced.
+- **July 16:** future study candidate names remain hidden; source/platform qualifications stay in metadata.
+- **November 22:** phone-call branches, room-entry special-invite trigger, daytime Day invites and Nanako optional visits remain separate. Invitation metadata is researched; no acceptance or completion is inferred.
+- Both Books source conflicts (May 20 / June 1 first-stock dates) remain. June 11 Forever Macho remains a distinct Golden date.
+- April/May broad research scope remains deferred. December remains closed.
+
+### 6. Post-Void metadata-only disposition
+
+The existing socialProgressionTriggeredAnswers record and index.html renderer already provide a neutral **Post-Void interaction · metadata only** block. It describes the dungeon-clear trigger and indexed window, says availability depends on actual clear state and in-game prompt, and omits prompt, answer choices and outcomes. This is sufficient for the RC4 metadata-only contract. The old positive expectation to disclose the answer text is superseded. The target-platform capture limitation remains explicit; this is not direct North American Switch verification.
+
+### 7. Preservation and current release state
+
+- No tests/smoke.cjs assertion or historical expected value was changed. The added Q55 / quest-caveat checks are additive private synthetic regression checks only.
+- The attempted November fusion status alignment was reverted because it contradicted the frozen historical smoke assertion. The central source/projection mismatch remains documented above.
+- No save schema, identity safeguard, canonical quest prerequisite field, source registry, or protected branch was changed. Q55's stored Q47 field remains intact; only its disputed enforcement and player-facing explanation were corrected.
+- Seven-day spoiler boundary remains intact. Optional phone, hangout, outing, homework and study details remain metadata-only.
+- Private staging branch only. No public repository changes, merge, deployment, publication or release authorization. GitHub Pages only; no Netlify.
+- RC4 remains **private HOLD**. The targeted research reconciliation is complete enough to stop broad research; remaining release blockers are source-rights/attribution clearance, full spoiler audit, physical iPhone Safari validation and existing-save backup confirmation.

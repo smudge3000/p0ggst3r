@@ -4,14 +4,14 @@
 
 **Current branch:** `work/rc4-approved-targeted-fixes`  
 **Checkpoint before this documentation/test update:** `11c47beb40725a07877d709e36956c80bdfc9128`  
-**Application QA checkpoint:** `c5da30e9858a21c9dabf78c8e82e9c176a3b3796`  
-**Exact Actions run:** [#86 — 48810478423](https://github.com/smudge3000/inaba-log-private-review/actions/runs/48810478423), success on the exact application checkpoint. The ten commits from that QA checkpoint to the current branch changed only five private review documents; application code, data, tests and service worker were unchanged in that interval.
+**Latest app + calendar regression QA checkpoint:** `c0be656002184ee37fb087cf46b499b6e06111c8`  
+**Exact Actions run:** [#87 — 48832871276](https://github.com/smudge3000/inaba-log-private-review/actions/runs/48832871276), success on this exact commit. The app itself remains the application checkpoint first verified at `c5da30e9858a21c9dabf78c8e82e9c176a3b3796`; this run adds and verifies the explicit 345-date calendar regression.
 
 ### Verified private application behavior
 
 - Focused regression job passed, including static checks, the diagnostic probes and frozen-preview integrity.
 - Chromium and WebKit actual-origin browser checks passed on isolated HTTPS with synthetic data.
-- Each engine passed: 90/90 release contracts, 15/15 reconciliation, 35/35 exact reconciliation, 28/28 research-integrity checks, and Batch 6–12 suites (17/17, 17/17, 29/29, 40/40, 30/30, 28/28, 13/13).
+- Each engine passed: 90/90 release contracts, 15/15 reconciliation, 35/35 exact reconciliation, 29/29 research-integrity checks (including the new 345-date envelope assertion), and Batch 6–12 suites (17/17, 17/17, 29/29, 40/40, 30/30, 28/28, 13/13).
 - Browser checks covered 25 pages, five Persona tabs, 390px responsive layout, synthetic save upgrade/reload/rollback, import/export, malformed-save protection and spoiler safeguards. Chromium also passed HTTPS service-worker install/control and offline reload.
 - The service-worker TLS diagnosis is closed: corrected diagnostic run [#10 — 48418505834](https://github.com/smudge3000/inaba-log-private-review/actions/runs/48418505834) passed all seven worker-transition checks, including exact 30/30 cache hashes, natural activation, offline behavior, synthetic-save preservation and rollback.
 
@@ -24,7 +24,7 @@
 
 ### Genuine remaining work
 
-1. Add and run a direct regression assertion for the 345-date calendar envelope in both browser engines.
+1. **DONE:** direct regression for the 345-date calendar envelope and all five date segments passed in both Chromium and WebKit on exact HEAD `c0be656002184ee37fb087cf46b499b6e06111c8` (Actions #87).
 2. Complete a physical iPhone Safari session once a private, authenticated route to the exact candidate is available. Current desktop/WebKit/390px checks do not count as physical iPhone testing. Do not create a public staging URL or use Netlify.
 3. Keep the historical smoke result visible: the differential run compared 1,028/1,189 baseline with 1,039/1,199 candidate; 160 historical assertions remain red. Four approved historical failures were fixed, ten focused assertions were added and passed, and no unexpected new historical failures appeared. The old suite remains intentionally unchanged; it is not green.
 4. Continue only with actionable gameplay/usability defects and specific unverified current behavior. Do not restart public-rights investigations or broad closed-month research.

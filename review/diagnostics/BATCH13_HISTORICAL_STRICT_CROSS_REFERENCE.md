@@ -1228,3 +1228,16 @@ The existing socialProgressionTriggeredAnswers record and index.html renderer al
 - Seven-day spoiler boundary remains intact. Optional phone, hangout, outing, homework and study details remain metadata-only.
 - Private staging branch only. No public repository changes, merge, deployment, publication or release authorization. GitHub Pages only; no Netlify.
 - RC4 remains **private HOLD**. The targeted research reconciliation is complete enough to stop broad research; remaining release blockers are source-rights/attribution clearance, full spoiler audit, physical iPhone Safari validation and existing-save backup confirmation.
+
+
+### 8. Final exact-head validation — Actions run #85
+
+Actions run **#85 (48810115700)** completed successfully on candidate HEAD **8e72cda04c2b73d9075c18498b920f4cfa238aaf**.
+
+- focused-regressions: **success** — historical reconciliation guard, RC4 static release checks, Post-Void/open-predicate probe, coverage-subset probe and frozen preview integrity all passed.
+- real-browser: **success** — Chromium and WebKit actual-origin save upgrade/reload/rollback, 25 pages, five Persona tabs, spoiler checks, 390px layout and invalid-save guard passed.
+- In each engine: release contracts **90/90**; reconciliation **15/15**; exact reconciliation **35/35**; research integrity **28/28**; Batch 6 **17/17**; Batch 7 **17/17**; Batch 8 **29/29**; Batch 9 **40/40**; Batch 10 **30/30**; Batch 11 **28/28**; Batch 12 **13/13**.
+- Actual HTTPS service-worker install/control and offline reload with saved progress passed.
+- The two added Batch 8 checks specifically verify that Q55 is not blocked by either disputed prerequisite and that the Quest Journal access panel surfaces the existing Q38/Q55–58/Q68 caveats. The Batch 8 assertion-count guard was updated from 27 to 29 to include these additive checks; no existing assertion or expected gameplay value was changed.
+
+The earlier run #84 failure was only that static assertion-count guard still expected 27 after the two additive checks. Run #85 includes the corrected guard and passed both jobs. RC4 remains private HOLD.

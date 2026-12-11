@@ -392,7 +392,7 @@ const quests=[
   [],
   [],
   "2011-11-16",
-  "Quest 35 depends on this request. RPG Site lists a cutoff before November 17 while the Golden quest page says available through November 23; November 16 is the conservative last-safe target, not a settled universal expiry. Complete the riverbank conversation and report back to the original giver."
+  "Quest 35 depends on this request. RPG Site lists a cutoff before November 17 while the Golden quest page says available through November 23; November 16 is a conservative planning target, not a settled universal expiry. Complete the riverbank conversation and report back to the original giver."
  ],
  [
   31,
@@ -734,7 +734,7 @@ const quests=[
   ],
   [],
   "",
-  "Prerequisite disagreement: the newer English Steam Community quest table and hXcHector support Quest 42; RPG Site and GameRiv support Quest 47. The tracker retains Quest 47 as a provisional working prerequisite, not a settled fact; check the in-game request if it does not appear."
+  "Prerequisite disagreement: Final Weapon, AstraVoy and Megami Tensei Wiki support Quest 42; RPG Site, GameRiv, SteamSolo and Vita-labelled guides support Quest 47. Quest 42 is the current working value, not a settled fact. The stored Quest 47 field is retained as historical tracker provenance but is not enforced as a universal gate; check the in-game request board."
  ],
  [
   56,

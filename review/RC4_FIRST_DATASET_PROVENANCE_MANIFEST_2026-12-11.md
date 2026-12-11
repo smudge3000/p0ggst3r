@@ -29,7 +29,7 @@ No activity record can presently be cleared from the reviewed source set.
 | `data/august-september-calendar.js` | `79202834618b85d19e3b609daac56ceda17879c6` | August/September date/weather/candidate data. | **Exclude.** Same. |
 | `data/october-november-calendar.js` | `d4a182546fb963551cc92fee23c7e45115b1c5b5` | October/November date/weather/candidate data and source references. | **Exclude.** Same; preserve the November fusion source-owner/classification mismatch in private research. |
 | `data/late-calendar-research.js` | `f3404af8a4765cbd7a60bb1be7c3e2ffc8b0f021` | Late-game source-scoped research, date classifications, conditional story reminders and comparisons. | **Exclude.** Private research; not runtime/public material. |
-| `SOURCES.md` | `6c514f75cadc54b51c5d8a88d0a97d4ac0c3a...` | Registered sources, platform/access caveats and claim-specific reconciliation. | **Do not ship.** Private research/registry; source links do not grant reuse rights. |
+| `SOURCES.md` | `6c514f75cadc54b51c5d8a88d0a97d4ac0c3ad80` | Registered sources, platform/access caveats and claim-specific reconciliation. | **Do not ship.** Private research/registry; source links do not grant reuse rights. |
 | `RELEASE_QA.md` | `b0810c205c2fd4d02eb585d6c56531be394aadf1` | RC4 release state and historical test dispositions. | **Do not ship.** Private QA and release history. |
 
 The source register is the authority for existing research lineage. This proposal does not add, reopen, or reinterpret a research source.

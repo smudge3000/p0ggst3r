@@ -42,6 +42,15 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Current-day plan summary must remain read-only and never leak to previews.
  await nav(p,'Today');
  const beforePlanRaw=await raw(p);
+ const completionProbe=await p.evaluate(()=>{
+  const old=state.dailyActivities,d=state.date;
+  try{
+   state.dailyActivities={[d]:{Afternoon:{'plan-task|Study':true},'Free errands':{'errand|Shop':true}}};
+   return {done:p1PlannedTaskCheck(d,'Afternoon','Study').includes('Plan completed'),changed:p1PlannedTaskCheck(d,'Afternoon','Read').includes('Mark plan done'),past:p1PlannedTaskCheck('2011-06-09','Afternoon','Study'),errands:p1ErrandProgress(d,['Shop','Fuse','Shop']).includes('1 of 2'),preview:p1ErrandProgress('2011-06-09',['Shop'])};
+  }finally{state.dailyActivities=old;}
+ });
+ assert.deepEqual(completionProbe,{done:true,changed:true,past:'',errands:true,preview:''});
+ assert.equal(await raw(p),beforePlanRaw,'completion summaries must not write save data');
  const priorityProbe=await p.evaluate(()=>{
   const oldDate=state.date,oldDaily=state.dailyActivities;
   try{

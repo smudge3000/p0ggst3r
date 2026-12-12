@@ -83,6 +83,27 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  assert.equal(await p.evaluate(()=>page),'Personas');assert.equal(await p.evaluate(()=>personaTab),'Index');assert.equal(await p.evaluate(()=>personaIndexArcana),'Magician');
  assert.equal(await raw(p),socialBefore,'rank and matching-Arcana navigation must be read-only');
  console.log('PASS '+name+': targeted rank reference and matching Arcana navigation.');
+ // Roster profile shortcut selects the exact target and clears incompatible filters.
+ const personaBefore=await raw(p);
+ await p.evaluate(()=>{personaTab='Roster';page='Personas';personaIndexArcana='Magician';personaIndexLevel='1';personaIndexCoverage='summary';render();});
+ const rosterCard=p.locator('[data-roster-index="0"]');
+ assert.ok((await rosterCard.innerText()).includes('Sarasvati'));
+ assert.ok(await rosterCard.locator('[data-field="roster.0.favorite"]').isChecked());
+ await rosterCard.locator('[data-act=openPersonaProfile]').click();
+ assert.equal(await p.evaluate(()=>personaIndexSelected),await p.evaluate(()=>p1PersonaMatch('Sarasvati').id));
+ assert.ok((await p.locator('.persona-index-detail').innerText()).includes('Sarasvati'));
+ assert.equal(await p.evaluate(()=>document.activeElement?.classList.contains('persona-index-detail')),true);
+ assert.equal(await p.evaluate(()=>personaIndexLevel),'All');
+ assert.equal(await p.evaluate(()=>personaIndexCoverage),'all');
+ await p.evaluate(()=>{personaIndexQuery='__no_persona_match__';render();});
+ assert.ok((await p.locator('.persona-index-detail').innerText()).includes('Select a visible Persona'));
+ await p.evaluate(()=>{personaTab='Roster';render();});
+ await p.locator('[data-roster-index="0"] [data-act=personaCoach]').click();
+ assert.equal(await p.evaluate(()=>coachTarget),'Sarasvati');assert.equal(await p.evaluate(()=>personaTab),'Build');
+ assert.equal(await raw(p),personaBefore,'profile and build navigation must not change the save');
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),'build view overflows mobile');
+ console.log('PASS '+name+': roster shortcuts, exact profile selection and read-only build navigation.');
+
 
 
 

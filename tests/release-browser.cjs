@@ -96,13 +96,37 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  assert.equal(await p.evaluate(()=>personaIndexLevel),'All');
  assert.equal(await p.evaluate(()=>personaIndexCoverage),'all');
  await p.evaluate(()=>{personaIndexQuery='__no_persona_match__';render();});
- assert.ok((await p.locator('.persona-index-detail').innerText()).includes('Select a visible Persona'));
+ assert.ok((await p.locator('.persona-index-detail').innerText()).includes('Sarasvati'));assert.ok(await p.locator('.persona-filter-context').count(),'selected profile remains independent of search filters');
  await p.evaluate(()=>{personaTab='Roster';render();});
  await p.locator('[data-roster-index="0"] [data-act=personaCoach]').click();
  assert.equal(await p.evaluate(()=>coachTarget),'Sarasvati');assert.equal(await p.evaluate(()=>personaTab),'Build');
  assert.equal(await raw(p),personaBefore,'profile and build navigation must not change the save');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),'build view overflows mobile');
  console.log('PASS '+name+': roster shortcuts, exact profile selection and read-only build navigation.');
+ // Combat filters and browsing an already confirmed floor are view-only.
+ const combatBefore=await raw(p);
+ await nav(p,'Combat');
+ assert.ok(await p.locator('#enemyq').count());
+ await p.evaluate(()=>{filters.q='__no_enemy_match__';filters.weak='Fire';render();});
+ await p.locator('[data-act=p1ClearCombat]').click();
+ assert.deepEqual(await p.evaluate(()=>[filters.q,filters.weak,filters.floor]),['','all','all']);
+ assert.ok(await p.locator('.combat-match-count').count());
+ await nav(p,'Field guide');
+ await p.evaluate(()=>{rcArea=2;rcFloor=3;render();});
+ const floor=p.locator('[data-act=rcBrowseFloor][data-area="2"][data-floor="3"]');
+ assert.equal(await floor.count(),1);
+ await floor.click();
+ assert.equal(await floor.getAttribute('aria-pressed'),'true');
+ assert.equal(await p.evaluate(()=>[rcArea,rcFloor].join(':')),'2:3');
+ await p.evaluate(()=>{rcEnemyTerm='__no_enemy_match__';rcWeak='F';render();});
+ await p.locator('[data-act=rcClearFloorFilters]').click();
+ assert.deepEqual(await p.evaluate(()=>[rcEnemyTerm,rcWeak]),['','all']);
+ assert.ok(await p.locator('.rc-weak-summary').count());
+ assert.deepEqual(await p.evaluate(()=>{const d=document.createElement('div');d.innerHTML=rcWeakSummary('.w.....');const w=d.textContent;d.innerHTML=rcWeakSummary('.......');return [w,d.textContent];}),['Weak to: Fire','Weak to: No weakness recorded in this profile']);
+ assert.equal(await raw(p),combatBefore,'combat lookups and confirmed-floor browsing must not write progress');
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),'field guide overflows mobile');
+ console.log('PASS '+name+': combat filters, affinity summary and read-only confirmed-floor navigation.');
+
 
 
 

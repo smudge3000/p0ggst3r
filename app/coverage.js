@@ -39,7 +39,7 @@ function coverageAudit(){
  {group:'Completion',name:'Data quality & verification',status:'Needs audit',count:'Record counts are not accuracy checks',detail:'Verify Golden-specific data against reliable sources and in-game checks; test desktop, iPhone and offline behavior.',page:'Sources'}
  ];
 }
-function dateCoverageGaps(){
+function currentDateCoverageGaps(){
  const d=state.date,rows=[];
  if(skippedLateDate(d))return [['Calendar route','This date is outside the standard regular play period. Check the game date.','Calendar']];
  if(!scheduleDay(d))rows.push(['Exact time-slot schedule','The daily restrictions are not fully indexed'+(cal[d]?'; legacy activity notes exist.':'.'),'Calendar']);
@@ -67,11 +67,25 @@ function dateCoverageGaps(){
  rows.push(['NPC exceptions & free errands','Dated errands and routine schedules are indexed; exact rank, weather and one-off NPC exceptions remain incomplete. Check in-game access.','Locations']);
  return rows;
 }
+// Legacy detailed planner compatibility: this reports the old answer index only.
+function dateCoverageGaps(){
+ const d=state.date,rows=[];
+ if(skippedLateDate(d))return [['Calendar route','This date is outside the standard regular play period. Check the game date.','Calendar']];
+ if(!scheduleDay(d))rows.push(['Exact time-slot schedule','The daily restrictions are not fully indexed'+(cal[d]?'; legacy activity notes exist.':'.'),'Calendar']);
+ if(weatherFor(d).some(w=>!w||/not indexed|unknown/i.test(w)))rows.push(['Weather','One or both weather slots are missing.','Calendar']);
+ if(!cal[d]&&!scheduleDay(d)?.[4])rows.push(['Daily events & opportunities','No specific event note is indexed; that does not prove there is nothing to do.','Calendar']);
+ const missing=linkDirectory.filter(l=>d>=l[2]&&['Day','Night','Special','Variable night'].includes(l[3])&&Number(state.links?.[l[0]]||0)>0&&Number(state.links?.[l[0]]||0)<10&&!(l[0]==='Jester'&&Number(state.links[l[0]])>=6)&&!rankChoices[l[0]]?.[Number(state.links[l[0]])+1]);
+ if(missing.length)rows.push(['Next-rank dialogue missing',missing.map(l=>l[0]).join(', ')+' — no choice sequence in the legacy answer index; see the current Social Links reference.','Social links']);
+ if(!strategistActive())rows.push(['Encounter level guidance','Legacy strategist has no date-specific readiness range; see current Today or boss notes.','Bosses']);
+ rows.push(['NPC exceptions & free errands','May–November daily candidates are indexed, but exact NPC exceptions, weather/rank outcomes, shopping stock and free activities still need verification.','Locations']);
+ return rows;
+}
+
 function coverageRow(title,desc,pageName){
  return '<div class="coverage-audit-row"><div><b>'+esc(title)+'</b><p class="small">'+esc(desc)+'</p></div><button data-go="'+esc(pageName)+'">Open →</button></div>';
 }
 function dailyGapCard(){
- const gaps=dateCoverageGaps();
+ const gaps=currentDateCoverageGaps();
  const unrecorded=state.roster.filter(p=>!trackedSkills(p).length).length;
  const ready=quests.filter(q=>questVisible(q)&&!questExpired(q)&&questStatus(q[0])==='Collected').length;
  const accepted=quests.filter(q=>questVisible(q)&&!questExpired(q)&&questStatus(q[0])==='Accepted').length;

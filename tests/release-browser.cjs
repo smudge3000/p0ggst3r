@@ -42,9 +42,9 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Current-day plan summary must remain read-only and never leak to previews.
  await nav(p,'Today');
  const beforePlanRaw=await raw(p);
- assert.equal(await p.locator('.p1-today-weather').count(),1);assert.equal(await p.locator('.p1-quickref').count(),0);assert.equal(await p.locator('.p13-activities').count(),0);
+ assert.equal(await p.locator('.p1-today-weather').count(),1);assert.equal(await p.locator('.p1-quickref').count(),0);assert.match(await p.locator('.p11-coverage summary').innerText(),/Guide coverage and limitations/);assert.equal(await p.locator('.p13-activities').count(),0);
  assert.equal(await p.evaluate(()=>p1RescueLevelTarget({index:1})), '25');
- assert.equal(await p.evaluate(()=>dateCoverageGaps().some(x=>x[0]==='Encounter level guidance')),false);
+ assert.equal(await p.evaluate(()=>currentDateCoverageGaps().some(x=>x[0]==='Encounter level guidance')),false);
  assert.equal(await raw(p),beforePlanRaw);
  const compactErrandProbe=await p.evaluate(()=>{
   const old=state.dailyActivities,d=state.date;

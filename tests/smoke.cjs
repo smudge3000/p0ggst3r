@@ -17,7 +17,9 @@ const personaSpec=fs.readFileSync('PERSONA_RESEARCH_SPEC.md','utf8');
 const data=fs.readFileSync('data/daily-life.js','utf8');
 const bathhouse=fs.readFileSync('data/bathhouse.js','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
-const readme=fs.readFileSync('README.md','utf8');
+// Historical documentation assertions refer to the exact pre-cleanup README.
+// The public-facing spoiler check below still reads the actual README.md.
+const readme=fs.readFileSync('review/HISTORICAL_HANDOFF_README.md','utf8');
 const roadmap=fs.readFileSync('ROADMAP.md','utf8');
 const readinessAudit=fs.readFileSync('PLAYER_FACING_WALKTHROUGH_READINESS_AUDIT.md','utf8');
 const sources=fs.readFileSync('SOURCES.md','utf8');

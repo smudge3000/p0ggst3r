@@ -2163,14 +2163,33 @@ function p1DaySlotSummary(d,day,night,showNotes){
   return '<div class="p1-slot-summary-item'+(planned?' has-plan':'')+(info.restricted?' is-restricted':'')+'" data-slot-summary="'+slot+'"><b>'+slot+'</b><small>'+esc(info.status)+'</small>'+(showNotes&&d===state.date&&!info.restricted?'<p>'+ (planned?p1Text(task):'No plan noted')+'</p>':'')+'</div>';
  }).join('')+'</div>';
 }
+function p1DeadlineCountdown(d,end){
+ const n=days(d,end);
+ return n===0?'Due today':n===1?'1 day remaining':n>1?n+' days remaining':'Deadline passed';
+}
+function p1TimeSensitive(d,r,reached){
+ if(d!==state.date||p14IsSkipped(d)||(r&&!reached)||p14DayMeta[d]?.march)return '';
+ const rows=[];
+ const offer=p12TV.concat(p14TVExtra).find(x=>x[0]<=d&&d<=x[1]);
+ if(offer&&days(d,offer[1])<=1&&!state.dailyActivities?.[offer[0]]?.['Free errands']?.['p14-tv-'+offer[0]])rows.push(p1Activity('TV Shopping · '+(d===offer[1]?'last listed day':'window ends tomorrow'),'If you want a bundle, check the TV before using a time slot. Optional; access and ordering status may vary.','Free to order'));
+ for(const q of quests){
+  const status=state.quest?.[q[0]],g=questDeadlineGuidance[q[0]];
+  if(!g||!['Accepted','Collected'].includes(status)||q[2]>d||!questIdentityVisible(q)||hasUnconfirmedCharacterReference(q.join(' '))||!rcSafe(q[1]))continue;
+  const end=g.completionDate||g.date,n=days(d,end);
+  if(!Number.isFinite(n)||n<0||n>2)continue;
+  rows.push(p1Activity('Q'+q[0]+' · '+q[1],(n===0?'Listed target today':n===1?'Listed target tomorrow':'Listed target in 2 days')+'. '+(status==='Collected'?'Return to giver.':'Check remaining steps.')+' '+(g.kind==='disputed'?'Timing disputed.':'Conservative target; not a confirmed hard expiry.'),'Check'));
+ }
+ return rows.length?p1Box('Time-sensitive checks',rows.join('')+p1Link('Missable radar','Missables'),'p1-reminders-box'):'';
+}
 function p1Today(){const d=planPreviewDate||state.date,r=phase1June[d]||p13Overlay[d],future=d>state.date,isPreview=d!==state.date;const day=p1Slot(d,'Afternoon'),night=p1Slot(d,'Evening');const dateHead=`<div class="p1-datehead"><div><div class="p1-kicker">${isPreview?'DATE PREVIEW · READ ONLY':'YOUR WALKTHROUGH'}</div><h1>${esc(dateLabel(d))}</h1><p>${isPreview?'Saved date: '+esc(dateLabel(state.date)):'Level '+esc(state.level)+' · Saved playthrough'}</p></div><div class="p1-arrows">${p1Button('‹','p1Shift','data-offset="-1" aria-label="Previous preview date"')}${p1Button('›','p1Shift','data-offset="1" aria-label="Next preview date"')}</div></div>`;
  const banner=isPreview?`<div class="p1-preview">Browsing does not change your save. ${p1Button('Return to today','p1ReturnToday')} ${p1Link('Open calendar','Calendar')} ${p1Button('Set as game date…','setCalendarDate','data-date="'+esc(d)+'"')}</div>`:'';
  if(future)return `<div class="p1-shell">${dateHead}${banner}${p1Box('Weather',p1WeatherLine(d))}${p1Box('Future date','<p>Story and date-specific gameplay details stay hidden until you reach this date. Weather is available for planning.</p>'+p1Link('Open calendar','Calendar'))}</div>`;
  if(p14IsSkipped(d))return `<div class="p1-shell">${dateHead}${banner}${p1Box('Weather',p1WeatherLine(d))}${p1Box('Calendar label','<p>No ordinary playable activity is documented for this date on the archived route. Follow the actual in-game date.</p>')}</div>`;const reached=r&&(/^2011-06-(24|25)$/.test(d)?(!!state.done?.spoilerThirdDungeonReached||!!state.reveal?.confirmedIdentities?.some(x=>String(x).toLowerCase()==='rise')):true);
  const knownRescue=d===state.date?rescueMilestones().find(x=>d<=x.date&&rescueWindowReached(x)&&!rescueProgressFor(x.date).rescued):null;
- let priority=knownRescue?`<div class="p1-urgent"><span>!</span><div><b>Current objective deadline: ${esc(dateLabel(knownRescue.date))}</b><p>Finish the objective before spending time on optional activities.</p></div>${p1Link('Rescue Tracker','Rescue Tracker')}</div>`:'';
+ let priority=knownRescue?`<div class="p1-urgent"><span>!</span><div><b>Current objective deadline: ${esc(dateLabel(knownRescue.date))}</b><p>${esc(p1DeadlineCountdown(d,knownRescue.date))} · finish the objective before spending time on optional activities.</p></div>${p1Link('Rescue Tracker','Rescue Tracker')}</div>`:'';
  if(r&&reached&&!knownRescue)priority+=`<div class="p1-urgent normal"><span>↳</span><div><b>Today's priority</b><p>${p1Text(p13DayText(d,r.priority,'Choose one eligible activity; follow the in-game objective first.'))}</p></div></div>`;
  if(r&&!reached)priority+=`<div class="p1-urgent normal"><span>↳</span><div><b>Follow your current in-game prompt</b><p>Confirm the relevant encounter in My save before revealing additional progression details.</p></div></div>`;
+ priority+=p1TimeSensitive(d,r,reached);
  const ans=p14Answers(d,r,reached);
  let reminder=p14Reminders(d,r,reached);
  const tabs=['Free errands','Afternoon','Evening'];let actions='';
@@ -2591,7 +2610,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-25';
+ const expected='inaba-web-v090-rc4-release-26';
  let checkId=0;
  async function check(){
   const id=++checkId;

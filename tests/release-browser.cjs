@@ -42,6 +42,19 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Current-day plan summary must remain read-only and never leak to previews.
  await nav(p,'Today');
  const beforePlanRaw=await raw(p);
+ const priorityProbe=await p.evaluate(()=>{
+  const oldDate=state.date,oldDaily=state.dailyActivities;
+  try{
+   state.date='2011-06-07';state.dailyActivities={};
+   const visible=p1TimeSensitive(state.date,null,true);
+   const preview=p1TimeSensitive('2011-06-06',null,true);
+   state.dailyActivities={'2011-06-05':{'Free errands':{'p14-tv-2011-06-05':true}}};
+   const checked=p1TimeSensitive(state.date,null,true);
+   return {visible:visible.includes('last listed day'),preview,checked:checked.includes('TV Shopping'),today:p1DeadlineCountdown('2011-06-04','2011-06-04'),tomorrow:p1DeadlineCountdown('2011-06-03','2011-06-04')};
+  }finally{state.date=oldDate;state.dailyActivities=oldDaily;}
+ });
+ assert.deepEqual(priorityProbe,{visible:true,preview:'',checked:false,today:'Due today',tomorrow:'1 day remaining'});
+ assert.equal(await raw(p),beforePlanRaw,'priority checks must not write save data');
  const summary=await p.evaluate(()=>{
   const oldSlots=state.slots,oldTab=p1Tab,oldPreview=planPreviewDate;
   const slot=['Afternoon','Evening'].find(x=>!p1Slot(state.date,x).restricted);

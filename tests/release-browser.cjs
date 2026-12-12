@@ -61,6 +61,29 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  assert.equal(await raw(p),beforePlanRaw,'viewing and switching slots must not write progress');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),'slot overview overflows mobile');
  console.log('PASS '+name+': daily plan overview, escaped notes, read-only navigation and future privacy.');
+ // Next-rank navigation uses the same confirmed current-rank gate and never writes save data.
+ await nav(p,'Today');
+ const socialBefore=await raw(p);
+ const socialProbe=await p.evaluate(()=>{
+  const arc='Magician',rank=Number(state.links[arc]);
+  const allowed=p1RankJump(state.date,arc);
+  const future=p1RankJump('2011-07-02',arc);
+  const unknown=p1RankJump(state.date,'__unknown__');
+  return {allowed:allowed.includes('data-act="p1RankJump"'),future,unknown,rank};
+ });
+ assert.equal(socialProbe.allowed,true);assert.equal(socialProbe.future,'');assert.equal(socialProbe.unknown,'');
+ await p.evaluate(()=>{const mount=document.createElement('div');mount.id='qaRankJump';mount.innerHTML=p1RankJump(state.date,'Magician');document.querySelector('main').prepend(mount);});
+ await p.locator('#qaRankJump [data-act=p1RankJump]').click();
+ const rankCard=p.locator('[data-current-rank-arc=Magician]');
+ assert.equal(await rankCard.count(),1);
+ assert.ok((await rankCard.innerText()).includes('Recorded R'+socialProbe.rank+' → R'+(socialProbe.rank+1)));
+ assert.equal(await p.evaluate(()=>document.activeElement?.dataset.currentRankArc),'Magician');
+ assert.ok(await rankCard.locator('[data-act=rcSocial]').count(),'rank guidance should still require explicit disclosure');
+ await rankCard.locator('[data-act=socialPersona]').click();
+ assert.equal(await p.evaluate(()=>page),'Personas');assert.equal(await p.evaluate(()=>personaTab),'Index');assert.equal(await p.evaluate(()=>personaIndexArcana),'Magician');
+ assert.equal(await raw(p),socialBefore,'rank and matching-Arcana navigation must be read-only');
+ console.log('PASS '+name+': targeted rank reference and matching Arcana navigation.');
+
 
 
  if(baseline){root=baseline;await p.reload();await ready(p);assert.deepEqual(await state(p),updated,'rollback must preserve old and new fields');root=candidate;await p.reload();await ready(p);}

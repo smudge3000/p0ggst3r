@@ -751,6 +751,7 @@ function dailyPlanDatebookContent(d){
  ].filter(([,items])=>Array.isArray(items)&&items.length);
  const extrasVisible=extras.reduce((n,[,items])=>n+items.filter(x=>identityCandidateVisible(x,d)).length,0);
  const extrasHtml=extras.length?'<details class="daily-plan-accordion"><summary>Invitations and optional activities'+(extrasVisible?' · '+extrasVisible:'')+'</summary>'+extras.map(([label,items])=>'<div class="daily-plan-subsection"><h4>'+esc(label)+'</h4>'+'<p class="small">'+items.length+' indexed candidate(s); conditional on save and availability. Optional-event metadata only.</p>'+'</div>').join('')+'</details>':'';
+ const practicalOptional=p10OptionalDay(d);
  const jobShiftAudit=coverageAudit.categories.find(x=>x.key==='jobShifts'),jobShiftRows=Array.isArray(jobShiftAudit?.value)?jobShiftAudit.value:[];
  const jobShiftHtml=jobShiftRows.length?'<details class="daily-plan-accordion"><summary>Potential part-time job shifts · '+jobShiftRows.length+'</summary>'+dailyPlanJobShiftCandidateRows(jobShiftRows,d)+'<p class="small">These are possible schedule slots, not confirmation that a job was accepted or worked. Check the job requirement, Dojima\'s night permission and story-time restrictions.</p></details>':'';
  const booksToday=books.filter(b=>b[0]===d&&!bookFirstStockConflict(b));
@@ -797,7 +798,7 @@ function dailyPlanDatebookContent(d){
  const eventHtml=otherEvents.length?dailyPlanEventRows(otherEvents,d):'<p class="small">No other fixed events or one-time interactions indexed for this date.</p>';
  const activityHtml=(otherEvents.length||answerHtml)?'<section class="daily-plan-day-activities"><h4>Activities today</h4><div class="daily-plan-event-grid">'+answerHtml+(otherEvents.length?dailyPlanCompactEventRows(otherEvents,d):'')+'</div></section>':'';
  // Keep questLifecycleHtml outside this collapsed reference block so date-linked requests remain visible in the primary Plan view.
- const moreHtml='<details class="daily-plan-accordion daily-plan-more-details"><summary>More for this date · reminders and reference notes</summary>'+missables+priorityToday+triggeredAnswerHtml+socialAnswerHtml+phoneInvitationMetadataHtml(record.phoneInvitationStateMetadata,d)+seasonalDateInvitationMetadataHtml(record.seasonalInvitationState,d,'Seasonal date-invitation trigger · conditional metadata')+seasonalDateInvitationMetadataHtml(record.seasonalEventState,d,'Separate December 24 event · conditional metadata')+preparationHtml+fox+studyHtml+extrasHtml+jobShiftHtml+usefulToday+dailyPlanPersonalNotesContent(d)+coverageHtml+sourceStatus+'</details>';
+ const moreHtml='<details class="daily-plan-accordion daily-plan-more-details"><summary>More for this date · reminders and reference notes</summary>'+missables+priorityToday+triggeredAnswerHtml+socialAnswerHtml+phoneInvitationMetadataHtml(record.phoneInvitationStateMetadata,d)+seasonalDateInvitationMetadataHtml(record.seasonalInvitationState,d,'Seasonal date-invitation trigger · conditional metadata')+seasonalDateInvitationMetadataHtml(record.seasonalEventState,d,'Separate December 24 event · conditional metadata') +preparationHtml+fox+studyHtml+(practicalOptional?'<section class="daily-plan-subsection p10-practical-day"><h4>Optional activities · what to check</h4>'+practicalOptional+'</section>':'')+extrasHtml+jobShiftHtml+usefulToday+dailyPlanPersonalNotesContent(d)+coverageHtml+sourceStatus+'</details>';
  const hasDatebookContext=!!(record.partialDatebook||record.availabilitySource||record.dayLinks?.length||record.nightLinks?.length||record.weather||record.priorities?.length||record.missables?.length||dateEvents.length||answerHtml||record.phoneInvitationStateMetadata||record.seasonalInvitationState||record.seasonalEventState);
  return (activityHtml||hasDatebookContext||questLifecycleHtml)?'<section class="daily-plan-section daily-plan-daybook"><div class="daily-plan-section-heading"><div><span class="eyebrow">Selected date</span><h3>What is happening</h3></div><span class="pill">'+(record.partialDatebook?'Partial datebook':'Date-specific entry')+' · '+esc(dateContextLabel)+'</span></div>'+activityHtml+questLifecycleHtml+moreHtml+'</section>':questLifecycleHtml+moreHtml;
 }
@@ -1445,7 +1446,7 @@ function quickReferencePage(){
   bookRadar()+
   card('Other shopping', '<p>Book titles and prices are indexed in Books &amp; jobs. Complete store stock, TV-shopping offers, vending-machine rotations and every item price are not yet fully indexed.</p><div class="bar"><button data-go="Books & jobs">Books &amp; jobs →</button><button data-go="Inventory">Tracked inventory →</button><button data-go="Quests">Quest materials →</button></div>')+
   card('Errands by area',tbl(['Area','Useful checks'],errands.map(r=>r.map(esc)))+'<p class="small">This is a location index, not a guarantee that every activity is unlocked or available today.</p><button data-go="Locations">Open location directory →</button>')+
-  card('Upcoming reminders',(reminders.length?tbl(['Date','Type','Reminder','Days'],reminders.map(r=>[r[0],r[1],r[2],r[4]])):'<p>No indexed reminders in the next 14 days.</p>')+'<p class="small">Details more than seven in-game days ahead remain hidden. Check Missables for the spoiler-safe reminder list.</p><button data-go="Missables">Open missable radar →</button>')+
+  card('Upcoming reminders',(reminders.filter(r=>r[1]!=='Missable').length?tbl(['Date','Type','Reminder','Days'],reminders.filter(r=>r[1]!=='Missable').map(r=>[r[0],r[1],r[2],r[4]])):'<p>No additional indexed deadlines or dated reminders in the next seven days.</p>')+p10OptionalReminderRows(d)+'<p class="small">Details more than seven in-game days ahead remain hidden. Check Missables for the spoiler-safe reminder list.</p><button data-go="Missables">Open missable radar →</button>')+
   '</div>';
 }
 const fusionRecipes={
@@ -1986,8 +1987,8 @@ function p12Radar(){const d=state.date;let hard='',soon='',checks='',catchup='';
   catchup+=`<div class="p1-activity"><div><b>Q${q[0]} · ${esc(q[1])}</b><p>${esc(status)} · ${status==='Collected'?'Return to giver.':'Check objective and item route.'}</p></div><button data-go="Quests" data-quest-id="${q[0]}">Open</button></div>`;
  }
  const r=phase1June[d]||p13Overlay[d];checks+=p14Reminders(d,r,true);
- for(const x of milestones){const delta=days(d,x[0]);if(delta<0||delta>7||x[1]==='Deadline')continue; if(x[1]==='Conditional'){const m=rescueMilestones().find(m=>m.date==='2011-12-24');if(!m||!rescueWindowReached(m))continue;}const safeMilestone=milestoneDisplay(x)[0];const title=x[0]===d&&rcSafe(safeMilestone)?safeMilestone:x[1]==='Missable'?'Potential optional opportunity':x[1]==='Unlock'?'Check newly available activities':x[1]==='Save'?'Keep a separate in-game save':'Conditional timing reminder';soon+=p1Activity(dateLabel(x[0])+' · '+title,'Check on the reached date; availability depends on your game.','Check');}
- return `<div class="p1-shell"><div class="p1-kicker">DAILY LIFE</div><h1>Missable radar</h1><p class="p1-muted">Saved date: ${esc(dateLabel(d))} · no future story details</p>${p1Box('Do not miss',hard||'<p class="p1-muted">No confirmed active hard deadline from this preview’s integrated records.</p>')}${p1Box('Next seven days',soon||'<p class="p1-muted">No indexed optional reminder or dated target for your accepted quests in this window.</p>')}${p1Box('Little things to check',checks||'<p class="p1-muted">No additional eligible dated discovery or stock reminder integrated for today.</p>')}${p1Box('Pending requests',catchup||'<p class="p1-muted">No accepted or collected request recorded.</p>')}<p class="p1-muted">Partial radar: older research, other deadlines and discovery/collection tracking are not fully joined yet. An empty section is not proof of nothing to miss.</p>${p1Link('Open quests','Quests')} ${p1Link('Today','Today')}</div>`;
+ for(const x of milestones){const delta=days(d,x[0]);if(delta<0||delta>7||x[1]==='Deadline')continue; if(x[1]==='Conditional'){const m=rescueMilestones().find(m=>m.date==='2011-12-24');if(!m||!rescueWindowReached(m))continue;}if(x[1]==='Missable')continue;const safeMilestone=milestoneDisplay(x)[0];const title=x[0]===d&&rcSafe(safeMilestone)?safeMilestone:x[1]==='Missable'?'Potential optional opportunity':x[1]==='Unlock'?'Check newly available activities':x[1]==='Save'?'Keep a separate in-game save':'Conditional timing reminder';soon+=p1Activity(dateLabel(x[0])+' · '+title,'Check on the reached date; availability depends on your game.','Check');}
+ return `<div class="p1-shell"><div class="p1-kicker">DAILY LIFE</div><h1>Missable radar</h1><p class="p1-muted">Saved date: ${esc(dateLabel(d))} · no future story details</p>${p1Box('Do not miss',hard||'<p class="p1-muted">No confirmed active hard deadline from this preview’s integrated records.</p>')}${p1Box('Next seven days',(soon+p10OptionalReminderRows(d))||'<p class="p1-muted">No indexed optional reminder or dated target for your accepted quests in this window.</p>')}${p1Box('Little things to check',checks||'<p class="p1-muted">No additional eligible dated discovery or stock reminder integrated for today.</p>')}${p1Box('Pending requests',catchup||'<p class="p1-muted">No accepted or collected request recorded.</p>')}<p class="p1-muted">Partial radar: older research, other deadlines and discovery/collection tracking are not fully joined yet. An empty section is not proof of nothing to miss.</p>${p1Link('Open quests','Quests')} ${p1Link('Today','Today')}</div>`;
 }
 let p12Band=null;
 function p12LevelGuide(){const lv=Math.max(1,Math.min(99,Number(state.level)||1)),idx=p12Band??Math.min(9,Math.floor((lv-1)/10));const b=p12Bands[idx];const safe=t=>hasUnconfirmedCharacterReference(t)?'Details protected until the relevant identity is confirmed.':esc(t);return p1Box('Best Personas by level',`<p class="p1-muted">Your level: ${lv} · S = priority target; A = useful alternative. Base level is not proof of access.</p><label>Reference band <select id="p12Band">${p12Bands.map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>Lv ${esc(x[0])}</option>`).join('')}</select></label><div class="p12-answer-group"><h3>S · ${safe(b[1])}</h3><p>${safe(b[2])}</p></div><div class="p12-answer-group"><h3>A · alternatives</h3><p>${safe(b[3])}</p></div><p class="p1-muted">${safe(b[4])}</p><p>Keep useful trained Personas; check actual fusion requirements and learned levels.</p><div class="p1-actions"><button data-act="p12PersonaTab" data-tab="Index">Persona index</button><button data-act="p12PersonaTab" data-tab="Build">Build coach</button><button data-act="p12PersonaTab" data-tab="Fusion">Fusion finder</button></div>`);}
@@ -2003,13 +2004,9 @@ function p10OptionalNames(row){
  const arc=['Magician','Priestess','Chariot','Emperor','Strength','Sun','Moon','Hanged Man','Jester','Aeon'].filter(n=>new RegExp('\\b'+n+'\\b','i').test(label));
  return arc.length?arc.join(' / ')+' Arcana':'';
 }
-function p10OptionalReminderRows(d){
- if(d!==state.date)return '';
- const out=[];
+function p10OptionalDay(date){
+ if(date<'2011-04-11'||date>'2012-03-20'||p14IsSkipped(date)||spoilerFar(date))return '';
  const fields=['phoneInvitations','eveningHangouts','dayOffInvites','optionalOutings','invitationTriggers'];
- for(let offset=0;offset<=7;offset++){
-  const dt=new Date(d+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()+offset);const date=dt.toISOString().slice(0,10);
-  if(date>'2012-03-20'||p14IsSkipped(date)||spoilerFar(date))continue;
   const rec=dailyPlanRecord(date),items=[],seen=new Set();
   const add=(title,detail)=>{const text=title+'|'+detail;if(seen.has(text))return;seen.add(text);items.push('<div class="p10-reminder-line"><b>'+esc(safeIdentityText(title,'Optional opportunity'))+'</b><p>'+esc(safeIdentityText(detail,'Check the in-game prompt; details protected.'))+'</p></div>');};
   const has=k=>Array.isArray(rec?.[k])&&rec[k].length>0;
@@ -2040,25 +2037,38 @@ function p10OptionalReminderRows(d){
    for(const row of rec[k]){
     if(!Array.isArray(row))continue;
     const who=p10OptionalNames(row),prefix=who?who+' · ':'',loc=String(row[1]||''),note=String(row[2]||'');
+    const clubGate=/below Rank 4 or above Rank 6/i.test(note)?' One guide lists ranks 1–3 or 7–10.':/below-Rank-5 or above-Rank-6/i.test(note)?' One guide lists ranks 1–4 or 7–10.':/below-Rank-4 or Rank-10-romance/i.test(note)&&who.includes('Yumi')?' One guide lists below Rank 4 or Rank 10 on the romance route.':'';
+    const routeGate=/dungeon-clear condition applies/i.test(note)?' Current objective clear is a listed condition.':'';
     if(k==='eveningHangouts'){
      const where=/^Shopping District\b/i.test(loc)?'Check the Shopping District.':'Exact meeting location not indexed.';
      const follow=/requires? the previous hangout|previous hangout is required/i.test(note)?' Previous hangout required.':'';
      const source=/per-link (?:Optional Events )?index only/i.test(note)?' Listed by one index.':/source conflict|source-list conflict/i.test(note)?' Sources disagree.':'';
-     add(prefix+'evening hangout','Evening: '+where+' Check link and route eligibility.'+follow+source+' Not a guaranteed meeting.');
+     add(prefix+'evening hangout','Evening: '+where+' Check link and route eligibility.'+follow+source+clubGate+routeGate+' Not a guaranteed meeting.');
     }else if(k==='phoneInvitations'){
      add(prefix+'phone invitation','Check for the phone prompt before committing your time. Accept if interested; timing and eligibility may vary.');
     }else if(k==='dayOffInvites'){
      add(prefix+'day-off invitation','Check the daytime invitation prompt and any prior acceptance requirement. Not a guaranteed extra activity.');
     }else if(k==='optionalOutings'){
      const kind=/scooter|ride/i.test(String(row[0])+' '+loc)?'scooter ride':/\bmovie\b/i.test(loc)?'movie outing':'optional outing';
-     add(prefix+kind,'Check access, prerequisites and available time before committing. Listed as a conditional option, not a required task.');
+     const action=kind==='scooter ride'?(/long ride/i.test(loc)&&!/neighborhood ride/i.test(loc)?'Check long-ride access and Courage requirements. An exploratory ride uses a time slot.':/neighborhood ride/i.test(loc)&&!/long ride/i.test(loc)?'Take a short neighborhood ride if eligible; three short rides unlock Okina City. Uses a time slot.':'Check your unlocked route and ride type. Sources differ on progression; exploratory rides use a time slot.'):kind==='movie outing'?'Check access to Okina City and available time before attending.':'Check access, prerequisites and available time before committing.';
+     add(prefix+kind,action+' Conditional option, not a required task.');
     }else if(k==='invitationTriggers'){
      add(prefix+'invitation condition','Check the in-game invitation prompt and whether you have met its prerequisites. Receiving, accepting and attending are separate steps.');
     }
    }
   }
-  if(!items.length&&milestones.some(x=>x[0]===date&&x[1]==='Missable'))add('Missable opportunity','Review the in-game prompt and prerequisites before advancing the date.');
-  if(items.length)out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><h3>'+esc(dateLabel(date))+' <small>'+ (offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></h3>'+items.join('')+'</section>');
+  if(!items.length&&milestones.some(x=>x[0]===date&&x[1]==='Missable')){
+   if(date==='2011-05-29')add('Potential optional opportunity · Strength route','Check the conditional invitation and complete the current objective before attending. Sources differ on eligibility and clear requirements.');
+   else add('Potential optional opportunity','Review the in-game prompt and prerequisites before advancing the date.');
+  }
+  return items.join('');
+}
+function p10OptionalReminderRows(d){
+ if(d!==state.date)return '';
+ const out=[];
+ for(let offset=0;offset<=7;offset++){
+  const date=p12Shift(d,offset),items=p10OptionalDay(date);
+  if(items)out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><h3>'+esc(dateLabel(date))+' <small>'+ (offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></h3>'+items+'</section>');
  }
  return out.length?'<p class="p1-muted">Conditional opportunities, not mandatory tasks. Names and logistics only; no scenes, answers or outcomes.</p>'+out.join(''):'';
 }
@@ -2237,7 +2247,7 @@ function p13CalTags(d){if(d>state.date||d<'2011-04-11'||(/^2011-06-(24|25)$/.tes
 function p13CalMarkers(d,week){const tags=p13CalTags(d),w=p1Weather(d);const slots=d<=state.date&&d>='2011-04-11'?['Afternoon','Evening'].map(k=>p1Slot(d,k).restricted?'—':/^Conditional/i.test(p1Slot(d,k).status)?'?':'✓'):[];return `<span class="p13-cal-night">${p13WeatherIcon(w.evening)} ${week?esc(w.evening):'PM'}</span>${slots.length?`<span class="p13-cal-slots">A ${slots[0]} · E ${slots[1]}</span>`:''}${tags.length?`<span class="p13-cal-tags">${tags.map(([short,long])=>`<i title="${long}">${week?long:short}</i>`).join('')}</span>`:''}`;}
 function rcReachedCalendarCandidates(rows,d){if(d>state.date)return '';const safePart=t=>rcSafe(t)&&!spoilerIdentityCatalog().some(e=>['social','story','major_reveal','encounter'].includes(e.type)&&identityTokenInText(String(t||''),e.name)&&!identityIsConfirmed(e))&&!/(?:\b(?:rescue|boss|story|scene|invitation|outing|phone)\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*\d)/i.test(t||'');let out=(rows||[]).filter(x=>Array.isArray(x)&&rcSafe(x.join(' '))).map(x=>{const l=linkDirectory.find(l=>l[1]===x[0]||l[0]+' Arcana'===x[0]);const name=l?(Number(state.links?.[l[0]])>0&&state.date>=l[2]&&safePart(l[1])?l[1]:l[2]<=d?l[0]+' Arcana':''):safePart(x[0])?x[0]:'';if(!name)return '';return `<div class="p1-activity"><div><b>${esc(name)}</b>${x[1]&&safePart(x[1])?`<p>${esc(x[1])}</p>`:''}${x[2]&&safePart(x[2])?`<p>${esc(x[2])}</p>`:''}<small>Conditional candidate · check in game</small></div></div>`;}).filter(Boolean);return out.join('')||'<p class="p1-muted">No eligible date-specific candidates shown; this does not establish no availability.</p>';}
 function p13CalDetail(d){if(/^2011-06-(24|25)$/.test(d)&&d<=state.date&&!state.done?.spoilerThirdDungeonReached&&!state.reveal?.confirmedIdentities?.some(x=>String(x).toLowerCase()==='rise'))return '<p class="p1-muted">Confirm the current encounter in My save before displaying date-specific details.</p>';if(d>state.date)return '<p class="p1-muted">Day and evening weather shown in each cell. Plan rainy-day options without revealing future events.</p>';
- const tags=p13CalTags(d);let out='<div class="p13-calendar-detail">'+p14EventBanner(d)+p14Reminders(d,phase1June[d]||p13Overlay[d],true,true);const r=phase1June[d]||p13Overlay[d];if(r){const t=p13DayText(d,r.errand,'Check eligible free errands.');out+=p1Activity('Before spending a slot',t,'Check');}
+ const tags=p13CalTags(d);let out='<div class="p13-calendar-detail">'+p14EventBanner(d)+p14Reminders(d,phase1June[d]||p13Overlay[d],true,true);const practicalOptional=p10OptionalDay(d);if(practicalOptional)out+=p1Box('Optional activities · what to check',practicalOptional,'p10-practical-day');const r=phase1June[d]||p13Overlay[d];if(r){const t=p13DayText(d,r.errand,'Check eligible free errands.');out+=p1Activity('Before spending a slot',t,'Check');}
  for(const slot of ['Afternoon','Evening']){const s=p1Slot(d,slot),opts=p13Activities(d,slot).filter(x=>x.met).slice(0,3);out+=`<div class="p13-cal-options"><b>${slot} · ${esc(s.status)}</b>${opts.length?`<p>${opts.map(x=>esc(x.name)).join(' · ')}</p>`:'<p class="p1-muted">No ordinary activity suggested.</p>'}</div>`;}
  const rec=dailyPlanRecord(d);if(rec&&!p14IsSkipped(d)){const v=rec.verification||(d.startsWith('2011-05')?mayCalendarVerification:null),labels=v?.dateNotes?.[d]?.labels||[];if(v)out+='<p class="p1-muted">Source verification: '+esc(labels.join(' · ')||'Source-listed candidates; check in game')+'.</p>';out+='<details><summary>Date-specific activity index · research and conditions</summary><p class="p1-muted">Source-listed candidates, not proof of availability or progress. Verify the actual time slot.</p>'+['Afternoon','Evening'].map(slot=>{const k=slot==='Afternoon'?'dayLinks':'nightLinks',rows=rec[k]||[];return '<h3>'+slot+'</h3>'+(p1Slot(d,slot).restricted?'<p>Restricted period; follow the game prompt.</p>':rcReachedCalendarCandidates(rows,d));}).join('')+'</details>';}else if(!p14IsSkipped(d))out+='<p class="p1-muted">No complete date-specific daybook indexed here; missing information is not proof of no activity.</p>';const f=p13Forecast(d);if(f)out+=p1Activity('Fusion forecast',f,'Free to check');if(tags.length)out+='<p class="p1-muted">Day guide includes: '+tags.map(x=>esc(x[1])).join(', ')+'.</p>';const ans=p12Answers(d,r,!/^2011-06-(24|25)$/.test(d)||!!state.done?.spoilerThirdDungeonReached);if(ans)out+='<div class="p13-cal-expanded"><h3>Reached-day answers</h3>'+ans+'</div>';return out+'</div>';}
 function p13Profile(name){let n=name.toLowerCase();return (personaIndexData||[]).find(p=>[p.name,p.canonicalName,...(p.aliases||[])].some(x=>String(x||'').toLowerCase()===n))||p13Late[name];}
@@ -2503,7 +2513,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-21';
+ const expected='inaba-web-v090-rc4-release-22';
  let checkId=0;
  async function check(){
   const id=++checkId;

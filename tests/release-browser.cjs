@@ -29,6 +29,17 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  await nav(p,'Field guide');await p.locator('#rcArea').fill('2');await p.locator('#rcFloor').fill('3');await p.locator('button[data-act=rcConfirmFloor]').click();
  await nav(p,'My save');await p.locator('input[data-field=level]').fill('26');await p.locator('input[data-field=level]').press('Tab');const updated=await state(p);assert.equal(updated.level,26);assert.equal(updated.done['rc2:floor:2:3'],true);assert.deepEqual(updated.roster,expected.roster);assert.deepEqual(updated.unknownFutureField,expected.unknownFutureField);await p.reload();await ready(p);assert.deepEqual(await state(p),updated);assert.equal(await p.evaluate(()=>rcFloorOK(2,3)),true);await nav(p,'Bosses');assert.ok(await p.locator('[data-p14-boss-defeated]').isChecked());
  await p.setViewportSize({width:390,height:844});for(const n of ['Today','Calendar','Bosses','Personas','My save','Field guide','Item finder','Social links']){await nav(p,n);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),n+' overflows');}assert.ok(await p.locator('#nav').count());
+ // Polish checks: verify real computed styles, touch targets and help page.
+ await nav(p,'Today');
+ assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark');
+ assert.ok(await p.locator('.p1-arrows button').first().evaluate(el=>{const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44;}),'date controls too small');
+ await nav(p,'My save');
+ assert.ok(await p.locator('[data-act=export]').evaluate(el=>el.getBoundingClientRect().height>=44),'backup control too small');
+ const help=await ctx.newPage();await help.goto(new URL('lite.html',origin).href);
+ assert.equal(await help.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(24, 26, 28)');
+ assert.ok(await help.evaluate(()=>document.documentElement.scrollWidth<=391));await help.close();
+ console.log('PASS '+name+': mobile polish, dark help and backup touch targets.');
+
  if(baseline){root=baseline;await p.reload();await ready(p);assert.deepEqual(await state(p),updated,'rollback must preserve old and new fields');root=candidate;await p.reload();await ready(p);}
  await nav(p,'My save');const downloadPromise=p.waitForEvent('download');await p.locator('[data-act=export]').click();const download=await downloadPromise;assert.deepEqual(JSON.parse(fs.readFileSync(await download.path(),'utf8')),updated,'export must match saved state');
  const file={name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(expected))};await p.evaluate(()=>{window.__qaImportSeen=false;window.confirm=()=>{window.__qaImportSeen=true;return false;}});await p.locator('#importfile').setInputFiles(file);await p.waitForFunction(()=>window.__qaImportSeen);assert.deepEqual(await state(p),updated,'cancel must leave saved state unchanged');

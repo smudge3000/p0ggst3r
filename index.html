@@ -393,7 +393,17 @@ header .version{background:transparent!important;border:1px solid #4b4b41!import
 .p1-layout:has(.p1-walkthrough) .p11-coverage ul{line-height:1.55}
 }
 @media(min-width:901px) and (max-width:1200px){.p1-layout:has(.p1-walkthrough) .p1-quickref>.p11-fold-body>.p1-tilegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body class="not-ready dark"><a class="skip-link" href="#main">Skip to main content</a><div class="backdrop" id="backdrop"></div><header><button id="menuToggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button><div class="head-left"><div class="titlewrap"><strong>INABA / LOG</strong><span class="version" aria-label="App version 0.9.0-rc4">v0.9.0-rc4</span></div></div><input id="global" type="search" placeholder="Ask anything: fishing, items, Personas…  /" aria-label="Global search"><div class="actions"><button id="combat" class="primary">⚔ Combat</button></div><input id="date" type="date" min="2011-04-11" max="2012-03-20" aria-label="In-game date"></header><aside id="nav" role="navigation" aria-label="Primary navigation" inert aria-hidden="true"></aside><main id="main" tabindex="-1"><div id="readable" class="readable"><div class="fallbackintro"><b>INABA / LOG</b><h1>Persona 4 Golden companion</h1><p>App version v0.9.0-rc4</p><p>Enable JavaScript to use the interactive guide. Your progress is stored in this browser, not in the public repository.</p><p><a href="./lite.html">Read-only reference and help</a></p></div></div></main><nav class="bottomnav" id="bottomnav" aria-label="Quick navigation"><button data-go="Today"><span class="ico">🏠</span><span>Today</span></button><button data-go="Calendar"><span class="ico">🗓</span><span>Calendar</span></button><button data-go="Combat"><span class="ico">⚔</span><span>Combat</span></button><button data-go="Library"><span class="ico">▤</span><span>Library</span></button><button data-go="My save"><span class="ico">💾</span><span>My save</span></button></nav><div id="appStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</style><style>
+.p10-optional-window .p10-reminder-day{padding:4px 0;border-top:1px solid var(--p1-line)}
+.p10-optional-window .p10-reminder-day>details>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;padding:8px 2px;font-size:13px;font-weight:650;list-style:none}
+.p10-optional-window .p10-reminder-day>details>summary::-webkit-details-marker{display:none}
+.p10-optional-window .p10-reminder-day>details>summary>span:before{content:'›';display:inline-block;margin-right:7px;color:var(--p1-muted)}
+.p10-optional-window .p10-reminder-day>details[open]>summary>span:before{transform:rotate(90deg)}
+.p10-optional-window .p10-reminder-day>details>summary small{font-size:11px;font-weight:400;color:var(--p1-muted)}
+.p10-optional-window .p10-reminder-day>details>summary>span small{display:block;margin-left:13px}
+.p10-optional-window .p10-reminder-line{padding:6px 13px}
+.p10-optional-window .p10-reminder-line b{font-size:13px}
+</style></head><body class="not-ready dark"><a class="skip-link" href="#main">Skip to main content</a><div class="backdrop" id="backdrop"></div><header><button id="menuToggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button><div class="head-left"><div class="titlewrap"><strong>INABA / LOG</strong><span class="version" aria-label="App version 0.9.0-rc4, interface release 31">v0.9.0-rc4 · r31</span></div></div><input id="global" type="search" placeholder="Ask anything: fishing, items, Personas…  /" aria-label="Global search"><div class="actions"><button id="combat" class="primary">⚔ Combat</button></div><input id="date" type="date" min="2011-04-11" max="2012-03-20" aria-label="In-game date"></header><aside id="nav" role="navigation" aria-label="Primary navigation" inert aria-hidden="true"></aside><main id="main" tabindex="-1"><div id="readable" class="readable"><div class="fallbackintro"><b>INABA / LOG</b><h1>Persona 4 Golden companion</h1><p>App version v0.9.0-rc4</p><p>Enable JavaScript to use the interactive guide. Your progress is stored in this browser, not in the public repository.</p><p><a href="./lite.html">Read-only reference and help</a></p></div></div></main><nav class="bottomnav" id="bottomnav" aria-label="Quick navigation"><button data-go="Today"><span class="ico">🏠</span><span>Today</span></button><button data-go="Calendar"><span class="ico">🗓</span><span>Calendar</span></button><button data-go="Combat"><span class="ico">⚔</span><span>Combat</span></button><button data-go="Library"><span class="ico">▤</span><span>Library</span></button><button data-go="My save"><span class="ico">💾</span><span>My save</span></button></nav><div id="appStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="./data/daily-life.js"></script>
 <script src="./data/late-calendar.js"></script>
 <script src="./data/calendar-date-universe.js"></script>
@@ -2204,7 +2214,7 @@ function p10OptionalReminderRows(d){
  const out=[];
  for(let offset=0;offset<=7;offset++){
   const date=p12Shift(d,offset),items=p10OptionalDay(date);
-  if(items)out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><h3>'+esc(dateLabel(date))+' <small>'+ (offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></h3>'+items+'</section>');
+  if(items){const count=(items.match(/class="p10-reminder-line"/g)||[]).length;out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><details '+(offset===0?'open':'')+'><summary><span>'+esc(dateLabel(date))+' <small>'+(offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></span><small>'+count+' '+(count===1?'opportunity':'opportunities')+'</small></summary>'+items+'</details></section>');}
  }
  return out.length?'<p class="p1-muted">Conditional opportunities, not mandatory tasks. Names and logistics only; no scenes, answers or outcomes.</p>'+out.join(''):'';
 }
@@ -2685,7 +2695,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-30';
+ const expected='inaba-web-v090-rc4-release-31';
  let checkId=0;
  async function check(){
   const id=++checkId;

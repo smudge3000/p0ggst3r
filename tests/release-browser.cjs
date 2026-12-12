@@ -157,6 +157,7 @@ async function remindersProbe(engine,name,origin){
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
  await p.evaluate(()=>{state.date='2011-07-07';render();});assert.doesNotMatch(await box.innerText(),/Strength Arcana · phone invitation/);
  await p.evaluate(()=>{state.date='2011-07-08';render();});assert.match(await box.innerText(),/Enter your bedroom before evening activity/);
+ await p.evaluate(()=>{state.date='2011-06-25';render();});assert.doesNotMatch(await box.locator('[data-reminder-date="2011-07-02"]').innerText(),/July 3|Jul 3/);
  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS '+name+': actionable mobile optional reminders, date boundaries, no save writes.');
  }finally{await b.close();}
 }

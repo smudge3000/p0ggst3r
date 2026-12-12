@@ -2020,7 +2020,7 @@ function p10OptionalReminderRows(d){
    add('Yosuke · movie invitation text','Enter your room to check for a text about a movie in Okina City. This is an invitation, not the outing itself. Access depends on your prior scooter rides and available time.');reviewed.add('invitationTriggers');
   }
   if(date==='2011-07-02'&&has('phoneInvitations')){
-   add('Sun Arcana · phone invitation','Check at home for the conditional call. Accept if you want the July 3 daytime opportunity and it appears. Sources disagree about the call marker; the outing is a separate step.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+   add('Sun Arcana · phone invitation','Check at home for the conditional call. Accept if interested in the separate daytime opportunity and the call appears. Sources disagree about the call marker; the outing is a separate step.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
   }
   if(date==='2011-07-03'&&has('dayOffInvites')){
    add('Strength / Sun · day-off invitation','Daytime: check the invitation you received and accepted. Sunday July 3 is the working event date; one guide has a date/weekday mismatch. Club route and eligibility can differ.');reviewed.add('dayOffInvites');
@@ -2030,7 +2030,7 @@ function p10OptionalReminderRows(d){
    add('Strength Arcana · phone invitation','Enter your bedroom before evening activity. Check for the conditional group-study invitation; accept if interested. Sources disagree on the rank threshold.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
   }
   if(date==='2011-06-11'&&has('phoneInvitations')){
-   add('Yukiko · phone invitation','Check at home for the conditional call. Accept if interested. Sources disagree between June 11 and June 12 for the call marker.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+   add('Yukiko · phone invitation','Check at home for the conditional call. Accept if interested. Sources disagree on the call-marker date.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
   }
   if(date==='2011-06-12'&&has('optionalOutings')){
    add('Yukiko · invitation outing','Only available if the earlier phone invitation was received and accepted. Check the prompt; separate from ordinary meetings.');reviewed.add('optionalOutings');reviewed.add('invitationTriggers');
@@ -2053,7 +2053,6 @@ function p10OptionalReminderRows(d){
      const kind=/scooter|ride/i.test(String(row[0])+' '+loc)?'scooter ride':/\bmovie\b/i.test(loc)?'movie outing':'optional outing';
      add(prefix+kind,'Check access, prerequisites and available time before committing. Listed as a conditional option, not a required task.');
     }else if(k==='invitationTriggers'){
-     if(has('phoneInvitations'))continue;
      add(prefix+'invitation condition','Check the in-game invitation prompt and whether you have met its prerequisites. Receiving, accepting and attending are separate steps.');
     }
    }

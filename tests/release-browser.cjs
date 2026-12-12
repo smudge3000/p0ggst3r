@@ -64,6 +64,15 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Next-rank navigation uses the same confirmed current-rank gate and never writes save data.
  await nav(p,'Today');
  const socialBefore=await raw(p);
+ const gateProbe=await p.evaluate(()=>({
+  missing:rcGateSummary([],{Knowledge:2}),
+  locked:rcGateSummary([{gate:{stat:'Knowledge',rank:3}}],{Knowledge:2}),
+  met:rcGateSummary([{gate:{stat:'Knowledge',rank:3}}],{Knowledge:3}),
+  disputed:rcGateSummary([{gate:{stat:'Knowledge',rank:3},gateDisputed:'source mismatch'}],{Knowledge:3}),
+  conflict:rcGateSummary([{gate:{stat:'Knowledge',rank:3}},{gate:{stat:'Knowledge',rank:4}}],{Knowledge:3}),
+  unknown:rcCurrentGateSummary('__unknown__')
+ }));
+ assert.match(gateProbe.missing,/check in game/);assert.match(gateProbe.locked,/stat not met/);assert.match(gateProbe.met,/stat met; check rank-up readiness/);assert.match(gateProbe.disputed,/disputed/);assert.match(gateProbe.conflict,/disputed/);assert.equal(gateProbe.unknown,'');
  const socialProbe=await p.evaluate(()=>{
   const arc='Magician',rank=Number(state.links[arc]);
   const allowed=p1RankJump(state.date,arc);

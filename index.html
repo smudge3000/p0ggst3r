@@ -1995,10 +1995,26 @@ function rcCurrentGateSummary(arc){
  if(gate&&state.date<gate)return 'Next rank reference not yet reached.';
  return rcGateSummary(rcRankRecords(z),state.stats);
 }
+function rcMatchingPersonaNote(arc,roster){
+ const norm=v=>String(v||'').toLowerCase().replace(/ man$/,'');
+ const matches=[...new Set((Array.isArray(roster)?roster:[]).map(x=>p1PersonaMatch(x?.name)).filter(p=>p&&norm(p.arcana)===norm(arc)).map(p=>p.name))];
+ return matches.length?'Matching '+arc+' recorded: '+matches.join(', ')+'. Check that one is carried in-game.':'No matching '+arc+' Persona recorded. Consider carrying one for affinity points; check your in-game roster.';
+}
+function rcCurrentPersonaNote(arc){
+ const r=Number(state.links?.[arc]||0),z=rc2Rank(arc,r);
+ if(!rc2ReachedPrompt(arc,r)||!z||['Automatic metadata','Gated metadata','Request requirement'].includes(z.kind)||['Fool','Judgement','Hermit','Empress','Death','Sun'].includes(arc))return '';
+ const gate=rcRankDateGate(z);
+ if(gate&&state.date<gate)return '';
+ return rcMatchingPersonaNote(arc,state.roster);
+}
+function rcCurrentPersonaHtml(arc){
+ const note=rcCurrentPersonaNote(arc);
+ return note?'<p class="small" data-matching-persona-note>'+p1Text(note)+'</p>':'';
+}
 function p1RankJump(d,arc){
  const rank=Number(state.links?.[arc]||0);
  if(d!==state.date||!rc2ReachedPrompt(arc,rank)||!rc2Has(arc,rank))return '';
- return '<p class="small">'+esc(rcCurrentGateSummary(arc))+'</p><button class="p1-rank-jump" data-act="p1RankJump" data-arc="'+esc(arc)+'">Next rank reference · R'+(rank+1)+' ↗</button>';
+ return '<p class="small">'+esc(rcCurrentGateSummary(arc))+'</p>'+rcCurrentPersonaHtml(arc)+'<button class="p1-rank-jump" data-act="p1RankJump" data-arc="'+esc(arc)+'">Next rank reference · R'+(rank+1)+' ↗</button>';
 }
 function p1SlotCandidates(d,slot){const isDay=slot==='Afternoon',r=dailyPlanRecord(d);if(p1Slot(d,slot).restricted)return '';const raw=[...(r?.[isDay?'dayLinks':'nightLinks']||[])];if(!raw.length&&d===state.date){for(const l of linkDirectory){if(!Number(state.links?.[l[0]]||0)||Number(state.links[l[0]])>=10||!rcSafe(l[1]))continue;const st=linkStatus(l,d),time=l[3];if((isDay&&time==='Day'||!isDay&&time==='Night')&&st==='Possible today')raw.push([l[1],l[6]+' · usual schedule, verify']);}}let candidates=raw.some(x=>String(x[0]).endsWith(' Arcana'))?monthlyCandidateRows(d,isDay?'day':'night'):raw;let seen=new Set();let vis=[];for(const x of candidates){const l=linkDirectory.find(l=>l[1]===x[0]||l[0]+' Arcana'===x[0]);if(!l||!Number(state.links?.[l[0]]||0)||Number(state.links?.[l[0]])>=10||hasUnconfirmedCharacterReference(x.join(' '))||seen.has(l[0]))continue;seen.add(l[0]);vis.push([x,l]);}return vis.length?`<section class="p13-links"><h3>Social Links <small>· check availability</small></h3>${vis.map(([x,l])=>{let key=String(x[0]||'')+'|'+String(x[1]||'');let checked=!!state.dailyActivities?.[d]?.[slot]?.[key];return `<div class="p1-activity"><div><b>${p1Text(l[1])} · R${Number(state.links[l[0]])}</b><p>${p1Text(x[1]||l[6])} · ${p13LinkKind(l,slot,x)}</p>${p1RankJump(d,l[0])}</div><label class="p1-check"><input type="checkbox" data-plan-check="true" data-plan-date="${esc(d)}" data-plan-slot="${slot}" data-plan-key="${esc(key)}" aria-label="${p1Text(l[1])} activity completed" ${checked?'checked':''} ${d!==state.date?'disabled':''}> Done</label></div>`}).join('')}${p1Link('Rank answers & requirements','Social links')}</section>`:'';}
 
@@ -2531,7 +2547,7 @@ function rcRankSource(record){const ids=[record.source,...(record.sourceAlso||[]
 rcSocialInfo=function(arc){
  const r=Number(state.links?.[arc]||0),z=rc2Rank(arc,r);if(!rc2ReachedPrompt(arc,r)||!z)return '';
  const records=rcRankRecords(z),dateGate=rcRankDateGate(z);if(dateGate&&state.date<dateGate)return '<p class="p1-muted">This rank reference is date-gated. Details remain hidden until reached.</p>';
- const k=rcRankKey(arc,r);if(!rcSocialOpen.has(k))return `<p class="small">${esc(rcCurrentGateSummary(arc))}</p><button class="rc-small" data-act="rcSocial" data-arc="${esc(arc)}">Show researched R${r} → R${r+1} options</button>`;
+ const k=rcRankKey(arc,r);if(!rcSocialOpen.has(k))return `<p class="small">${esc(rcCurrentGateSummary(arc))}</p>${rcCurrentPersonaHtml(arc)}<button class="rc-small" data-act="rcSocial" data-arc="${esc(arc)}">Show researched R${r} → R${r+1} options</button>`;
  const record=records.find(x=>x.id===z.wording)||records.find(x=>z.ids?.includes(x.id))||records[0],linkedMismatch=!!z.ids?.length&&!records.some(x=>z.ids.includes(x.id)),vector=z.v?.replace(/\s+/g,'')||'',same=!!vector&&vector===rcRankVector(record),partial=!!record?.reviewPartial||!!record?.prompts?.some(p=>!rcRankPromptSafe(p)),conflict=!!(z.caution||linkedMismatch||(record&&vector&&!same)||record?.status==='disputed');
  const nonDialogue=['Automatic metadata','Gated metadata','Request requirement'].includes(z.kind),kindLabel=z.kind==='Automatic metadata'?'Story progression · automatic metadata':z.kind==='Gated metadata'?'Progression gate · conditional metadata':z.kind==='Request requirement'?(arc==='Hermit'?'Quest-based progression':'Request-based progression'):z.kind;
  let out=`<h3>Reached rank-up · R${r} → R${r+1}</h3><p class="p1-muted">${esc(kindLabel)}${z.branch?' · '+esc(z.branch)+' club':''}. ${nonDialogue?'No dialogue-point recommendation is supported for this transition. Verify actual progression in game.':'Match the actual rank-up prompt, not an evening affinity hangout.'} ${conflict?(nonDialogue?'Conditional or incomplete evidence; no point table inferred.':'Source disagreement or conditional evidence; do not combine point tables.'):(nonDialogue?'Source-listed progression type.':'Source-listed order; check actual options.')}</p>`;
@@ -2610,7 +2626,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-26';
+ const expected='inaba-web-v090-rc4-release-27';
  let checkId=0;
  async function check(){
   const id=++checkId;

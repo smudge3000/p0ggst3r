@@ -77,6 +77,17 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Next-rank navigation uses the same confirmed current-rank gate and never writes save data.
  await nav(p,'Today');
  const socialBefore=await raw(p);
+ const matchingProbe=await p.evaluate(()=>{
+  const old=state.roster;
+  try{
+   state.roster=[{name:'Jack Frost'},{name:'Sarasvati'},{name:'Jack Frost'},{name:'Not a real Persona'}];
+   const match=rcCurrentPersonaNote('Magician'),unknown=rcCurrentPersonaNote('__unknown__'),automatic=rcCurrentPersonaNote('Fool');
+   const preview=p1RankJump('2011-07-02','Magician');
+   state.roster=[{name:'Sarasvati'}];
+   return {match,unknown,automatic,preview,missing:rcCurrentPersonaNote('Magician')};
+  }finally{state.roster=old;}
+ });
+ assert.match(matchingProbe.match,/Matching Magician recorded: Jack Frost\./);assert.match(matchingProbe.missing,/No matching Magician Persona recorded/);assert.equal(matchingProbe.unknown,'');assert.equal(matchingProbe.automatic,'');assert.equal(matchingProbe.preview,'');
  const gateProbe=await p.evaluate(()=>({
   missing:rcGateSummary([],{Knowledge:2}),
   locked:rcGateSummary([{gate:{stat:'Knowledge',rank:3}}],{Knowledge:2}),

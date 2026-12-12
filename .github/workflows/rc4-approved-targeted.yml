@@ -12,6 +12,7 @@ on:
       - data/**
       - tests/smoke.cjs
       - tests/release-browser.cjs
+      - 'tests/release-*.js'
       - tests/release-static.cjs
       - tests/preview-smoke.cjs
       - review/diagnostics/**

@@ -266,6 +266,8 @@ header .version{background:transparent!important;border:1px solid #4b4b41!import
 </style><style>.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.rc-card{border:1px solid var(--p1-line);background:#1b1e20;border-radius:8px;padding:12px;margin:7px 0;min-width:0;overflow-wrap:anywhere}.rc-card h3{margin:0 0 8px;color:#f1eee5;font-size:15px}.rc-card h3 small{color:var(--p1-muted);font-size:12px}.rc-card p{margin:6px 0;font-size:13px}.rc-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.rc-form label{display:grid;gap:4px;flex:1;min-width:100px;font-size:12px}.rc-form input,.rc-form select{width:100%;min-width:0;min-height:42px}.rc-form button{min-height:42px}.rc-aff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:9px 0}.rc-aff>div{display:grid;gap:1px;border:1px solid #393d41;border-radius:5px;padding:5px;min-width:0}.rc-aff small{font-size:10px;color:#adb0b3}.rc-aff b{font-size:12px}.rc-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px}.rc-chip{display:inline-block;border:1px solid #414449;border-radius:5px;padding:4px 7px;margin:3px 3px 3px 0;font-size:12px;background:#282b2e;overflow-wrap:anywhere;white-space:normal;max-width:100%}.rc-best{border-color:#f5d42b;color:#f5d42b}.rc-small{min-height:40px}.rc-card details summary{font-size:12px;color:#adb0b3}.rc-card button{max-width:100%;white-space:normal}.rc-card .rc-card{margin:6px 0;padding:8px}.p13-coach+.p1-box{grid-column:1/-1}@media(max-width:760px){.rc-grid{grid-template-columns:1fr}.rc-aff{grid-template-columns:repeat(4,minmax(0,1fr))}.rc-form input,.rc-form select{font-size:16px}.rc-form button{flex-basis:100%}.rc-card{padding:10px}.rc-chip{min-height:32px}}
 </style><style>.rc2-table{display:grid;gap:6px}.rc2-note{padding:10px;border:1px solid var(--line);border-radius:7px;margin:8px 0}.rc2-note h3{margin:0 0 6px}.rc2-data{overflow-wrap:anywhere}.rc2-note p{margin:4px 0}.rc2-bits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rc2-bits>div{background:var(--bg);padding:9px;border-radius:7px}.rc2-ref{font-size:12px;color:var(--muted)}@media(max-width:760px){.rc2-bits{grid-template-columns:1fr}.rc2-data{max-width:100%;min-width:0}.rc2-note{padding:8px}}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png" type="image/png"><style>
 /* Gameplay polish 01: presentation only, no calendar or save-model changes. */
+/* Actionable optional reminders, grouped by date. */
+.p10-reminder-day{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.p10-reminder-day h3{margin:0 0 8px;font-size:15px}.p10-reminder-day h3 small{font-weight:400;color:var(--muted);margin-left:6px}.p10-reminder-line{padding:6px 0}.p10-reminder-line b{font-size:14px}.p10-reminder-line p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 /* GitHub sync UI */
 .git-sync-panel{display:grid;gap:8px}.git-sync-panel input[type=password]{width:100%;min-height:44px;font-size:16px}.git-sync-panel button{min-height:44px;white-space:normal}.git-sync-panel p{overflow-wrap:anywhere}.git-sync-choice{padding:10px;border:1px solid var(--yellow);border-radius:8px}.git-sync-actions{display:flex;flex-wrap:wrap;gap:8px}.git-sync-actions button{flex:1;min-width:0}.git-sync-panel [hidden]{display:none!important}
 /* Save and offline status: visible, separate signals for progress and app files. */
@@ -1990,21 +1992,76 @@ function p12Radar(){const d=state.date;let hard='',soon='',checks='',catchup='';
 let p12Band=null;
 function p12LevelGuide(){const lv=Math.max(1,Math.min(99,Number(state.level)||1)),idx=p12Band??Math.min(9,Math.floor((lv-1)/10));const b=p12Bands[idx];const safe=t=>hasUnconfirmedCharacterReference(t)?'Details protected until the relevant identity is confirmed.':esc(t);return p1Box('Best Personas by level',`<p class="p1-muted">Your level: ${lv} · S = priority target; A = useful alternative. Base level is not proof of access.</p><label>Reference band <select id="p12Band">${p12Bands.map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>Lv ${esc(x[0])}</option>`).join('')}</select></label><div class="p12-answer-group"><h3>S · ${safe(b[1])}</h3><p>${safe(b[2])}</p></div><div class="p12-answer-group"><h3>A · alternatives</h3><p>${safe(b[3])}</p></div><p class="p1-muted">${safe(b[4])}</p><p>Keep useful trained Personas; check actual fusion requirements and learned levels.</p><div class="p1-actions"><button data-act="p12PersonaTab" data-tab="Index">Persona index</button><button data-act="p12PersonaTab" data-tab="Build">Build coach</button><button data-act="p12PersonaTab" data-tab="Fusion">Fusion finder</button></div>`);}
 
-// Build a neutral, date-bounded reminder from existing records, not inferred events.
+// Optional reminders expose only reviewed logistics, never raw optional-event prose.
+function p10OptionalNames(row){
+ const label=String(row?.[0]||'');
+ const names=['Yosuke','Chie','Yukiko','Kanji','Naoki','Ai','Kou','Daisuke','Ayane','Yumi','Eri','Sayoko','Nanako','Dojima','Marie','Adachi','Margaret','Rise','Teddie'];
+ const found=names.filter(n=>new RegExp('\\b'+n+'\\b','i').test(label)&&!hasUnconfirmedCharacterReference(n));
+ if(found.includes('Kou')&&found.includes('Daisuke')){if(state.club==='Basketball')found.splice(found.indexOf('Daisuke'),1);else if(state.club==='Soccer')found.splice(found.indexOf('Kou'),1);}
+ if(found.includes('Ayane')&&found.includes('Yumi')){if(state.culture==='Music')found.splice(found.indexOf('Yumi'),1);else if(state.culture==='Drama')found.splice(found.indexOf('Ayane'),1);}
+ if(found.length)return found.join(' / ');
+ const arc=['Magician','Priestess','Chariot','Emperor','Strength','Sun','Moon','Hanged Man','Jester','Aeon'].filter(n=>new RegExp('\\b'+n+'\\b','i').test(label));
+ return arc.length?arc.join(' / ')+' Arcana':'';
+}
 function p10OptionalReminderRows(d){
  if(d!==state.date)return '';
- const rows=new Map(),add=(date,label)=>{if(date<'2011-04-11'||date>'2012-03-20'||p14IsSkipped(date)||days(d,date)<0||days(d,date)>7)return;if(!rows.has(date))rows.set(date,new Set());rows.get(date).add(label);};
- for(const x of milestones.filter(x=>x[1]==='Missable'))add(x[0],/phone invitation/i.test(x[2])?'Phone invitation metadata':'Optional event metadata');
- const fields=[['phoneInvitations','Phone invitation metadata'],['eveningHangouts','Evening hangout metadata'],['dayOffInvites','Day-off invitation metadata'],['optionalOutings','Optional outing metadata'],['invitationTriggers','Invitation condition metadata']];
+ const out=[];
+ const fields=['phoneInvitations','eveningHangouts','dayOffInvites','optionalOutings','invitationTriggers'];
  for(let offset=0;offset<=7;offset++){
   const dt=new Date(d+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()+offset);const date=dt.toISOString().slice(0,10);
-  if(date>'2012-03-20'||p14IsSkipped(date))continue;
-  const rec=dailyPlanRecord(date);for(const [key,label] of fields)if(Array.isArray(rec?.[key])&&rec[key].length)add(date,label);
+  if(date>'2012-03-20'||p14IsSkipped(date)||spoilerFar(date))continue;
+  const rec=dailyPlanRecord(date),items=[],seen=new Set();
+  const add=(title,detail)=>{const text=title+'|'+detail;if(seen.has(text))return;seen.add(text);items.push('<div class="p10-reminder-line"><b>'+esc(safeIdentityText(title,'Optional opportunity'))+'</b><p>'+esc(safeIdentityText(detail,'Check the in-game prompt; details protected.'))+'</p></div>');};
+  const has=k=>Array.isArray(rec?.[k])&&rec[k].length>0;
+  // Explicitly reviewed trigger logistics. Never display the raw event descriptions
+  // or the date of a subsequent event outside the saved-date seven-day window.
+  const reviewed=new Set();
+  if(date==='2011-07-01'&&has('invitationTriggers')){
+   add('Yosuke · movie invitation text','Enter your room to check for a text about a movie in Okina City. This is an invitation, not the outing itself. Access depends on your prior scooter rides and available time.');reviewed.add('invitationTriggers');
+  }
+  if(date==='2011-07-02'&&has('phoneInvitations')){
+   add('Sun Arcana · phone invitation','Check at home for the conditional call. Accept if you want the July 3 daytime opportunity and it appears. Sources disagree about the call marker; the outing is a separate step.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+  }
+  if(date==='2011-07-03'&&has('dayOffInvites')){
+   add('Strength / Sun · day-off invitation','Daytime: check the invitation you received and accepted. Sunday July 3 is the working event date; one guide has a date/weekday mismatch. Club route and eligibility can differ.');reviewed.add('dayOffInvites');
+   if(has('invitationTriggers')){add('Separate phone calls · Strength / Sun','Another guide indexes separate calls today; one Strength call depends on accepting the Sun invitation. The Golden-calendar call marker differs. Do not assume all calls occur.');reviewed.add('invitationTriggers');}
+  }
+  if(date==='2011-07-15'&&has('phoneInvitations')){
+   add('Strength Arcana · phone invitation','Enter your bedroom before evening activity. Check for the conditional group-study invitation; accept if interested. Sources disagree on the rank threshold.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+  }
+  if(date==='2011-06-11'&&has('phoneInvitations')){
+   add('Yukiko · phone invitation','Check at home for the conditional call. Accept if interested. Sources disagree between June 11 and June 12 for the call marker.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+  }
+  if(date==='2011-06-12'&&has('optionalOutings')){
+   add('Yukiko · invitation outing','Only available if the earlier phone invitation was received and accepted. Check the prompt; separate from ordinary meetings.');reviewed.add('optionalOutings');reviewed.add('invitationTriggers');
+  }
+  for(const k of fields){
+   if(reviewed.has(k)||!has(k))continue;
+   for(const row of rec[k]){
+    if(!Array.isArray(row))continue;
+    const who=p10OptionalNames(row),prefix=who?who+' · ':'',loc=String(row[1]||''),note=String(row[2]||'');
+    if(k==='eveningHangouts'){
+     const where=/^Shopping District\b/i.test(loc)?'Check the Shopping District.':'Exact meeting location not indexed.';
+     const follow=/requires? the previous hangout|previous hangout is required/i.test(note)?' Previous hangout required.':'';
+     const source=/per-link (?:Optional Events )?index only/i.test(note)?' Listed by one index.':/source conflict|source-list conflict/i.test(note)?' Sources disagree.':'';
+     add(prefix+'evening hangout','Evening: '+where+' Check link and route eligibility.'+follow+source+' Not a guaranteed meeting.');
+    }else if(k==='phoneInvitations'){
+     add(prefix+'phone invitation','Check for the phone prompt before committing your time. Accept if interested; timing and eligibility may vary.');
+    }else if(k==='dayOffInvites'){
+     add(prefix+'day-off invitation','Check the daytime invitation prompt and any prior acceptance requirement. Not a guaranteed extra activity.');
+    }else if(k==='optionalOutings'){
+     const kind=/scooter|ride/i.test(String(row[0])+' '+loc)?'scooter ride':/\bmovie\b/i.test(loc)?'movie outing':'optional outing';
+     add(prefix+kind,'Check access, prerequisites and available time before committing. Listed as a conditional option, not a required task.');
+    }else if(k==='invitationTriggers'){
+     if(has('phoneInvitations'))continue;
+     add(prefix+'invitation condition','Check the in-game invitation prompt and whether you have met its prerequisites. Receiving, accepting and attending are separate steps.');
+    }
+   }
+  }
+  if(!items.length&&milestones.some(x=>x[0]===date&&x[1]==='Missable'))add('Missable opportunity','Review the in-game prompt and prerequisites before advancing the date.');
+  if(items.length)out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><h3>'+esc(dateLabel(date))+' <small>'+ (offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></h3>'+items.join('')+'</section>');
  }
- return [...rows].sort(([a],[b])=>a.localeCompare(b)).map(([date,labels])=>{
-  const delta=days(d,date);
-  return p1Activity(dateLabel(date)+' · Potential optional opportunity',[...labels].join(' · ')+' · '+(delta===0?'Today':delta+' days ahead')+'. Indexed conditional metadata; check eligibility in the game on that date. No event details or outcomes shown.','Check');
- }).join('');
+ return out.length?'<p class="p1-muted">Conditional opportunities, not mandatory tasks. Names and logistics only; no scenes, answers or outcomes.</p>'+out.join(''):'';
 }
 // Only show generic guide-coverage categories, never private future records or tracked identities.
 function p11TodayCoverage(d){
@@ -2447,7 +2504,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-20';
+ const expected='inaba-web-v090-rc4-release-21';
  let checkId=0;
  async function check(){
   const id=++checkId;

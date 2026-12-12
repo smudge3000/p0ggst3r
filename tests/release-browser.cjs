@@ -42,6 +42,16 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Current-day plan summary must remain read-only and never leak to previews.
  await nav(p,'Today');
  const beforePlanRaw=await raw(p);
+ const compactErrandProbe=await p.evaluate(()=>{
+  const old=state.dailyActivities,d=state.date;
+  try{
+   state.dailyActivities={[d]:{'Free errands':{'errand|Shop':true}}};
+   const el=document.createElement('div');el.innerHTML=p13Errands(d,'Shop; Fuse; Shop');
+   const fold=el.querySelector('[data-completed-errands]');
+   return {collapsed:!!fold&&!fold.open,checked:fold?.querySelectorAll('input:checked').length,pending:el.querySelectorAll('input:not(:checked)').length,summary:fold?.querySelector('summary').textContent};
+  }finally{state.dailyActivities=old;}
+ });
+ assert.deepEqual(compactErrandProbe,{collapsed:true,checked:1,pending:1,summary:'Checked errands (1)'});
  const completionProbe=await p.evaluate(()=>{
   const old=state.dailyActivities,d=state.date;
   try{

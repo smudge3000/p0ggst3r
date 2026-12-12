@@ -2004,6 +2004,10 @@ function p10OptionalNames(row){
  const arc=['Magician','Priestess','Chariot','Emperor','Strength','Sun','Moon','Hanged Man','Jester','Aeon'].filter(n=>new RegExp('\\b'+n+'\\b','i').test(label));
  return arc.length?arc.join(' / ')+' Arcana':'';
 }
+function p10ClubRoute(arc){
+ const name=arc==='Sun'?({Music:'Ayane',Drama:'Yumi'})[state.culture]:arc==='Strength'?({Basketball:'Kou',Soccer:'Daisuke'})[state.club]:'';
+ return name?' Your saved '+arc+' club route: '+name+'.':'';
+}
 function p10OptionalDay(date){
  if(date<'2011-04-11'||date>'2012-03-20'||p14IsSkipped(date)||spoilerFar(date))return '';
  const fields=['phoneInvitations','eveningHangouts','dayOffInvites','optionalOutings','invitationTriggers'];
@@ -2013,18 +2017,26 @@ function p10OptionalDay(date){
   // Explicitly reviewed trigger logistics. Never display the raw event descriptions
   // or the date of a subsequent event outside the saved-date seven-day window.
   const reviewed=new Set();
+  if(date==='2011-05-28'&&has('phoneInvitations')){
+   add('Strength-club · phone invitation','Check at home in the evening for the call. Accept if interested.'+p10ClubRoute('Strength')+(state.club==='Basketball'?' One guide excludes Kou at Rank 4 or higher.':state.club==='Soccer'?' Guides disagree on the rank gate for Daisuke.':' Rank conditions vary by club.')+' Call receipt and the outing are separate. Sources differ on the call date.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+  }
+  if(date==='2011-05-29'&&has('dayOffInvites')){
+   add('Strength-club · day-off invitation','Check the previously received and accepted call; the Bathhouse clear is a listed condition.'+p10ClubRoute('Strength')+' Exact rank eligibility differs across guides.');reviewed.add('dayOffInvites');
+   if(has('phoneInvitations')||has('invitationTriggers')){add('Strength · disputed call marker','A separate calendar marks the call on this date; it is not confirmation of a second call.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');}
+   if(has('optionalOutings')){add('Chariot / Strength · special invitation','A separate calendar lists an invitation conditional on Kanji having been rescued. Do not count it as a second guaranteed time slot.');reviewed.add('optionalOutings');}
+  }
   if(date==='2011-07-01'&&has('invitationTriggers')){
-   add('Yosuke · movie invitation text','Enter your room to check for a text about a movie in Okina City. This is an invitation, not the outing itself. Access depends on your prior scooter rides and available time.');reviewed.add('invitationTriggers');
+   add('Yosuke · movie invitation text','Enter your room to check for a text about a movie in Okina City. This is an invitation, not the outing itself. Access depends on your prior scooter rides and available time.'+(state.questUnlocks?.Okina?' Your save marks Okina City unlocked.':''));reviewed.add('invitationTriggers');
   }
   if(date==='2011-07-02'&&has('phoneInvitations')){
-   add('Sun Arcana · phone invitation','Check at home for the conditional call. Accept if interested in the separate daytime opportunity and the call appears. Sources disagree about the call marker; the outing is a separate step.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+   add('Sun Arcana · phone invitation','Check at home for the conditional call. Accept if interested in the separate daytime opportunity and the call appears. Sources disagree about the call marker; the outing is a separate step.'+p10ClubRoute('Sun'));reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
   }
   if(date==='2011-07-03'&&has('dayOffInvites')){
-   add('Strength / Sun · day-off invitation','Daytime: check the invitation you received and accepted. Sunday July 3 is the working event date; one guide has a date/weekday mismatch. Club route and eligibility can differ.');reviewed.add('dayOffInvites');
-   if(has('invitationTriggers')){add('Separate phone calls · Strength / Sun','Another guide indexes separate calls today; one Strength call depends on accepting the Sun invitation. The Golden-calendar call marker differs. Do not assume all calls occur.');reviewed.add('invitationTriggers');}
+   add('Strength / Sun · day-off invitation','Daytime: check the invitation you received and accepted. Sunday July 3 is the working event date; one guide has a date/weekday mismatch. Club route and eligibility can differ.'+p10ClubRoute('Strength')+p10ClubRoute('Sun'));reviewed.add('dayOffInvites');
+   if(has('invitationTriggers')){add('Separate phone calls · Strength / Sun','Another guide indexes separate calls today; one Strength call depends on accepting the Sun invitation. The Golden calendar instead lists a Jester marker; its alignment with these calls is unresolved. Do not assume all calls occur.');reviewed.add('invitationTriggers');}
   }
   if(date==='2011-07-15'&&has('phoneInvitations')){
-   add('Strength Arcana · phone invitation','Enter your bedroom before evening activity. Check for the conditional group-study invitation; accept if interested. Sources disagree on the rank threshold.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
+   add('Strength Arcana · phone invitation','Enter your bedroom before evening activity. Check for the conditional group-study invitation; accept if interested. Sources disagree on the rank threshold.'+p10ClubRoute('Strength'));reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
   }
   if(date==='2011-06-11'&&has('phoneInvitations')){
    add('Yukiko · phone invitation','Check at home for the conditional call. Accept if interested. Sources disagree on the call-marker date.');reviewed.add('phoneInvitations');reviewed.add('invitationTriggers');
@@ -2036,12 +2048,12 @@ function p10OptionalDay(date){
    if(reviewed.has(k)||!has(k))continue;
    for(const row of rec[k]){
     if(!Array.isArray(row))continue;
-    const who=p10OptionalNames(row),prefix=who?who+' · ':'',loc=String(row[1]||''),note=String(row[2]||'');
-    const clubGate=/below Rank 4 or above Rank 6/i.test(note)?' One guide lists ranks 1–3 or 7–10.':/below-Rank-5 or above-Rank-6/i.test(note)?' One guide lists ranks 1–4 or 7–10.':/below-Rank-4 or Rank-10-romance/i.test(note)&&who.includes('Yumi')?' One guide lists below Rank 4 or Rank 10 on the romance route.':'';
-    const routeGate=/dungeon-clear condition applies/i.test(note)?' Current objective clear is a listed condition.':'';
+    const who=p10OptionalNames(row),prefix=who?who+' · ':'',loc=String(row[1]||''),note=[row[2],row[3]].filter(x=>typeof x==='string').join(' ');
+    const clubGate=/below[- ]Rank[- ]4 or above[- ]Rank[- ]6/i.test(note)&&who.includes('Kou')?' One guide lists Kou below Rank 4 or above Rank 6.':/below[- ]Rank[- ]5 or above[- ]Rank[- ]6/i.test(note)&&who.includes('Ai')?' One guide lists below Rank 5 or above Rank 6.':/below[- ]Rank[- ]4 or Rank[- ]10[- ]romance/i.test(note)&&who.includes('Yumi')?' One guide lists Yumi below Rank 4 or Rank 10 on the romance route.':'';
+    const routeGate=/dungeon-clear condition applies/i.test(note)&&who.includes('Kou')?' Current objective clear is a listed condition for Kou.':'';
     if(k==='eveningHangouts'){
      const where=/^Shopping District\b/i.test(loc)?'Check the Shopping District.':'Exact meeting location not indexed.';
-     const follow=/requires? the previous hangout|previous hangout is required/i.test(note)?' Previous hangout required.':'';
+     const follow=/requires? the previous (?:\w+ )?hangout|previous hangout is required/i.test(note)?' Previous hangout required.':'';
      const source=/per-link (?:Optional Events )?index only/i.test(note)?' Listed by one index.':/source conflict|source-list conflict/i.test(note)?' Sources disagree.':'';
      add(prefix+'evening hangout','Evening: '+where+' Check link and route eligibility.'+follow+source+clubGate+routeGate+' Not a guaranteed meeting.');
     }else if(k==='phoneInvitations'){

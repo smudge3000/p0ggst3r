@@ -42,6 +42,10 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  // Current-day plan summary must remain read-only and never leak to previews.
  await nav(p,'Today');
  const beforePlanRaw=await raw(p);
+ assert.equal(await p.locator('.p1-today-weather').count(),1);assert.equal(await p.locator('.p1-quickref').count(),0);assert.equal(await p.locator('.p13-activities').count(),0);
+ assert.equal(await p.evaluate(()=>p1RescueLevelTarget({index:1})), '25');
+ assert.equal(await p.evaluate(()=>dateCoverageGaps().some(x=>x[0]==='Encounter level guidance')),false);
+ assert.equal(await raw(p),beforePlanRaw);
  const compactErrandProbe=await p.evaluate(()=>{
   const old=state.dailyActivities,d=state.date;
   try{
@@ -198,6 +202,8 @@ async function remindersProbe(engine,name,origin){
  const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await ready(p);
  await p.evaluate(()=>{state.date='2011-06-30';state.club='Basketball';state.culture='Music';page='Today';planPreviewDate='';render();});
  const before=await raw(p),prior=await state(p),box=p.locator('.p10-optional-window');
+ const openUpcoming=async()=>{const fold=box.locator('[data-upcoming-reminders]');if(await fold.count()&&!(await fold.evaluate(e=>e.open)))await fold.locator('summary').click();};
+ assert.equal(await box.locator('[data-upcoming-reminders]').evaluate(e=>e.open),false);await openUpcoming();
  const text=await box.innerText();
  assert.match(text,/Kanji · evening hangout/);assert.match(text,/Exact meeting location not indexed/);
  assert.match(text,/Yosuke · movie invitation text/);assert.match(text,/Enter your room/);
@@ -209,11 +215,11 @@ async function remindersProbe(engine,name,origin){
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
  for(const screen of ['Missables','Quick Reference','Calendar','Detailed planner']){await nav(p,screen);assert.match(await p.locator('main').textContent(),/Kanji · evening hangout/,screen);assert.equal(await raw(p),before);assert.deepEqual(await state(p),prior);}
  await nav(p,'Today');
- await p.evaluate(()=>{state.date='2011-07-07';render();});assert.doesNotMatch(await box.innerText(),/Strength Arcana · phone invitation/);
- await p.evaluate(()=>{state.date='2011-07-08';render();});assert.match(await box.innerText(),/Enter your bedroom before evening activity/);
- await p.evaluate(()=>{state.date='2011-06-25';render();});assert.doesNotMatch(await box.locator('[data-reminder-date="2011-07-02"]').innerText(),/July 3|Jul 3/);
- await p.evaluate(()=>{state.date='2011-05-23';state.club='Basketball';render();});assert.match(await box.innerText(),/Kou at Rank 4 or higher/);assert.match(await box.innerText(),/Strength-club · day-off invitation/);assert.doesNotMatch(await box.innerText(),/Witch Detective|choose 'Sure'/);
- await p.evaluate(()=>{state.club='Soccer';render();});assert.match(await box.innerText(),/rank gate for Daisuke/);assert.doesNotMatch(await box.innerText(),/Kou at Rank 4 or higher/);
+ await p.evaluate(()=>{state.date='2011-07-07';render();});await openUpcoming();assert.doesNotMatch(await box.innerText(),/Strength Arcana · phone invitation/);
+ await p.evaluate(()=>{state.date='2011-07-08';render();});await openUpcoming();assert.match(await box.innerText(),/Enter your bedroom before evening activity/);
+ await p.evaluate(()=>{state.date='2011-06-25';render();});await openUpcoming();assert.doesNotMatch(await box.locator('[data-reminder-date="2011-07-02"]').innerText(),/July 3|Jul 3/);
+ await p.evaluate(()=>{state.date='2011-05-23';state.club='Basketball';render();});await openUpcoming();assert.match(await box.innerText(),/Kou at Rank 4 or higher/);assert.match(await box.innerText(),/Strength-club · day-off invitation/);assert.doesNotMatch(await box.innerText(),/Witch Detective|choose 'Sure'/);
+ await p.evaluate(()=>{state.club='Soccer';render();});await openUpcoming();assert.match(await box.innerText(),/rank gate for Daisuke/);assert.doesNotMatch(await box.innerText(),/Kou at Rank 4 or higher/);
  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS '+name+': actionable mobile optional reminders, date boundaries, no save writes.');
  }finally{await b.close();}
 }

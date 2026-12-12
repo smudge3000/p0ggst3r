@@ -45,10 +45,26 @@ function dateCoverageGaps(){
  if(!scheduleDay(d))rows.push(['Exact time-slot schedule','The daily restrictions are not fully indexed'+(cal[d]?'; legacy activity notes exist.':'.'),'Calendar']);
  if(weatherFor(d).some(w=>!w||/not indexed|unknown/i.test(w)))rows.push(['Weather','One or both weather slots are missing.','Calendar']);
  if(!cal[d]&&!scheduleDay(d)?.[4])rows.push(['Daily events & opportunities','No specific event note is indexed; that does not prove there is nothing to do.','Calendar']);
- const missing=linkDirectory.filter(l=>d>=l[2]&&['Day','Night','Special','Variable night'].includes(l[3])&&Number(state.links?.[l[0]]||0)>0&&Number(state.links?.[l[0]]||0)<10&&!(l[0]==='Jester'&&Number(state.links[l[0]])>=6)&&!rankChoices[l[0]]?.[Number(state.links[l[0]])+1]);
- if(missing.length)rows.push(['Next-rank dialogue missing',missing.map(l=>l[0]).join(', ')+' — no in-app choice sequence for your tracked next rank.','Social links']);
- if(!strategistActive())rows.push(['Encounter level guidance','No date-specific readiness range is indexed here; consult boss notes.','Bosses']);
- rows.push(['NPC exceptions & free errands','May–November daily candidates are indexed, but exact NPC exceptions, weather/rank outcomes, shopping stock and free activities still need verification.','Locations']);
+ // Audit the same current-rank references that the live Social Link page uses.
+ const missing=[],partial=[];
+ for(const l of linkDirectory){
+  const a=l[0],r=Number(state.links?.[a]||0);
+  if(!rc2ReachedPrompt(a,r)||['Fool','Judgement','Hermit','Empress'].includes(a)||(a==='Jester'&&r>=6))continue;
+  const z=rc2Rank(a,r);
+  if(!z){missing.push(a);continue;}
+  if(['Automatic metadata','Gated metadata','Request requirement'].includes(z.kind))continue;
+  const gate=rcRankDateGate(z);if(gate&&d<gate)continue;
+  const records=rcRankRecords(z),record=records.find(x=>x.id===z.wording)||records.find(x=>z.ids?.includes(x.id))||records[0];
+  const prompts=record?.prompts||[],safe=prompts.filter(rcRankPromptSafe);
+  if(!safe.length){if(z.v||z.ordinal||record)partial.push(a);else missing.push(a);continue;}
+  const vector=String(z.v||'').replace(/\s+/g,'');
+  if(safe.length!==prompts.length||record.reviewPartial||record.status==='disputed'||z.caution||(vector&&vector!==rcRankVector(record))||(z.ids?.length&&!records.some(x=>z.ids.includes(x.id))))partial.push(a);
+ }
+ if(missing.length)rows.push(['Next-rank answers not indexed',missing.join(', ')+' — no supported current transition found.','Social links']);
+ if(partial.length)rows.push(['Next-rank answers partial or disputed',partial.join(', ')+' — use the current-rank reference; incomplete or conflicting choices are not guaranteed.','Social links']);
+ const active=rescueMilestones().find(x=>d<=x.date&&rescueWindowReached(x)&&!rescueProgressFor(x.date).rescued);
+ if(active&&!p1RescueLevelTarget(active))rows.push(['Encounter level guidance','No advisory player-level target for the reached objective. See preparation and boss notes.','Bosses']);
+ rows.push(['NPC exceptions & free errands','Dated errands and routine schedules are indexed; exact rank, weather and one-off NPC exceptions remain incomplete. Check in-game access.','Locations']);
  return rows;
 }
 function coverageRow(title,desc,pageName){

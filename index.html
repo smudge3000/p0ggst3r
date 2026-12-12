@@ -333,6 +333,10 @@ header .version{background:transparent!important;border:1px solid #4b4b41!import
 .p1-completed-errands{margin:8px 0}
 .p1-completed-errands summary{min-height:44px;padding:10px 0;cursor:pointer}
 .p1-completed-errands label span{color:var(--muted)}
+.p1-today-weather{margin:0 0 10px}.p1-today-weather .p1-weather>div{padding:5px 8px}
+.p1-gap-row{border-top:1px solid var(--line);padding:7px 0}.p1-gap-row p{font-size:12px}
+.p1-activity-alternatives summary,.p11-coverage summary,[data-upcoming-reminders] summary{padding:10px 0;min-height:44px;cursor:pointer}
+.p1-bottom-actions button{min-height:44px}
 .p1-walkthrough .p1-tabs button{min-height:44px}
 .p1-choice-note{margin:6px 0 10px;font-size:12px;color:var(--muted)}
 @media(max-width:360px){.p1-slot-summary{grid-template-columns:1fr}}
@@ -2160,10 +2164,10 @@ function p10OptionalDay(date){
   }
   return items.join('');
 }
-function p10OptionalReminderRows(d){
+function p10OptionalReminderRows(d,start=0){
  if(d!==state.date)return '';
  const out=[];
- for(let offset=0;offset<=7;offset++){
+ for(let offset=start;offset<=7;offset++){
   const date=p12Shift(d,offset),items=p10OptionalDay(date);
   if(items)out.push('<section class="p10-reminder-day" data-reminder-date="'+esc(date)+'"><h3>'+esc(dateLabel(date))+' <small>'+ (offset===0?'Today':offset===1?'Tomorrow':offset+' days ahead')+'</small></h3>'+items+'</section>');
  }
@@ -2172,8 +2176,8 @@ function p10OptionalReminderRows(d){
 // Only show generic guide-coverage categories, never private future records or tracked identities.
 function p11TodayCoverage(d){
  if(d!==state.date||p14IsSkipped(d))return '';
- const labels=[...new Set(dateCoverageGaps().map(x=>x[0]))];
- return p1Box('What is missing today?',`<details><summary>Guide coverage and limitations</summary><p class="p1-muted">These are guide-data gaps, not tasks you missed. Missing information does not establish that an activity is unavailable.</p>${labels.length?'<ul>'+labels.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>No additional gap flagged by this summary; that does not mean all fields are verified.</p>'}${p1Link('Open full coverage','Coverage')}</details>`,'p11-coverage');
+ const gaps=dateCoverageGaps();
+ return `<details class="p1-box p11-coverage"><summary>Guide coverage and limitations · ${gaps.length} ${gaps.length===1?'area':'areas'}</summary><p class="p1-muted">These are guide-data gaps, not tasks you missed. Missing information does not establish that an activity is unavailable.</p>${gaps.map(([n,detail,p])=>`<div class="p1-gap-row"><b>${esc(n)}</b><p>${esc(detail)}</p>${p1Link('Open reference',p)}</div>`).join('')||'<p>No additional gap flagged; not proof of full verification.</p>'}${p1Link('Full coverage','Coverage')}</details>`;
 }
 function p1PlannedTaskCheck(d,slot,task){
  if(d!==state.date||!['Afternoon','Evening'].includes(slot)||!task)return '';
@@ -2191,6 +2195,13 @@ function p1DaySlotSummary(d,day,night,showNotes){
   const planned=!!task&&!info.restricted;
   return '<div class="p1-slot-summary-item'+(planned?' has-plan':'')+(info.restricted?' is-restricted':'')+'" data-slot-summary="'+slot+'"><b>'+slot+'</b><small>'+esc(info.status)+'</small>'+(showNotes&&d===state.date&&!info.restricted?'<p>'+ (planned?p1Text(task):'No plan noted')+'</p>'+(planned?p1PlannedTaskCheck(d,slot,task):''):'')+'</div>';
  }).join('')+'</div>';
+}
+// Advisory player-level targets, not enemy-level requirements. Source: Alex Richards,
+// Last Word on Gaming, 2023-02-15 (P4G Switch), recommended boss level guide.
+// Earlier Bathhouse recommendation overlaps at level 25.
+// Only render for a reached, incomplete rescue; later targets remain hidden.
+function p1RescueLevelTarget(x){
+ return x?({1:'25',2:'35–36',3:'43–45',4:'53–55',5:'65',6:'72–75'})[x.index]||'':'';
 }
 function p1DeadlineCountdown(d,end){
  const n=days(d,end);
@@ -2210,20 +2221,25 @@ function p1TimeSensitive(d,r,reached){
  }
  return rows.length?p1Box('Time-sensitive checks',rows.join('')+p1Link('Missable radar','Missables'),'p1-reminders-box'):'';
 }
+function p1TodayOptional(d){
+ if(d!==state.date)return '';
+ const today=p10OptionalDay(d),later=p10OptionalReminderRows(d,1);
+ return today||later?p1Box('Optional reminders',`${today?`<section data-reminder-date="${esc(d)}"><h3>Today</h3>${today}</section>`:''}${later?`<details data-upcoming-reminders><summary>Upcoming · next seven days</summary>${later}</details>`:''}${p1Link('Missable radar','Missables')}`,'p10-optional-window'):'';
+}
 function p1Today(){const d=planPreviewDate||state.date,r=phase1June[d]||p13Overlay[d],future=d>state.date,isPreview=d!==state.date;const day=p1Slot(d,'Afternoon'),night=p1Slot(d,'Evening');const dateHead=`<div class="p1-datehead"><div><div class="p1-kicker">${isPreview?'DATE PREVIEW · READ ONLY':'YOUR WALKTHROUGH'}</div><h1>${esc(dateLabel(d))}</h1><p>${isPreview?'Saved date: '+esc(dateLabel(state.date)):'Level '+esc(state.level)+' · Saved playthrough'}</p></div><div class="p1-arrows">${p1Button('‹','p1Shift','data-offset="-1" aria-label="Previous preview date"')}${p1Button('›','p1Shift','data-offset="1" aria-label="Next preview date"')}</div></div>`;
  const banner=isPreview?`<div class="p1-preview">Browsing does not change your save. ${p1Button('Return to today','p1ReturnToday')} ${p1Link('Open calendar','Calendar')} ${p1Button('Set as game date…','setCalendarDate','data-date="'+esc(d)+'"')}</div>`:'';
  if(future)return `<div class="p1-shell">${dateHead}${banner}${p1Box('Weather',p1WeatherLine(d))}${p1Box('Future date','<p>Story and date-specific gameplay details stay hidden until you reach this date. Weather is available for planning.</p>'+p1Link('Open calendar','Calendar'))}</div>`;
  if(p14IsSkipped(d))return `<div class="p1-shell">${dateHead}${banner}${p1Box('Weather',p1WeatherLine(d))}${p1Box('Calendar label','<p>No ordinary playable activity is documented for this date on the archived route. Follow the actual in-game date.</p>')}</div>`;const reached=r&&(/^2011-06-(24|25)$/.test(d)?(!!state.done?.spoilerThirdDungeonReached||!!state.reveal?.confirmedIdentities?.some(x=>String(x).toLowerCase()==='rise')):true);
  const knownRescue=d===state.date?rescueMilestones().find(x=>d<=x.date&&rescueWindowReached(x)&&!rescueProgressFor(x.date).rescued):null;
- let priority=knownRescue?`<div class="p1-urgent"><span>!</span><div><b>Current objective deadline: ${esc(dateLabel(knownRescue.date))}</b><p>${esc(p1DeadlineCountdown(d,knownRescue.date))} · finish the objective before spending time on optional activities.</p></div>${p1Link('Rescue Tracker','Rescue Tracker')}</div>`:'';
+ let priority=knownRescue?`<div class="p1-urgent"><span>!</span><div><b>Current objective deadline: ${esc(dateLabel(knownRescue.date))}</b><p>${esc(p1DeadlineCountdown(d,knownRescue.date))} · finish the objective before optional activities.</p>${p1RescueLevelTarget(knownRescue)?`<p><b>Your Lv ${esc(state.level)} · advisory target Lv ${esc(p1RescueLevelTarget(knownRescue))}</b> (Normal; skills and supplies matter too).</p>`:''}</div>${p1Link('Rescue Tracker','Rescue Tracker')}</div>`:'';
  if(r&&reached&&!knownRescue)priority+=`<div class="p1-urgent normal"><span>↳</span><div><b>Today's priority</b><p>${p1Text(p13DayText(d,r.priority,'Choose one eligible activity; follow the in-game objective first.'))}</p></div></div>`;
  if(r&&!reached)priority+=`<div class="p1-urgent normal"><span>↳</span><div><b>Follow your current in-game prompt</b><p>Confirm the relevant encounter in My save before revealing additional progression details.</p></div></div>`;
  priority+=p1TimeSensitive(d,r,reached);
  const ans=p14Answers(d,r,reached);
  let reminder=p14Reminders(d,r,reached);
  const tabs=['Free errands','Afternoon','Evening'];let actions='';
- if(p1Tab==='Free errands'){actions=r&&reached?p13Errands(d,p13DayText(d,r.errand,'Check eligible errands and quest objectives before spending time.')):(r?'<p>Confirm the current encounter before showing detailed instructions.</p>':'<p>Detailed research integration for this month is pending. Existing references are available below.</p>');if(!day.restricted)actions+=p1Activity('Before you spend time','Shop, fuse, collect eligible quest rewards and catch bugs if unlocked.','Free');actions+=`<div class="p1-actions">${p1Link('Quests','Quests')}${p1Link('Inventory','Inventory')}${p1Link('Locations','Locations')}</div>`;}else{let slot=p1Tab,s=slot==='Afternoon'?day:night,txt=r&&reached?p13DayText(d,r[slot==='Afternoon'?'day':'night'],'Choose one eligible activity after checking the current in-game prompt.'):'Follow the actual in-game availability and choose an eligible activity.';actions=p1Activity(slot+' plan',txt,s.restricted?'Restricted':s.status==='Conditional'?'Conditional':'1 slot');if(!s.restricted)actions+=p1SlotCandidates(d,slot);actions+=`<label class="p1-plan-label">My plan <input data-field="slots.${esc(d)}.${slot}.task" value="${esc(state.slots?.[d]?.[slot]?.task||'')}" placeholder="Choose or note an activity" ${isPreview?'disabled':''}></label>`;}
- return `<div class="p1-shell">${dateHead}${banner}${p14EventBanner(d)}${priority}<div class="p1-layout"><div class="p1-primary">${p1Box('Daily walkthrough',`${p1DaySlotSummary(d,day,night,!isPreview&&(!r||reached))}<div class="p1-tabs" role="group" aria-label="Time slot">${tabs.map(t=>`<button data-act="p1Tab" data-tab="${t}" aria-pressed="${p1Tab===t}" class="${p1Tab===t?'selected':''}">${t}</button>`).join('')}</div><p class="p1-choice-note">${p1Tab==='Free errands'?'Check free errands first. They do not use an ordinary time slot when available.':'Choose one eligible activity for this period. Checking an activity does not advance your game date or Social Link rank.'}</p>${actions}`,'p1-walkthrough')}${p1Box('Quick reference',`<div class="p1-tilegrid">${[['Time costs','p1Lookup','time costs'],['Personas','Personas'],['Quests','Quests'],['Combat','Combat']].map(([n,a,q])=>q?`<button data-act="p1Lookup" data-query="${q}">${n}<span>↗</span></button>`:`<button data-go="${a}">${n}<span>↗</span></button>`).join('')}</div>`,'p1-quickref')}<div class="p1-actions p1-bottom-actions">${p1Link('Full reference library','Library')}${p1Link('My save','My save')}</div></div><div class="p1-secondary">${p1Box('Weather',p1WeatherLine(d),'p1-weather-box')}${ans?p1Box('Today’s answers',ans,'p1-answers-box'):''}${(!r||reached)?p1Box('Home & fridge',p12Home(d),'p12-home'):''}${reminder?p1Box('Daily reminders',reminder+p1Link('Missable radar','Missables'),'p1-reminders-box'):''}${p10OptionalReminderRows(d)?p1Box('Optional reminders · next seven days',p10OptionalReminderRows(d)+p1Link('Missable radar','Missables'),'p10-optional-window'):''}${p13ForecastCard(d)}${p1Box('Other things you can do',p13ActivityPanel(d,p1Tab),'p13-activities')}${p11TodayCoverage(d)}</div></div><div class="p1-note">${p14DayMeta[d]?(p14DayMeta[d].month+' walkthrough · conditional guidance'):'Existing datebook · conditional guidance; detailed consolidation pending.'} · <button class="text-button" data-go="Detailed planner">Open existing detailed planner (legacy)</button></div></div>`;
+ if(p1Tab==='Free errands'){actions=r&&reached?p13Errands(d,p13DayText(d,r.errand,'Check eligible errands and quest objectives before spending time.')):(r?'<p>Confirm the current encounter before showing detailed instructions.</p>':'<p>Detailed research integration for this month is pending. Existing references are available below.</p>');if(!day.restricted)actions+=p1Activity('Before you spend time','Shop, fuse, collect eligible quest rewards and catch bugs if unlocked.','Free');actions+=`<div class="p1-actions">${p1Link('Quests','Quests')}${p1Link('Inventory','Inventory')}${p1Link('Locations','Locations')}</div>`;}else{let slot=p1Tab,s=slot==='Afternoon'?day:night,txt=r&&reached?p13DayText(d,r[slot==='Afternoon'?'day':'night'],'Choose one eligible activity after checking the current in-game prompt.'):'Follow the actual in-game availability and choose an eligible activity.';actions=p1Activity(slot+' plan',txt,s.restricted?'Restricted':s.status==='Conditional'?'Conditional':'1 slot');if(!s.restricted)actions+=p1SlotCandidates(d,slot);actions+=`<label class="p1-plan-label">My plan <input data-field="slots.${esc(d)}.${slot}.task" value="${esc(state.slots?.[d]?.[slot]?.task||'')}" placeholder="Choose or note an activity" ${isPreview?'disabled':''}></label>`;if(!s.restricted)actions+=`<details class="p1-activity-alternatives"><summary>Other ${slot.toLowerCase()} activities</summary>${p13ActivityPanel(d,slot)}</details>`;}
+ return `<div class="p1-shell">${dateHead}${banner}${p14EventBanner(d)}${priority}<div class="p1-today-weather">${p1WeatherLine(d)}</div>${ans?p1Box('Today’s answers',ans,'p1-answers-box'):''}<div class="p1-layout"><div class="p1-primary">${p1Box('Daily walkthrough',`${p1DaySlotSummary(d,day,night,!isPreview&&(!r||reached))}<div class="p1-tabs" role="group" aria-label="Time slot">${tabs.map(t=>`<button data-act="p1Tab" data-tab="${t}" aria-pressed="${p1Tab===t}" class="${p1Tab===t?'selected':''}">${t}</button>`).join('')}</div><p class="p1-choice-note">${p1Tab==='Free errands'?'Check free errands first. They do not use an ordinary time slot when available.':'Choose one eligible activity for this period. Checking an activity does not advance your game date or Social Link rank.'}</p>${actions}`,'p1-walkthrough')}<div class="p1-actions p1-bottom-actions"><button data-act="p1Lookup" data-query="time costs">Time costs ↗</button>${p1Link('Library','Library')}${p1Link('Personas','Personas')}${p1Link('My save','My save')}</div></div><div class="p1-secondary">${(!r||reached)&&(p12Fridge[d]||p12Cooking[d])?p1Box('Home & fridge',p12Home(d),'p12-home'):''}${reminder?p1Box('Daily reminders',reminder+p1Link('Missable radar','Missables'),'p1-reminders-box'):''}${p1TodayOptional(d)}${p13ForecastCard(d)}${p11TodayCoverage(d)}</div></div><div class="p1-note">${p14DayMeta[d]?(p14DayMeta[d].month+' walkthrough · conditional guidance'):'Existing datebook · conditional guidance; detailed consolidation pending.'} · <button class="text-button" data-go="Detailed planner">Open existing detailed planner (legacy)</button></div></div>`;
 }
 const p1LookupRecords=[
  ['Fishing','Does fishing pass time?','1 slot','Fishing uses one committed time slot; bug catching is free. Cancellation timing is unverified.','fish river beach bait fishing time spend pass advance'],
@@ -2645,7 +2661,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-29';
+ const expected='inaba-web-v090-rc4-release-30';
  let checkId=0;
  async function check(){
   const id=++checkId;

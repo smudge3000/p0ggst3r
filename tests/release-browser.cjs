@@ -35,10 +35,33 @@ async function testBrowser(engine,name,origin){const b=await engine.launch({head
  assert.ok(await p.locator('.p1-arrows button').first().evaluate(el=>{const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44;}),'date controls too small');
  await nav(p,'My save');
  assert.ok(await p.locator('[data-act=export]').evaluate(el=>el.getBoundingClientRect().height>=44),'backup control too small');
- const help=await ctx.newPage();await help.goto(new URL('lite.html',origin).href);
+ const help=await ctx.newPage();await help.setViewportSize({width:390,height:844});await help.goto(new URL('lite.html',origin).href);
  assert.equal(await help.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(24, 26, 28)');
  assert.ok(await help.evaluate(()=>document.documentElement.scrollWidth<=391));await help.close();
  console.log('PASS '+name+': mobile polish, dark help and backup touch targets.');
+ // Current-day plan summary must remain read-only and never leak to previews.
+ await nav(p,'Today');
+ const beforePlanRaw=await raw(p);
+ const summary=await p.evaluate(()=>{
+  const oldSlots=state.slots,oldTab=p1Tab,oldPreview=planPreviewDate;
+  const slot=['Afternoon','Evening'].find(x=>!p1Slot(state.date,x).restricted);
+  if(!slot)throw Error('Expected at least one ordinary slot for the synthetic QA date');
+  try{
+   state.slots={...oldSlots,[state.date]:{...oldSlots?.[state.date],[slot]:{...oldSlots?.[state.date]?.[slot],task:'Synthetic plan <check>'}}};
+   planPreviewDate='';p1Tab='Free errands';render();
+   const row=document.querySelector('[data-slot-summary="'+slot+'"]');
+   const result={count:document.querySelectorAll('[data-slot-summary]').length,planned:row?.classList.contains('has-plan'),note:row?.textContent.includes('Synthetic plan <check>'),escaped:!row?.querySelector('check')};
+   planPreviewDate='2011-07-02';render();result.futureHidden=!document.querySelector('[data-slot-summary]')&&!document.querySelector('main').textContent.includes('Synthetic plan');
+   return result;
+  }finally{state.slots=oldSlots;p1Tab=oldTab;planPreviewDate=oldPreview;render();}
+ });
+ assert.deepEqual(summary,{count:2,planned:true,note:true,escaped:true,futureHidden:true});
+ await p.locator('.p1-walkthrough [data-act=p1Tab][data-tab=Evening]').click();
+ assert.equal(await p.locator('.p1-walkthrough [data-act=p1Tab][data-tab=Evening]').getAttribute('aria-pressed'),'true');
+ assert.equal(await raw(p),beforePlanRaw,'viewing and switching slots must not write progress');
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=391),'slot overview overflows mobile');
+ console.log('PASS '+name+': daily plan overview, escaped notes, read-only navigation and future privacy.');
+
 
  if(baseline){root=baseline;await p.reload();await ready(p);assert.deepEqual(await state(p),updated,'rollback must preserve old and new fields');root=candidate;await p.reload();await ready(p);}
  await nav(p,'My save');const downloadPromise=p.waitForEvent('download');await p.locator('[data-act=export]').click();const download=await downloadPromise;assert.deepEqual(JSON.parse(fs.readFileSync(await download.path(),'utf8')),updated,'export must match saved state');

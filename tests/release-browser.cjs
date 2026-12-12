@@ -166,6 +166,18 @@ async function remindersProbe(engine,name,origin){
  }finally{await b.close();}
 }
 
+async function practicalReferenceProbe(engine,name,origin){
+ const b=await engine.launch({headless:true});try{
+ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(origin);await ready(p);
+ await p.evaluate(()=>{state.date='2011-07-17';state.links.Emperor=1;state.links.Empress=1;state.stats.Knowledge=2;state.quest[18]='Collected';state.quest[20]='Accepted';page='Books & jobs';render();});
+ const before=await raw(p),prior=await state(p);
+ let content=await p.locator('main').textContent();assert.match(content,/conditional group study after the July 15 bedroom phone trigger/);assert.doesNotMatch(content,/allergic to math|Choose Sure then Thanks/);
+ await nav(p,'Quests');await p.evaluate(()=>{questTab='All';render();});content=await p.locator('main').textContent();assert.match(content,/Next step:/);assert.match(content,/Return to the giver/);
+ await nav(p,'Social links');content=await p.locator('main').textContent();assert.match(content,/Initial stat gate: Knowledge 3 · your rank 2/);
+ const option=await p.evaluate(()=>p13ActivityRow({name:'Translation',place:'Home',benefit:'Expression',cost:'1 slot',gate:'Knowledge rank 3',met:false},state.date,'Evening'));assert.match(option,/Your Knowledge: Rank 2 \/ required 3/);
+ assert.equal(await raw(p),before);assert.deepEqual(await state(p),prior);assert.deepEqual(errors,[]);await ctx.close();console.log('PASS '+name+': practical book routes, quest steps, saved-stat comparison and read-only reference.');
+ }finally{await b.close();}
+}
 async function gitSyncProbe(origin){
  const b=await chromium.launch({headless:true});try{
  const ctx=await b.newContext({serviceWorkers:'block'});const p=await ctx.newPage();p.on('dialog',d=>d.accept());await p.goto(origin);await ready(p);
@@ -194,4 +206,4 @@ async function gitSyncProbe(origin){
  }finally{await b.close();}
 }
 
-(async()=>{const s=http.createServer(serve);let tls;try{const port=await listen(s);for(const [engine,name] of [[chromium,'Chromium'],[webkit,'WebKit']]){await testBrowser(engine,name,`http://127.0.0.1:${port}/`);await contracts(engine,name,`http://127.0.0.1:${port}/`);await remindersProbe(engine,name,`http://127.0.0.1:${port}/`);}await gitSyncProbe(`http://127.0.0.1:${port}/`);if(!process.env.INABA_TLS_KEY||!process.env.INABA_TLS_CERT)throw Error('TLS key and certificate required for offline QA');tls=https.createServer({key:fs.readFileSync(process.env.INABA_TLS_KEY),cert:fs.readFileSync(process.env.INABA_TLS_CERT)},serve);await offline(`https://127.0.0.1:${await listen(tls)}/`);}finally{await close(s);if(tls)await close(tls);}})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{const s=http.createServer(serve);let tls;try{const port=await listen(s);for(const [engine,name] of [[chromium,'Chromium'],[webkit,'WebKit']]){await testBrowser(engine,name,`http://127.0.0.1:${port}/`);await contracts(engine,name,`http://127.0.0.1:${port}/`);await remindersProbe(engine,name,`http://127.0.0.1:${port}/`);await practicalReferenceProbe(engine,name,`http://127.0.0.1:${port}/`);}await gitSyncProbe(`http://127.0.0.1:${port}/`);if(!process.env.INABA_TLS_KEY||!process.env.INABA_TLS_CERT)throw Error('TLS key and certificate required for offline QA');tls=https.createServer({key:fs.readFileSync(process.env.INABA_TLS_KEY),cert:fs.readFileSync(process.env.INABA_TLS_CERT)},serve);await offline(`https://127.0.0.1:${await listen(tls)}/`);}finally{await close(s);if(tls)await close(tls);}})().catch(e=>{console.error(e);process.exitCode=1});

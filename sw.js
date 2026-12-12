@@ -1,4 +1,4 @@
-const CACHE='inaba-web-v090-rc4-release-22';
+const CACHE='inaba-web-v090-rc4-release-23';
 const ASSETS=['./','./index.html','./data/daily-life.js','./data/late-calendar.js','./data/calendar-date-universe.js','./data/early-calendar-research.js','./data/late-calendar-research.js','./data/social-progression.js','./data/expansion.js','./data/bathhouse.js','./data/persona-index.js','./data/persona-skills.js','./data/persona-fusion.js','./data/may-calendar.js','./data/june-calendar.js','./data/july-calendar.js','./data/august-september-calendar.js','./data/october-november-calendar.js','./data/october-13-category-month-closure-audit.js','./data/november-13-category-month-closure-audit.js','./data/december-13-category-month-closure-audit.js','./data/calendar-coverage-audit.js','./app/strategist.js','./app/coverage.js','./app/social-progression.js','./app/social-plan.js','./lite.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 // Each release precaches a complete asset set. Existing open clients keep their old worker
 // until they close, avoiding a worker switch halfway through an active play session.

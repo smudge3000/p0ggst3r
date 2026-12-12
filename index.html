@@ -1339,6 +1339,16 @@ function questSummary(){
  return card('Quest radar','<p><b>'+ready.length+' confirmed quest details ready to turn in · '+newOnes.length+' potentially available</b></p>'+ready.slice(0,5).map(q=>'<div class="row"><span>Q'+q[0]+' · '+esc(q[1])+'</span><span class="small">'+esc(q[3])+'</span></div>').join('')+'<p class="small">Unaccepted requests and character-specific quest details stay hidden until you accept them and confirm the relevant encounter.</p><button data-go="Quests">Open quest journal →</button>');
 }
 
+function questNextAction(q){
+ const status=questStatus(q[0]),lock=questLock(q);
+ if(!questIdentityVisible(q)||spoilerFar(q[2]))return '';
+ if(status==='Completed')return 'Hand-in marked complete in your tracker.';
+ if(questExpired(q))return 'The recorded hard deadline has passed. Check your in-game journal.';
+ if(lock)return 'Before accepting: '+safeIdentityText(lock)+'.';
+ if(status==='Collected')return 'Return to the giver at '+safeIdentityText(q[3])+'. Confirm the hand-in before marking Completed.';
+ if(status==='Not started')return 'Speak to the giver at '+safeIdentityText(q[3])+' and accept the request if offered.';
+ return 'Work on the objective below; confirm items or interactions in-game before marking Collected.';
+}
 function questPage(){
  const completed=quests.filter(q=>questComplete(q[0])).length,tabs=['All','Open','Accepted','Collected','Items needed','Upcoming deadlines','Completed','Locked','Past target','Expired'];
  const candidates=quests.filter(q=>{const st=questStatus(q[0]),deadline=questDeadlineDate(q),daysAhead=deadline?days(state.date,deadline):null;if(questTab==='All')return true;if(questTab==='Locked')return !!questLock(q)&&!questExpired(q);if(questTab==='Past target')return questPastTarget(q)&&st!=='Not started'&&questIdentityVisible(q);if(questTab==='Expired')return questExpired(q);if(questTab==='Completed')return st==='Completed';if(questTab==='Items needed')return st!=='Completed'&&!!questItemDependencies?.[q[0]]?.items?.length;if(questTab==='Upcoming deadlines')return st!=='Completed'&&!!deadline&&daysAhead>=0&&daysAhead<=14;if(!questVisible(q)||questExpired(q)||st==='Completed')return false;return questTab==='Open'?st==='Not started':st===questTab});
@@ -1359,7 +1369,7 @@ function questPage(){
   const timing=deadline?'<p class="small quest-deadline-note">'+esc(deadline)+'</p>':'<p class="small">No deadline is established in the structured record; unknown does not mean no deadline.</p>';
   const lockHtml=lock?'<p class="danger">Access not yet confirmed: '+esc(safeIdentityText(lock))+'</p>':'';
   return '<article class="quest-sheet-row">'+
-   '<div class="quest-sheet-cell quest-sheet-name" data-label="Quest"><b>Q'+q[0]+' · '+esc(title)+'</b><span class="pill">'+esc(questStatus(q[0]))+'</span>'+lockHtml+'</div>'+
+   '<div class="quest-sheet-cell quest-sheet-name" data-label="Quest"><b>Q'+q[0]+' · '+esc(title)+'</b><span class="pill">'+esc(questStatus(q[0]))+'</span>' +lockHtml+(questNextAction(q)?'<p class="quest-next-action"><b>Next step:</b> '+esc(questNextAction(q))+'</p>':'')+'</div>'+
    '<div class="quest-sheet-cell" data-label="Giver / location">'+esc(location)+'</div>'+
    '<div class="quest-sheet-cell" data-label="Availability / prerequisites"><p><b>First listed:</b> '+esc(dateLabel(q[2]))+'</p>'+availability+'</div>'+
    '<div class="quest-sheet-cell" data-label="Accept-by / deadline">'+timing+(info?.acceptanceDate?'<p class="small"><b>Accept-by:</b> '+esc(dateLabel(info.acceptanceDate))+'</p>':'')+'</div>'+
@@ -1399,7 +1409,19 @@ function datebookBookStockConflictHtml(d){
 }
 
 function bookRadar(){const available=books.filter(b=>bookVisible(b)&&bookStatus(b[1])==='Not owned'&&b[4]>0),owned=books.filter(b=>bookStatus(b[1])==='Owned'),read=books.filter(b=>bookStatus(b[1])==='Read').length;return card('Book & shopping radar','<p><b>'+read+'/'+books.length+' read · '+owned.length+' owned, unread</b></p><p class="small">'+available.length+' bookstore titles with a listed or possible availability date on or before today, not marked owned. Confirm actual stock.</p>'+available.filter(b=>!bookStockWindow(state.date)||!bookFirstStockConflict(b)).slice(0,4).map(b=>'<div class="row"><span>'+esc(b[1])+(bookFirstStockConflict(b)?' · date disputed':'')+'</span><span>¥'+b[4].toLocaleString('en-US')+'</span></div>').join('')+bookStockReminder(state.date,true)+'<button data-go="Books & jobs">Open book checklist →</button>')}
-function bookPage(){return heading('Daily life','Books & jobs','Collection tracker and stat-building reference.')+`<div class="grid">${card('Books','<p><b>'+books.filter(b=>bookStatus(b[1])==='Read').length+'/'+books.length+' read</b> · Future titles hidden until their date.</p>'+tbl(['Book','Benefit / chapters','Source / price','Status'],books.filter(x=>(bookVisible(x)||bookStatus(x[1])!=='Not owned')&&!hasUnconfirmedCharacterReference(x[1]+' '+bookSourceNote(x))).map(x=>[esc(x[1]),esc(x[2]+' · '+x[3]+' chapters'),esc((x[4]?'Bookstore · ¥'+x[4].toLocaleString('en-US'):'')+(bookSourceNote(x)?' '+bookSourceNote(x):'')),select('books.'+x[1],['Not owned','Owned','Read'],bookStatus(x[1]))])))}${card('Part-time jobs',tbl(['Job','When / requirement','Benefit'],[['Envelope','Home','Diligence'],['Translation','Home · Knowledge 2','Expression'],['Origami','Home · Diligence 2','Understanding'],['Daycare','Mon/Fri/Sat · Understanding 2','Understanding / Temperance'],['Hospital','Wed/Thu/Fri night · Diligence 3; from May 26','Courage / Devil'],['Tutor','Tue/Thu/Sat night · Understanding 5; from May 26','Expression / Tower']]))}</div>`}
+function bookPracticalNote(b,d=state.date){
+ if(!bookVisible(b,d))return '';
+ const routes={
+  'Witch Detective':'May 29 daytime: requires the accepted Strength-club call and a cleared Bathhouse according to the indexed route. Call timing and rank gates differ; another source also lists a rescue condition. The separate Chariot/Strength invitation is not a second guaranteed outing.',
+  'Poly-land':'July 17: conditional group study after the July 15 bedroom phone trigger and accepted invitation. Club-rank conditions differ between guides. Check the book opportunity in-game; exact dialogue is hidden.',
+  'The O-Cha Way':'August 10: conditional sports-club invitation. One indexed guide excludes basketball ranks 5, 6 and 10, and soccer rank 10. Check the actual invitation.',
+  'The Divine Way':'August 21: conditional festival invitation; check relationship and rank eligibility. The exact scene and choices remain hidden.'
+ };
+ if(routes[b[1]])return routes[b[1]]+(d>b[0]?' The indexed event date has passed; later acquisition is not established here.':'');
+ if(b[4]>0)return 'Check the bookstore in Shopping District South. ';
+ return '';
+}
+function bookPage(){return heading('Daily life','Books & jobs','Collection tracker and stat-building reference.')+`<div class="grid">${card('Books','<p><b>'+books.filter(b=>bookStatus(b[1])==='Read').length+'/'+books.length+' read</b> · Future titles hidden until their date.</p>'+tbl(['Book','Benefit / chapters','Source / price','Status'],books.filter(x=>(bookVisible(x)||bookStatus(x[1])!=='Not owned')&&!hasUnconfirmedCharacterReference(x[1]+' '+bookSourceNote(x))).map(x=>[esc(x[1]),esc(x[2]+' · '+x[3]+' chapters'),esc((x[4]?'¥'+x[4].toLocaleString('en-US')+' · ':'')+(bookPracticalNote(x)||bookSourceNote(x))+(x[4]&&bookSourceNote(x)?' '+bookSourceNote(x):'')),select('books.'+x[1],['Not owned','Owned','Read'],bookStatus(x[1]))])))}${card('Part-time jobs',tbl(['Job','When / requirement','Benefit'],[['Envelope','Home','Diligence'],['Translation','Home · Knowledge 2','Expression'],['Origami','Home · Diligence 2','Understanding'],['Daycare','Mon/Fri/Sat · Understanding 2','Understanding / Temperance'],['Hospital','Wed/Thu/Fri night · Diligence 3; from May 26','Courage / Devil'],['Tutor','Tue/Thu/Sat night · Understanding 5; from May 26','Expression / Tower']]))}</div>`}
 function quickReferencePage(){
  const d=state.date,w=weatherFor(d),rainy=w.some(x=>/rain|thunder/i.test(x));
  const weatherText=w.every(x=>x&&!/not indexed|unknown/i.test(x))?'Afternoon: '+w[0]+' · Evening: '+w[1]:'Forecast not indexed for both daily slots.';
@@ -2247,7 +2269,7 @@ function p13Activities(d,slot){
  if(night||homeOnly){add('Study at home','Room desk','Knowledge +3 base; book and other bonuses conditional','1 slot','Home access and free slot.');add('Read a book','Room','Book-specific progress / stat benefits','1 slot','Choose an owned unfinished book.');}
  return rows;
 }
-function p13ActivityRow(r,d,slot){const lock=!r.met,can=d===state.date&&r.met&&!p1Slot(d,slot).restricted;return `<div class="p13-option ${lock?'p13-locked':''}"><div class="p13-option-head"><b>${esc(r.name)}</b><div class="p13-option-actions"><span class="p1-cost">${esc(lock?'Stat gate':r.cost)}</span>${can?`<button class="p13-plan" data-act="p13ChooseActivity" data-date="${d}" data-slot="${slot}" data-title="${esc(r.name)}" aria-label="Use ${esc(r.name)} in my plan">+ Plan</button>`:''}</div></div><p>${esc(r.benefit)}</p><small>${esc(r.place)} · ${esc(r.gate)}</small></div>`;}
+function p13ActivityRow(r,d,slot){const lock=!r.met,can=d===state.date&&r.met&&!p1Slot(d,slot).restricted;const match=String(r.gate).match(/(Knowledge|Courage|Diligence|Expression|Understanding) rank (\d+)/i),savedRank=match?Number(state.stats?.[match[1]]||1):null;const statNote=match?'Your '+match[1]+': Rank '+savedRank+' / required '+match[2]+(savedRank>=Number(match[2])?' · stat met.':' · stat not met.'):'';const reading=r.name==='Read a book'?' · '+books.filter(b=>bookStatus(b[1])==='Owned').length+' owned unread titles recorded.':'';return `<div class="p13-option ${lock?'p13-locked':''}"><div class="p13-option-head"><b>${esc(r.name)}</b><div class="p13-option-actions"><span class="p1-cost">${esc(lock?'Stat gate':r.cost)}</span>${can?`<button class="p13-plan" data-act="p13ChooseActivity" data-date="${d}" data-slot="${slot}" data-title="${esc(r.name)}" aria-label="Use ${esc(r.name)} in my plan">+ Plan</button>`:''}</div></div><p>${esc(r.benefit)}</p><small>${esc(r.place)} · ${esc(r.gate)}${esc(reading)}</small>${r.cost!=='1 slot'?'<p class="small">Uses one time slot; listed price is separate.</p>':''}${statNote?'<p class="small">'+esc(statNote)+'</p>':''}</div>`;}
 function p13ActivityPanel(d,tab){if(d>state.date)return '';
  const slot=tab==='Evening'?'Evening':'Afternoon';let rows=p13Activities(d,slot);
  if(tab==='Free errands')return '<p class="p1-muted">Free errands first; each period has at most one elective activity.</p>'+['Afternoon','Evening'].map(x=>{let r=p13Activities(d,x).filter(z=>z.met);return `<h3>${x}</h3>${r.slice(0,3).map(z=>p13ActivityRow(z,d,x)).join('')||'<p class="p1-muted">No ordinary options confirmed.</p>'}${r.length>3?`<details><summary>More ${x.toLowerCase()} alternatives</summary>${r.slice(3).map(z=>p13ActivityRow(z,d,x)).join('')}</details>`:''}`}).join('');
@@ -2525,7 +2547,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-22';
+ const expected='inaba-web-v090-rc4-release-23';
  let checkId=0;
  async function check(){
   const id=++checkId;

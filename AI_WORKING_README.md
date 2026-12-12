@@ -1,3 +1,19 @@
+# Current working checkpoint — 2026-12-12
+
+The owner authorized a public repository and GitHub Pages for personal use on December 11. The live site is https://smudge3000.github.io/p0ggst3r/. The neutral default-branch README remains unchanged. This authorization supersedes historical instructions forbidding public hosting, but does not establish third-party rights clearance. Preserve existing research and provenance, and do not distribute personal saves.
+
+- Live branch: `work/rc4-approved-targeted-fixes` at `60dd369d376c65c6205650a4d996dbbc0ad783b2`.
+- RC5 candidate branch: `work/polish-01`; cumulative application checkpoint `75e2948cd8e71a799b278938742db2ef39927005`.
+- Combined mobile, daily plan, Social Link, Persona and combat tests passed in Actions run [48936879441](https://github.com/smudge3000/p0ggst3r/actions/runs/48936879441).
+- Save/offline status candidate: Actions [48937119421](https://github.com/smudge3000/p0ggst3r/actions/runs/48937119421) pending complete browser verification at this checkpoint. No candidate deployment yet.
+- Owner requests private cross-device companion-save sync. See `review/RC5_SYNC_DESIGN.md`. This is an additional feature, not yet enabled; do not place account identifiers, credentials, or saved data in GitHub.
+- Preserve the local storage key, unknown fields, seven-day spoiler boundary, dark-only design and optional-hangout metadata restrictions. Test with synthetic saves only. Do not change main or deploy from the candidate until exact QA passes and the owner-authorized deployment path is used. No Netlify.
+- Physical iPhone acceptance remains outstanding.
+
+The material below is retained as historical evidence. It is not a new instruction to revert the public-hosting decision or rerun broad research.
+
+---
+
 # Current project directive — personal-use Inaba Log (2026-12-11)
 
 **This directive supersedes older public-preview, redistribution-clearance and release-readiness instructions elsewhere in this historical working file.**

@@ -741,7 +741,7 @@ function dailyPlanDecemberRecord(d){
  };
 }
 function dailyPlanRecord(d){
- return mayCalendarData?.[d]||juneCalendarData?.[d]||julyCalendarData?.[d]||augustCalendarData?.[d]||septemberCalendarData?.[d]||octoberCalendarData?.[d]||novemberCalendarData?.[d]||dailyPlanDecemberRecord(d)||null;
+ return earlyCalendarResearchDates?.[d]||mayCalendarData?.[d]||juneCalendarData?.[d]||julyCalendarData?.[d]||augustCalendarData?.[d]||septemberCalendarData?.[d]||octoberCalendarData?.[d]||novemberCalendarData?.[d]||dailyPlanDecemberRecord(d)||null;
 }
 function dailyPlanSlotStatus(d,slot,record=dailyPlanRecord(d)){
  if(spoilerFar(d))return 'Details hidden';
@@ -2144,7 +2144,7 @@ function p1Link(label,pg){return `<button class="p1-link" data-go="${esc(pg)}">$
 function p1Box(title,body,cls=''){return `<section class="p1-box ${cls}"><h2>${esc(title)}</h2>${body}</section>`;}
 function p1Text(s){return esc(safeIdentityText(s));}
 function p1Activity(title,detail,cost){return `<div class="p1-activity"><div><b>${esc(title)}</b><p>${p1Text(detail)}</p></div><span class="p1-cost ${cost==='Free'?'free':''}">${esc(cost)}</span></div>`;}
-function p1Slot(d,slot){const override=p14SlotOverride(d,slot);if(override)return override;const status=dailyPlanSlotStatus(d,slot);return {status,restricted:/no free time|unavailable|home only|restricted|details hidden|not indexed/i.test(status)&&!/^Conditional:/i.test(status)};}
+function p1Slot(d,slot){const override=p14SlotOverride(d,slot);if(override)return override;if(d>state.date&&!plannerDateAccessible(d))return {status:'Details hidden',restricted:true};return futurePlannerSlot(d,slot);}
 function rcGateSummary(records,stats){
  const gates=records.filter(x=>x.gate).map(x=>x.gate);
  if(records.some(x=>x.gateDisputed)||gates.some(g=>!['Knowledge','Courage','Diligence','Expression','Understanding'].includes(g.stat)||!Number.isInteger(Number(g.rank))||Number(g.rank)<1||Number(g.rank)>5)||new Set(gates.map(g=>g.stat+'|'+g.rank)).size>1)return 'Stat requirement disputed; verify in game.';
@@ -2187,7 +2187,7 @@ function p1SlotCandidates(d,slot){
   const checked=!!state.dailyActivities?.[d]?.[slot]?.[l.key],title=l.name+' · '+l.status;
   return '<div class="p1-activity"><div><b>'+esc(title)+'</b><p>'+esc(l.place)+' · '+esc(l.source)+(l.gate&&l.gate!=='Check unlock / schedule'?' · '+esc(l.gate):'')+'</p>'+(!l.hangout&&l.rank>0?p1RankJump(d,l.arc):'')+'</div>'+(l.rank>0?'<label class="p1-check"><input type="checkbox" data-plan-check="true" data-plan-date="'+esc(d)+'" data-plan-slot="'+esc(slot)+'" data-plan-key="'+esc(l.key)+'" '+(checked?'checked':'')+' '+(d!==state.date?'disabled':'')+'> Done</label>':'')+'</div>';
  }).join('');
- return '<section class="p13-links"><h3>Social Links <small>· check availability</small></h3>'+(content||'<p class="small">No eligible ordinary meeting listed for this period. Some links may be maxed, restricted or have no dated guide entry. Check other activities below.</p>')+p1Link('Ranks, answers &amp; unlock requirements','Social links')+'</section>';
+ return '<section class="p13-links"><h3>Social Links <small>· check availability</small></h3>'+(content||'<p class="small">'+esc(plannerSocialEmpty(d,slot))+'</p>')+p1Link('Ranks, answers &amp; unlock requirements','Social links')+'</section>';
 }
 
 // v0.9.0-rc4 · integration candidate: derived from preserved research; not a new save schema.
@@ -2393,36 +2393,71 @@ function futurePlannerSlot(d,slot){
  if(/available|free/i.test(raw))return {status:'Available candidate',restricted:false};
  const code=slotStatus(d,slot);
  if(['R','H','I'].includes(code))return {status:code==='H'?'Home only · check access':'Restricted · follow game prompt',restricted:true};
- if(code==='C')return {status:'Conditional · check in game',restricted:false};
+ if(['C','D','W'].includes(code))return {status:'Conditional · check in game',restricted:false};
  if(code==='F')return {status:'Available candidate',restricted:false};
  return {status:'Not fully indexed · tentative planning',restricted:false};
 }
-// Distinguish indexed opportunities from recorded ranks; rank 0 is not missing guide data.
+// One source adapter for all months; keep dated evidence distinct from schedule estimates.
+function plannerSocialDirectoryEntry(label){
+ const norm=x=>String(x||'').toLowerCase().replace(/\s+arcana$/,'').replace(/\s+/g,'').trim();
+ const key=norm(label);
+ return linkDirectory.find(l=>[l[0],l[1],...(l[0]==='Strength'?['Kou','Daisuke','Kou / Daisuke']:l[0]==='Sun'?['Ayane','Yumi','Ayane / Yumi','Sun club members']:[])].some(x=>norm(x)===key));
+}
+function plannerSocialEvidence(d,slot){
+ const r=dailyPlanRecord(d),day=slot==='Afternoon',key=day?'dayLinks':'nightLinks';
+ const late=typeof lateCalendarAvailabilityCandidates!=='undefined'?lateCalendarAvailabilityCandidates[d]:null;
+ if(late&&Array.isArray(late[day?'day':'night'])){
+  const rows=late[day?'day':'night'].map(arc=>[arc+' Arcana','','Guidebook-derived availability candidate; verify timing and save conditions.']);
+  return {rows,source:'Late-calendar guide candidate',complete:true,late:true};
+ }
+ const rows=Array.isArray(r?.[key])?r[key]:[];
+ // Early research is partial; December's closure record is not a daily availability table.
+ const complete=!!r?.availabilitySource&&!r.partialDatebook&&Array.isArray(r[key]);
+ return {rows,source:complete?'Dated guide candidate':'Partial datebook candidate',complete,late:false};
+}
 function plannerSocialCandidates(d,slot){
- const r=dailyPlanRecord(d),isDay=slot==='Afternoon',rows=r?.[isDay?'dayLinks':'nightLinks']||[],known=new Map();
- const knownNames=new Set(['Yosuke','Chie','Yukiko','Nanako','Dojima','Marie','Adachi','Margaret','Kanji','Eri']);
- const matches=(l,label)=>[l[0]+' Arcana',l[1],...(l[0]==='Strength'?['Kou','Daisuke','Kou / Daisuke']:l[0]==='Sun'?['Ayane','Yumi','Ayane / Yumi']:[])].some(x=>x.toLowerCase()===String(label||'').trim().toLowerCase());
+ if(!plannerDateAccessible(d)||p14IsSkipped(d)||d>='2012-02-06')return [];
+ const isDay=slot==='Afternoon',evidence=plannerSocialEvidence(d,slot),known=new Map(),knownNames=new Set(['Yosuke','Chie','Yukiko','Nanako','Dojima','Marie','Adachi','Margaret','Kanji','Eri']);
  const add=(l,source,row=null)=>{
-  if(!l||l[2]>d||l[3]==='Story'||l[3]==='Quest'||known.has(l[0]))return;
-  const arc=l[0],rank=Number(state.links?.[arc]||0);
-  const hangout=!isDay&&l[3]==='Day';
-  if(rank>=10&&!hangout||arc==='Jester'&&(rank>=6||(rank>0&&isDay!==(rank<2||rank>=5))))return;
-  if(rank===0&&hangout)return;
+  if(!l||l[2]>d||['Story','Quest'].includes(l[3])||known.has(l[0]))return;
+  const arc=l[0],rank=Number(state.links?.[arc]||0),hangout=!isDay&&l[3]==='Day';
+  // Day/night source tables sometimes disagree with ordinary job/family timing.
+  // Do not present these conflicting records as rank-up opportunities.
+  if(isDay&&['Night','Variable night'].includes(l[3]))return;
+  if(arc==='Jester'&&(rank>=6||!jesterDates.has(d)||isDay!==(rank<2||rank>=5)||(d==='2011-06-15'&&isDay)))return;
+  if(rank>=10||rank===0&&hangout)return;
   const confirmed=identityIsConfirmed({name:l[1],type:'social',arcana:arc});
   const branch=arc==='Strength'?(state.club==='Basketball'?'Kou':state.club==='Soccer'?'Daisuke':'Kou / Daisuke'):arc==='Sun'?(state.culture==='Music'?'Ayane':state.culture==='Drama'?'Yumi':'Ayane / Yumi'):'';
-  const name=branch||((confirmed||knownNames.has(l[1]))&&!hasUnconfirmedCharacterReference(l[1])?l[1]:arc+' Arcana');
-  const place=hangout?'Shopping district · optional affinity hangout':confirmed||knownNames.has(l[1])||branch?l[6]:'Check unlock requirements in Social Links';
+  const visible=confirmed||knownNames.has(l[1])||!!branch;
+  const name=branch||(visible&&!hasUnconfirmedCharacterReference(l[1])?l[1]:arc+' Arcana');
+  const place=hangout?'Optional affinity hangout · check actual location':visible?l[6]:'Check unlock requirements in Social Links';
   const status=hangout?'Affinity hangout · not a rank-up':rank>0?'Current Rank '+rank:'Not started · check unlock';
   const key=row?String(row[0]||'')+'|'+String(row[1]||''):l[1]+'|'+l[6]+' · usual schedule, verify';
   const gate=rank===0?linkStatus(l,d):'';
   known.set(arc,{arc,name,rank,source,place,status,key,gate,hangout,confirmed});
  };
- for(const row of rows){if(!Array.isArray(row))continue;const l=linkDirectory.find(l=>matches(l,row[0]));add(l,'Dated guide candidate',row);}
- // A documented empty dated list is meaningful. Weekly schedules only fill coverage gaps.
- if(!r?.availabilitySource&&!rows.length){
-  for(const l of linkDirectory){const status=linkStatus(l,d),time=l[3],match=time==='Special'?(isDay?/afternoon|daytime/i.test(status):/evening|night/i.test(status)):isDay?time==='Day':time==='Night'||time==='Variable night';if(match&&/Possible today|Check afternoon|Check evening|Check at home|Check daytime|Check unlock \/ schedule|Unlock requirement unmet|Conditional: dungeon-clear state/.test(status))add(l,'Usual schedule estimate');}
+ for(const row of evidence.rows){if(Array.isArray(row))add(plannerSocialDirectoryEntry(row[0]),evidence.source,row);}
+ // No speculative weekly additions to a dated complete list, even when empty.
+ // For partial or missing research, fill gaps with clearly labelled routine candidates.
+ if(!evidence.complete){
+  for(const l of linkDirectory){
+   const status=linkStatus(l,d),time=l[3],match=time==='Special'?(isDay?/afternoon|daytime/i.test(status):/evening|night/i.test(status)):isDay?time==='Day':time==='Night'||time==='Variable night';
+   if(!match)continue;
+   const ordinary=/Possible today|Check afternoon|Check evening|Check at home|Check daytime|Check unlock \/ schedule|Conditional: dungeon-clear state/.test(status);
+   if(!ordinary)continue;
+   // A conditional slot in the weekly helper can bypass day-of-week checking.
+   if(/^Conditional:/.test(status)&&['Day','Night'].includes(time)&&!l[4].includes(new Date(d+'T12:00:00Z').getUTCDay())&&!(l[0]==='Aeon'&&d>='2011-12-08'&&d<='2011-12-23'))continue;
+   add(l,'Usual schedule estimate · verify in game');
+  }
  }
  return [...known.values()].sort((a,b)=>Number(a.rank===0)-Number(b.rank===0)||Number(a.hangout)-Number(b.hangout));
+}
+function plannerSocialEmpty(d,slot){
+ if(p14IsSkipped(d)||d>='2012-02-06')return 'Regular Social Link meetings are not scheduled for this part of the calendar.';
+ const e=plannerSocialEvidence(d,slot);
+ if(e.rows.length)return 'Dated candidates exist, but none match your current ranks, encounter timing or eligibility. Check unlocks, other activities and actual game access.';
+ if(e.complete)return 'No ordinary meeting is listed in the dated guide for this time slot. This is not a missing index.';
+ return 'No dated meeting or routine estimate is available here. Guide coverage is partial; check in-game availability.';
 }
 function futurePlannerLinks(d,slot){return plannerSocialCandidates(d,slot);}
 function futurePlannerChoice(d,slot,name,detail){
@@ -2432,7 +2467,7 @@ function futurePlannerSlotCard(d,slot){
  const info=futurePlannerSlot(d,slot),saved=state.slots?.[d]?.[slot]||{},links=info.restricted?[]:futurePlannerLinks(d,slot),alternatives=info.restricted?[]:p13Activities(d,slot,true).filter(x=>x.met);
  const choices=links.map(l=>futurePlannerChoice(d,slot,l.name+' · '+(l.hangout?'Hangout':'Social Link'),l.status+' · '+l.source+' · '+l.place+(l.gate&&l.gate!=='Check unlock / schedule'?' · '+l.gate:''))).join('');
  const other=alternatives.map(x=>futurePlannerChoice(d,slot,x.name,x.benefit+' · '+x.place+' · '+x.cost+' · '+x.gate)).join('');
- return p1Box(slot,'<p class="future-slot-status">'+esc(info.status)+'</p><label class="p1-plan-label">My plan <input class="plan-input" data-field="slots.'+esc(d)+'.'+slot+'.task" value="'+esc(saved.task||'')+'" placeholder="Choose or note an activity"></label>'+(info.restricted?'<p class="small">Ordinary activities are not confirmed for this period. You can still save a tentative note.</p>':'<h3>Social Link candidates</h3>'+(choices||'<p class="small">No eligible ordinary meeting listed for this period. A dated empty schedule, maxed links or incomplete guide coverage can cause this.</p>')+'<h3>Other activities</h3>'+(other||'<p class="small">No ordinary alternative indexed for this period.</p>')),'future-slot-card');
+ return p1Box(slot,'<p class="future-slot-status">'+esc(info.status)+'</p><label class="p1-plan-label">My plan <input class="plan-input" data-field="slots.'+esc(d)+'.'+slot+'.task" value="'+esc(saved.task||'')+'" placeholder="Choose or note an activity"></label>'+(info.restricted?'<p class="small">Ordinary activities are not confirmed for this period. You can still save a tentative note.</p>':'<h3>Social Link candidates</h3>'+(choices||'<p class="small">'+esc(plannerSocialEmpty(d,slot))+'</p>')+'<h3>Other activities</h3>'+(other||'<p class="small">No ordinary alternative indexed for this period.</p>')),'future-slot-card');
 }
 function futurePlannerReminders(d){
  const r=dailyPlanRecord(d),items=[];
@@ -2769,7 +2804,7 @@ const p14BossRevealed=rcSavedFlag('rc2:boss:reached:'),p14BossDefeated=rcSavedFl
 let p14BossQuery='',p14BossMessage='',p14BossSelected='',p14BossArea='',p14BossFloor='',p14BossKind='Main',p14BossMatches=[];
 const p14Normalise=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function p14IsSkipped(d){return !!p14DayMeta[d]?.skip||(/^2012-02-(1[6-9]|2\d)$/.test(d))||(/^2012-03-(0\d|1[0-8]|2[1-9]|3[01])$/.test(d));}
-function p14SlotOverride(d,slot){if(d>state.date)return null;if(p14IsSkipped(d)||p14DayMeta[d]?.march)return {status:'Restricted / route-dependent',restricted:true};const flag=p14DayMeta[d]?.slots?.[slot==='Afternoon'?0:1];if(!flag)return null;if(/fixed|no free time|home only|living room|restricted/i.test(flag)&&!/^Conditional: unavailable on dungeon-clear day/i.test(flag))return {status:/home only|living room/i.test(flag)?'Home only / restricted':'Restricted',restricted:true};if(d>='2011-12-01'&&/route|homework|only while/i.test(flag))return {status:'Conditional: verify current route / prompt',restricted:false};if(d>='2012-02-01'&&/^Nominally free/i.test(flag))return {status:'Conditional: verify access',restricted:false};return null;}
+function p14SlotOverride(d,slot){if(d>state.date)return null;if(p14IsSkipped(d)||p14DayMeta[d]?.march)return {status:'Restricted / route-dependent',restricted:true};const flag=p14DayMeta[d]?.slots?.[slot==='Afternoon'?0:1];if(!flag)return null;if(/^Conditional|depends|route.dependent|may |varies/i.test(flag))return {status:'Conditional · verify access',restricted:false};if(/fixed|no free time|home only|living room|restricted/i.test(flag))return {status:/home only|living room/i.test(flag)?'Home only / restricted':'Restricted',restricted:true};if(d>='2011-12-01'&&/route|homework|only while/i.test(flag))return {status:'Conditional: verify current route / prompt',restricted:false};if(d>='2012-02-01'&&/^Nominally free/i.test(flag))return {status:'Conditional: verify access',restricted:false};return null;}
 function p14Event(d){if(d>state.date||p14IsSkipped(d))return null;if(p14Events[d])return p14Events[d];const r=phase1June[d]||p13Overlay[d];if(!r)return null;const p=r.priority||'',a=p1Slot(d,'Afternoon'),e=p1Slot(d,'Evening');if(/exam results/i.test(p))return ['Exam results','Check actual results and collect eligible rewards separately.'];if(/fixed|scheduled|mandatory|school event|restricted evening|no elective|no ordinary afternoon/i.test(p)||a.restricted||e.restricted){let periods=[a.restricted?'Afternoon':null,e.restricted?'Evening':null].filter(Boolean).join(' and ');return ['Scheduled event / restricted time',periods?periods+' may be occupied or restricted. Follow the actual game prompt; do not commit an ordinary activity until access is confirmed.':'Follow the reached in-game event. Ordinary activity availability may change.'];}return null;}
 function p14EventBanner(d){const e=p14Event(d);return e?`<div class="p14-event"><div class="p14-event-icon" aria-hidden="true">▦</div><div><div class="p14-kicker">SCHEDULED EVENT</div><b>${esc(e[0])}</b><p>${esc(e[1])}</p></div></div>`:'';}
 function p14ReminderRow(d,id,title,detail,cost,compact=false){if(!detail||hasUnconfirmedCharacterReference(title+' '+detail))return '';const checked=!!state.dailyActivities?.[d]?.['Free errands']?.[id];return `<div class="p14-reminder ${checked?'p14-checked':''}"><div class="p14-reminder-head"><b>${esc(title)}</b><span class="p1-cost ${cost==='Free'?'free':''}">${esc(cost)}</span></div><p>${esc(detail)}</p>${compact?'':`<label class="p1-check p14-done"><input type="checkbox" data-plan-check="true" data-plan-date="${d}" data-plan-slot="Free errands" data-plan-key="${esc(id)}" ${checked?'checked':''} ${d===state.date?'':'disabled'}> Checked in game</label>`}</div>`;}
@@ -3021,7 +3056,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-41';
+ const expected='inaba-web-v090-rc4-release-42';
  let checkId=0;
  async function check(){
   const id=++checkId;

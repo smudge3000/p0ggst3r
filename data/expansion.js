@@ -80,24 +80,22 @@ function linkStatus(l,d){
  return rank===0?'Check unlock / schedule':'Possible today';
 }
 function directoryAvailabilityStatus(l,d){
- const status=linkStatus(l,d),record=juneCalendarData?.[d]||julyCalendarData?.[d];
- if(!record?.availabilitySource)return status;
- const arc=l[0]+' Arcana',day=(record.dayLinks||[]).some(x=>x[0]===arc),night=(record.nightLinks||[]).some(x=>x[0]===arc);
- const listed=day&&night?'Daily guide: daytime and nighttime':day?'Daily guide: daytime':night?'Daily guide: nighttime':'Not listed in daily guide';
- return listed+' · weekly estimate: '+status;
+ const status=linkStatus(l,d);
+ if(!plannerDateAccessible(d))return 'Outside planning window';
+ const day=plannerSocialEvidence(d,'Afternoon'),night=plannerSocialEvidence(d,'Evening');
+ const match=e=>e.rows.some(x=>plannerSocialDirectoryEntry(x[0])?.[0]===l[0]);
+ const daytime=match(day),nighttime=match(night);
+ if(!day.complete&&!night.complete&&!daytime&&!nighttime)return status+' · partial datebook';
+ const listed=daytime&&nighttime?'Daily guide: daytime and nighttime':daytime?'Daily guide: daytime':nighttime?'Daily guide: nighttime':'Not listed in daily guide';
+ return listed+' · '+status;
 }
 function dayLinkRows(d){return linkDirectory.filter(l=>d>=l[2]).map(l=>[l,linkStatus(l,d)]).filter(([l,s])=>/Possible today|Check afternoon|Check evening|Check at home|Check daytime|Check unlock \/ schedule/.test(s))}
 function dailyScheduleCard(d){
- const indexed=juneCalendarData?.[d]||julyCalendarData?.[d]||augustCalendarData?.[d]||septemberCalendarData?.[d]||octoberCalendarData?.[d]||novemberCalendarData?.[d];
- if(indexed){
-  const visible=items=>(items||[]).filter(identityCandidateVisible);
-  const rows=items=>{const shown=visible(items);return shown.length?shown.map(x=>'<div class="row"><span><b>'+esc(x[0])+'</b><br><span class="small">'+esc(x[1])+'</span><br><span class="small">'+esc(safeIdentityText(x[2]||''))+'</span></span></div>').join(''):'<p class="small">No encounter-confirmed candidates to display. Guide-sourced character details remain hidden until you confirm meeting the person.</p>'};
-  return card('Daily availability · '+dateLabel(d),'<p><b>Weather:</b> '+esc(indexed.weather.join(' · '))+'</p><p><b>Free time:</b> Day '+esc(indexed.freeTime.day)+' · Night '+esc(indexed.freeTime.night)+'</p><p><b>Daily source:</b> '+esc(safeIdentityText(indexed.availabilitySource||'Source not specified'))+'</p><p><b>Source status:</b> '+esc(safeIdentityText(indexed.availabilityNotes||'Candidate schedules are conditional; confirm in-game.'))+'</p><h3>Daytime candidates</h3>'+rows(indexed.dayLinks)+'<h3>Nighttime candidates</h3>'+rows(indexed.nightLinks)+(indexed.studyActivities?.length?'<h3>Study opportunities</h3>'+rows(indexed.studyActivities.filter(x=>!protectedStudyMetadata(x,d)))+(indexed.studyActivities.some(x=>protectedStudyMetadata(x,d))?'<p class="small study-schedule-metadata">Indexed group study opportunity · metadata only. Check actual eligibility and time cost; participants, choices and outcomes stay protected.</p>':''):'')+'<p class="small">Only encounters you have explicitly confirmed are shown. Dates and walkthroughs do not count as encounter confirmation.</p>');
- }
- const candidates=dayLinkRows(d).filter(([l])=>identityIsConfirmed({name:l[1],type:'social',arcana:l[0]}));
- const r=scheduleDay(d),slots=r?'<p><b>Free time:</b> Day '+esc(slotLabels[r[2]])+' · Night '+esc(slotLabels[r[3]])+'</p>'+(r[4]?'<p>'+esc(safeIdentityText(r[4]))+'</p>':''):'<p class="small">Exact time-slot restrictions are not indexed for this date.</p>';
- return card('Daily availability · '+dateLabel(d),'<p><b>Weather:</b> '+esc(weatherFor(d).join(' · '))+'</p>'+slots+'<p><b>Encounter-confirmed Social Links:</b> '+(candidates.length?candidates.map(([l,s])=>esc(l[1])+' ('+esc(s)+')').join(' · '):'None to display yet')+'</p><p class="small">Guide-sourced candidates stay hidden until you confirm meeting the corresponding person. A calendar date alone never confirms an encounter.</p>');
+ if(!plannerDateAccessible(d))return card('Daily availability','<p class="small">Outside your 14-day planning window.</p>');
+ const rows=slot=>{const info=p1Slot(d,slot);if(info.restricted)return '<p class="small">'+esc(info.status)+'</p>';const candidates=plannerSocialCandidates(d,slot);return candidates.length?candidates.map(l=>'<div class="row"><span><b>'+esc(l.name)+'</b><br><span class="small">'+esc(l.status+' · '+l.source)+'</span><br><span class="small">'+esc(l.place)+'</span></span></div>').join(''):'<p class="small">'+esc(plannerSocialEmpty(d,slot))+'</p>';};
+ return card('Daily availability · '+dateLabel(d),'<p><b>Weather:</b> '+esc(weatherFor(d).join(' · '))+'</p><h3>Daytime candidates</h3>'+rows('Afternoon')+'<h3>Nighttime candidates</h3>'+rows('Evening')+'<p class="small">Dated and routine candidates are conditional; unknown identities stay protected and no encounter is automatically confirmed.</p>');
 }
+
 let socialDirectoryQuery='',socialDirectoryFilter='tracked';
 function socialPlanFindDatedCandidate(arcana,character,rank){
  if(Number(rank)<=0||Number(rank)>=10||typeof monthlyCandidateRows!=='function')return null;

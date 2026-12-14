@@ -2343,8 +2343,8 @@ function p10OptionalReminderRows(d,horizon=7,flat=false){
 function p11Fold(title,body,cls=''){return `<details class="p1-box p11-fold ${cls}"><summary>${esc(title)}</summary><div class="p11-fold-body">${body}</div></details>`;}
 function p11TodayCoverage(d){
  if(d!==state.date||p14IsSkipped(d))return '';
- const labels=[...new Set(dateCoverageGaps().map(x=>x[0]))];
- return p1Box('Guide coverage and limitations',`<p class="p1-muted">These are guide-data gaps, not tasks you missed. Missing information does not establish that an activity is unavailable.</p>${labels.length?'<ul>'+labels.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>No additional gap flagged by this summary; that does not mean all fields are verified.</p>'}${p1Link('Open full coverage','Coverage')}`,'p11-coverage');
+ const gaps=dateCoverageGaps();
+ return p1Box('Guide coverage and limitations',`<p class="p1-muted">${gaps.length?'Only current-date reference gaps are listed here; these are not missed tasks.':'No specific reference gap flagged for today. Guide research is still partial; verify actual game prompts.'}</p>${gaps.map(([title,detail,page])=>'<div class="coverage-audit-row"><div><b>'+esc(title)+'</b><p class="small">'+esc(detail)+'</p></div>'+p1Link('Open reference',page)+'</div>').join('')}${p1Link('Full research coverage','Coverage')}`,'p11-coverage');
 }
 function p1PlannedTaskCheck(d,slot,task){
  if(d!==state.date||!['Afternoon','Evening'].includes(slot)||!task)return '';
@@ -3056,7 +3056,7 @@ function rcClearSession(){p14PromptConfirmed.clear();rcSocialOpen.clear();p14Bos
 mobileNavQuery.addEventListener?.('change',syncNavigationMode);applyOctoberMonthlyCoverageClassifications();render();document.body.classList.remove('not-ready');
 </script><script>
 (function(){
- const expected='inaba-web-v090-rc4-release-42';
+ const expected='inaba-web-v090-rc4-release-43';
  let checkId=0;
  async function check(){
   const id=++checkId;

@@ -12,7 +12,7 @@ function coverageAudit(){
  const profiles=Object.values(personaFusionIngredientIndex).map(p=>p13Profile(p.name)).filter(Boolean);
  const learnRows=profiles.reduce((n,p)=>n+(p.learnset?.length||0),0);
  return [
- {group:'Daily life',name:'May 23–31 day/night activity index',status:'Indexed',count:Object.keys(mayCalendarData).length+' / 9 dates',detail:'Nine day/night records with weather, one-off interactions, conditions and per-date source verification. Detailed retrospective May 1–22 content remains intentionally out of scope.',page:'Calendar'},
+ {group:'Daily life',name:'May 23–31 day/night activity index',status:'Indexed',count:Object.keys(mayCalendarData).length+' / 9 dates',detail:'Nine day/night records with weather, one-off interactions, conditions and per-date source verification. Separate early-calendar records cover April 11–May 22; those are partial and not a complete meeting roster.',page:'Calendar'},
  {group:'Daily life',name:'June day/night activity index',status:'Indexed',count:Object.keys(juneCalendarData).length+' / 30 dates',detail:'Thirty date records with three-slot weather, daytime/evening restrictions, daily notes, '+juneHangouts+' optional evening hangout route entries, '+juneDayCandidates+' daytime and '+juneNightCandidates+' nighttime Arcana candidates sourced from the Neoseeker daily walkthrough, plus '+junePhoneInvites+' phone-invitation trigger. Candidate lists are research-supported route examples, not guarantees.',page:'Calendar'},
  {group:'Daily life',name:'July day/night activity index',status:'Indexed',count:Object.keys(julyCalendarData).length+' / 31 dates',detail:'Thirty-one date records with three-slot weather, exam and fixed-event restrictions, conditional dungeon-clear evenings, '+julyHangouts+' optional evening hangout route entries, '+julyDayCandidates+' daytime and '+julyNightCandidates+' nighttime Arcana candidates, '+studyActivities+' study activities, '+julyPhoneInvites+' phone-invitation triggers and '+julyDayOffInvites+' day-off invitation records. Candidate lists are research-supported route examples, not guarantees.',page:'Calendar'},
  {group:'Daily life',name:'August day/night activity index',status:'Indexed',count:Object.keys(augustCalendarData).length+' / 31 dates',detail:'August datebook with three-slot weather, conditional summer-school/work and homework branches, fixed festival events, '+augustDayCandidates+' daytime and '+augustNightCandidates+' nighttime Neoseeker Arcana candidates, and source-comparison notes. Candidate lists are not guaranteed.',page:'Calendar'},
@@ -22,7 +22,7 @@ function coverageAudit(){
  {group:'Daily life',name:'Calendar time slots',status:'Partial',count:slotDays+' / '+ds.length+' research-universe dates',detail:legacyDays+' legacy activity summaries plus date-specific records. The denominator uses the same playable-date research universe as the category audit. Candidate schedules and exceptions are not exhaustive.',page:'Calendar'},
  {group:'Daily life',name:'Weather',status:'Partial',count:weatherDays+' / '+ds.length+' research-universe dates with indexed weather',detail:'Indexed slots are not an independent accuracy check; preserve source disputes and conditional restrictions.',page:'Calendar'},
  {group:'Daily life',name:'School, exams, cooking & homework',status:'Indexed',count:schoolAnswers.length+' answer records',detail:'Cross-check option positions, recipes, dates and conditional questions.',page:'Answers'},
- {group:'Daily life',name:'Social link directory',status:'Indexed',count:linkDirectory.length+' Arcana',detail:'Usual weekly schedule, rank, weather and quest-based access reference; June/July and October/November daily walkthrough candidates are indexed separately.',page:'Social links'},
+ {group:'Daily life',name:'Social link directory',status:'Indexed',count:linkDirectory.length+' Arcana',detail:'Usual weekly schedule, rank, weather and quest-based access reference; Dated and partial availability references across April–February are routed through the shared planner adapter; ordinary meetings end before the final calendar segment.',page:'Social links'},
  {group:'Daily life',name:'Social link choices',status:'Partial',count:rc2Data.social.length+' indexed rank slots · '+Object.values(rankChoices).reduce((n,r)=>n+Object.keys(r).length,0)+' target-rank sets (legacy index)',detail:Object.keys(rc2Data.wording).length+' recovered wording records. Rank slots include branches and non-dialogue progression. Wording and numeric vectors are not interchangeable; current-rank, date and branch guards apply. Optional hangouts and exact dialogue coverage remain incomplete.',page:'Social links'},
  {group:'Daily life',name:'Quests',status:'Partial',count:quests.length+' quest records',detail:Object.keys(rc2Data.quests).length+' lifecycle records. All IDs have a lifecycle record; that does not verify every acceptance date, gate, hand-in, reward, or item source.',page:'Quests'},
  {group:'Daily life',name:'Books & part-time jobs',status:'Partial',count:books.length+' book entries · 6 job summaries',detail:'32-book collection with chapters, prices and acquisition notes; audit disputed release dates, exact stat gains and work outcomes.',page:'Books & jobs'},
@@ -39,16 +39,38 @@ function coverageAudit(){
  {group:'Completion',name:'Data quality & verification',status:'Needs audit',count:'Record counts are not accuracy checks',detail:'Verify Golden-specific data against reliable sources and in-game checks; test desktop, iPhone and offline behavior.',page:'Sources'}
  ];
 }
+// Daily diagnostics measure usable current references, not the old May-only strategist or legacy answer table.
 function dateCoverageGaps(){
  const d=state.date,rows=[];
- if(skippedLateDate(d))return [['Calendar route','This date is outside the standard regular play period. Check the game date.','Calendar']];
- if(!scheduleDay(d))rows.push(['Exact time-slot schedule','The daily restrictions are not fully indexed'+(cal[d]?'; legacy activity notes exist.':'.'),'Calendar']);
- if(weatherFor(d).some(w=>!w||/not indexed|unknown/i.test(w)))rows.push(['Weather','One or both weather slots are missing.','Calendar']);
- if(!cal[d]&&!scheduleDay(d)?.[4])rows.push(['Daily events & opportunities','No specific event note is indexed; that does not prove there is nothing to do.','Calendar']);
- const missing=linkDirectory.filter(l=>d>=l[2]&&['Day','Night','Special','Variable night'].includes(l[3])&&Number(state.links?.[l[0]]||0)>0&&Number(state.links?.[l[0]]||0)<10&&!(l[0]==='Jester'&&Number(state.links[l[0]])>=6)&&!rankChoices[l[0]]?.[Number(state.links[l[0]])+1]);
- if(missing.length)rows.push(['Next-rank dialogue missing',missing.map(l=>l[0]).join(', ')+' — no in-app choice sequence for your tracked next rank.','Social links']);
- if(!strategistActive())rows.push(['Encounter level guidance','No date-specific readiness range is indexed here; consult boss notes.','Bosses']);
- rows.push(['NPC exceptions & free errands','May–November daily candidates are indexed, but exact NPC exceptions, weather/rank outcomes, shopping stock and free activities still need verification.','Locations']);
+ if(p14IsSkipped(d))return [['Calendar route','This date is outside the standard regular play period. Check the game date.','Calendar']];
+ const slots=['Afternoon','Evening'],record=dailyPlanRecord(d),open=slots.filter(slot=>!p1Slot(d,slot).restricted);
+ const unknown=slots.filter(slot=>/not fully indexed|not indexed|unknown/i.test(p1Slot(d,slot).status));
+ if(unknown.length)rows.push(['Time-slot coverage',unknown.join(' and ')+' availability is not fully indexed. Verify the game prompt.','Calendar']);
+ if(weatherFor(d).some(w=>!w||/not indexed|unknown|not independently verified/i.test(w)))rows.push(['Weather','One or both weather slots are missing.','Calendar']);
+ if(!record&&!cal[d]&&!scheduleDay(d)?.[4]&&!p14DayMeta[d])rows.push(['Daily events & opportunities','No specific event note is indexed; that does not prove there is nothing to do.','Calendar']);
+ const candidates=[...new Map(open.flatMap(slot=>plannerSocialCandidates(d,slot)).filter(l=>l.rank>0&&l.rank<10&&!l.hangout).map(l=>[l.arc,l])).values()];
+ const missing=[],partial=[],branch=[];
+ for(const l of candidates){
+  const z=rc2Rank(l.arc,l.rank);
+  if(!z){
+   if(rc2Data.social.some(x=>x.arc===l.arc&&x.rank===l.rank&&x.branch)){branch.push(l.arc);continue;}
+   missing.push(l.arc);continue;
+  }
+  if(['Automatic metadata','Gated metadata','Request requirement','Explicit no prompt'].includes(z.kind))continue;
+  const gate=rcRankDateGate(z);
+  if(gate&&d<gate)continue; // date protection is not a data gap
+  const records=rcRankRecords(z);
+  const hasReference=!!(z.v||z.ordinal||records.some(r=>r.kind==='dialogue'&&r.prompts?.length));
+  if(!hasReference)missing.push(l.arc);
+  else if(z.kind==='Partial / conflicting'||z.caution||records.some(r=>r.reviewPartial||r.status==='disputed'))partial.push(l.arc);
+ }
+ if(missing.length)rows.push(['Next-rank reference gap',missing.join(', ')+' — no usable rank reference indexed for these scheduled candidates.','Social links']);
+ if(partial.length)rows.push(['Conditional rank references',partial.join(', ')+' — indexed, but some choices or conditions remain disputed or incomplete. Match the actual prompt.','Social links']);
+ if(branch.length)rows.push(['Club selection needed',branch.join(', ')+' — select your club in My save to load the matching rank reference.','My save']);
+ const opened=p14BossData.filter(b=>p14BossRevealed.has(b.id)&&b.date<=d),fight=opened.find(b=>b.id===p14BossSelected);
+ if(fight&&(!Number.isFinite(Number(fight.lv))||Number(fight.lv)<=0))rows.push(['Selected encounter level','This revealed fight has no verified enemy level. Its other indexed tactics may still be useful.','Bosses']);
+ const missingSchedules=open.filter(slot=>{const e=plannerSocialEvidence(d,slot);return !e.complete;});
+ if(d<'2012-02-06'&&missingSchedules.length)rows.push(['Partial daily meeting coverage',missingSchedules.join(' and ')+' — dated evidence is partial or missing. Routine estimates are conditional, not guaranteed meetings.','Social links']);
  return rows;
 }
 function coverageRow(title,desc,pageName){

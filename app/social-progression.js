@@ -12,13 +12,14 @@ function socialProgressionRankAvailable(r){return Number(r.rankTo)<=Number(state
 function socialProgressionPromptHtml(prompt){
  const choices=prompt.choices||[],available=choices.filter(c=>!c.requires||Number(state.stats?.[c.requires.stat]||0)>=c.requires.rank),maxAvailable=available.length?Math.max(...available.map(c=>Number(c.points)||0)):null,bestCount=maxAvailable===null?0:available.filter(c=>(Number(c.points)||0)===maxAvailable&&maxAvailable>0).length;
  const condition=prompt.condition?.type==='relationship-flags'?'<p class="small"><b>Conditional prompt:</b> Requires '+(prompt.condition.required||[]).map(esc).join(' + ')+'. All listed flags must be set.':prompt.condition?.type==='previous-answer'?'<p class="small"><b>Conditional prompt:</b> Appears only after the specified previous answer.':prompt.conditionNote?'<p class="small"><b>Conditional prompt:</b> '+esc(prompt.conditionNote):'';
- return '<div class="answer-entry"><b>'+esc(prompt.text)+'</b>'+condition+choices.map(c=>{
+ return '<div class="answer-entry"><b>'+esc(prompt.text)+'</b>'+condition+choices.map((c,idx)=>{
   const locked=!!c.requires&&Number(state.stats?.[c.requires.stat]||0)<c.requires.rank,points=Number(c.points)||0,best=!locked&&maxAvailable!==null&&points===maxAvailable&&maxAvailable>0;
   const lockedLabel=locked&&maxAvailable!==null&&points>maxAvailable?'Highest-point option · locked':locked&&maxAvailable!==null&&points===maxAvailable&&points>0?'Ties best available · locked':'Locked option';
   const bestLabel=best?(bestCount>1?'Tied best available':'Best available'):'';
+  const recommendation=Number.isInteger(prompt.routeBestIndex)?(idx===prompt.routeBestIndex?'Best total route':'Alternative route'):c.sideEffect?'Bonus: '+c.sideEffect:best?bestLabel:maxAvailable===0?'Any available answer':'Alternative';
   const requirement=c.requires?' · Requires '+esc(c.requires.stat)+' '+esc(c.requires.rank):'',gain=c.statGains?.length?' · Stat gain: '+esc(c.statGains.join(', ')):'',relationship=c.unlocksRelationship?' · Unlocks '+esc(c.unlocksRelationship):'',relationshipFlag=c.setsRelationshipFlag?' · Sets '+esc(c.setsRelationshipFlag):'',reversal=c.reversesRelationship?' · Reverses Social Link':'',conditional=c.unlocksPrompt?' · Shows conditional prompt':c.skipsPrompt?' · Skips conditional prompt':'';
   const pointLabel=c.pointStatus==='broken'?'Broken':'+'+esc(c.points)+' CP';
-  return '<div class="row"><span>'+esc(c.text)+(requirement?'<span class="small">'+requirement+'</span>':'')+(gain?'<span class="small">'+gain+'</span>':'')+(relationship?'<span class="small">'+relationship+'</span>':'')+(relationshipFlag?'<span class="small">'+relationshipFlag+'</span>':'')+(reversal?'<span class="small">'+reversal+'</span>':'')+(conditional?'<span class="small">'+conditional+'</span>':'')+'</span><b>'+(locked?lockedLabel:best?bestLabel:'Alternative')+' · '+pointLabel+'</b></div>';
+  return '<div class="row"><span>'+(Number.isInteger(prompt.routeBestIndex)||prompt.conditionNote||/^Q\d+ ·/.test(prompt.text)?'Option '+(idx+1)+' · ':'')+esc(c.text)+(requirement?'<span class="small">'+requirement+'</span>':'')+(gain?'<span class="small">'+gain+'</span>':'')+(relationship?'<span class="small">'+relationship+'</span>':'')+(relationshipFlag?'<span class="small">'+relationshipFlag+'</span>':'')+(reversal?'<span class="small">'+reversal+'</span>':'')+(conditional?'<span class="small">'+conditional+'</span>':'')+'</span><b>'+(locked?lockedLabel:esc(recommendation))+' · '+pointLabel+'</b></div>';
  }).join('')+(prompt.sceneStatGain?'<p class="small">Scene stat gain: '+esc(prompt.sceneStatGain)+'</p>':'')+'</div>';
 }
 // Batch 5: player-facing review overlay. Raw guide records remain unchanged for audit.
@@ -28,13 +29,13 @@ function socialProgressionReviewedRecord(r){
  const reviews={
   'justice-2-3':{gate:undefined,gateDisputed:'Expression 3 is listed for the following rank in the outgoing-threshold column; the current transition has no corroborated entrance gate. Individual answers have separate requirements; sources disagree on one choice. Check the in-game option.'},
   'justice-3-4':{gate:{stat:'Expression',rank:3},reviewNote:'Multiple Golden guides identify this as an incoming rank gate, separate from dialogue-choice requirements. Verify the in-game rank-up prompt.'},
-  'justice-4-5':{gate:undefined,status:'disputed',reviewPartial:true,classificationNote:'',reviewNote:'Earlier indexed prompts belonged to the preceding rank. Only the corroborated final choice set is shown here. Expression 5 is the working requirement for the following transition, not this one. The full point table and automatic scene gain need separate verification.'},
+  'justice-4-5':{gate:undefined,reviewNote:'This transition has no additional entrance stat gate. Expression 5 applies to the following transition.'},
   'justice-5-6':{gate:{stat:'Expression',rank:5},reviewNote:'Multiple Golden guides support the incoming rank gate; it is not a requirement for the preceding transition.'},
   'hierophant-5-6':{gate:undefined,gateDisputed:'The guidebook-derived wiki places Expression 4 at the destination rank; other Golden guides place it at the preceding transition. No additional gate is asserted here. Verify the actual rank-up prompt.'},
   'aeon-2-3':{unlockAfter:'2011-05-01',unlockType:'time-gate',reviewNote:'Guidebook-derived date gate; confirm availability in game. Date alone does not guarantee rank-up.'}
  };
  const review=reviews[r.id];if(!review)return r;
- return {...r,...review,...(r.id==='justice-4-5'?{prompts:r.prompts.slice(-1)}:{}),reviewedGateMapping:true};
+ return {...r,...review,reviewedGateMapping:true};
 }
 function socialProgressionRecordHtml(r){
  r=socialProgressionReviewedRecord(r);
